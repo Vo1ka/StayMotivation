@@ -6,8 +6,10 @@ import ProfilePage from '../pages/ProfilePage';
 import  { PrivateRoute } from '../components/PrivateRoute';
 import  { PublicRoute } from '../components/PublicRoute';
 import SpherePage from '../pages/SpherePage';
+import { AchievementsPage } from '../pages/AchievementsPage';
 
 export function AppRouter() {
+
   return (
     <Routes>
       {/* Главная — для всех */}
@@ -22,6 +24,7 @@ export function AppRouter() {
           </PublicRoute>
         } 
       />
+      <Route path="/achievements" element={<AchievementsPage userAchievements={[]}/>} />
 
       {/* Приватные маршруты */}
       <Route
