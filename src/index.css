@@ -1,0 +1,21 @@
+:root {
+  --color-primary: #3ECF8E;
+  --color-accent: #FFD600;
+  --color-dark: #1B2437;
+  --color-bg: #F7F9FB;
+  --color-white: #fff;
+  --color-grey: #e9ecef;
+  --color-orange: #FF7043;
+  --color-blue: #5C6BC0;
+  --radius: 1.25rem;
+  --shadow: 0 4px 24px rgba(62, 207, 142, 0.10);
+  --shadow-card: 0 2px 12px rgba(27, 36, 55, 0.06);
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-dark);
+  font-family: 'Inter', Arial, sans-serif;
+  line-height: 1.5;
+}
