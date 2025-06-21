@@ -1,55 +1,59 @@
-# React + TypeScript + Vite
+# 🚀 Motivation Tracker Platform (MVP)<br>
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+> **“Steam для саморазвития”**  <br>
+> Приложение для геймифицированного трекинга личных целей и достижений с социальной составляющей, достижениями, прогресс-барами и крутым UX/UI.<br>
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 💡 Кратко о проекте<br>
+<br>
+-  **Платформа для мотивации и развития**: трекинг целей, привычек, обучения, спорта, хобби и работы<br>
+-  **Геймификация**: выдача достижений (ачивок), анимация успеха, уровни, лидерборды<br>
+-  **Социальный функционал**: друзья, группы, лента активности/достижений<br>
+-  **Современная архитектура (React+TS)**: компонентность, расширяемость, feature-first<br>
+-  **Умный UI**: адаптируемый дизайн с поддержкой кастома и анимаций<br>
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
-```
+## ⚙️ Технологии и стек<br>
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+-  Frontend: [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)<br>
+-  State‑менеджер: [Redux Toolkit](https://redux-toolkit.js.org/)<br>
+-  Формы: [react-hook-form](https://react-hook-form.com/)<br>
+-  Дизайн: кастомные UI и стили (по согласованию с дизайнером)<br>
+-  Моки API: [MSW](https://mswjs.io/)<br>
+-  Графики и анимации: [recharts](https://recharts.org/), [react-confetti](https://www.npmjs.com/package/react-confetti)<br>
+-  Логика ачивок и трека: собственные алгоритмы, testable architecture<br>
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
+<br>
+## 🌳 Основные разделы приложения<br>
+<br>
+-  **Личный кабинет** — Dashboard с трекером целей, достижениями, друзьями, лентой активности<br>
+-  **Цели/Задачи** — создание по универсальным шаблонам, поддержка подцелей, день/штук/время/прогресс любого типа<br>
+-  **Достижения (Achievements)** — выдача, модалки, конфетти и галерея ачивок<br>
+-  **Социалка** — друзья, сравнения, фиды, группы (скоро…)<br>
+-  **Геймификация** — анимации успеха, ачив-информеры, мотивация<br>
+<br>
+---
+<br>
+## 🗺️ Архитектура (feature-first)<br>
+<br>
+/src<br>
+/app             # root, роутинг<br>
+/entities        # типы, константы, data-layer целей, ачивок, друзей и др.<br>
+/features        # функциональные фичи (auth, goals, achievements, friends, feed...)<br>
+/widgets         # крупные интерфейсные блоки<br>
+/pages           # страницы для роутинга<br>
+/mocks           # моковые данные, MSW<br>
+/shared          # UI и утилиты (компоненты, хуки, стили)<br>
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
-```
-# StayMotivation
+Roadmap
+☑︎	Универсальные шаблоны целей и формы 🎯 	<br>
+☑︎	Система достижений с анимацией, модалкой и feed 🏆<br>
+☑︎	Гибкая витрина целей, фильтры, стрики и трекеры 	<br>
+☐	Социальный модуль: друзья, сравнения, профили, invite/invite‑flow <br>
+☐	Группы и групповые цели, групповые чаты 	<br>
+☐	AI‑рекомендации и smart-советы (coming soon) 	<br>
+☐	Монетизация/фичи подписки/Freemium<br>
