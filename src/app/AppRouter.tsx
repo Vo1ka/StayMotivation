@@ -5,8 +5,11 @@ import DashboardPage from '../pages/DashboardPage';
 import ProfilePage from '../pages/ProfilePage';
 import  { PrivateRoute } from '../components/PrivateRoute';
 import  { PublicRoute } from '../components/PublicRoute';
-import SpherePage from '../pages/SpherePage';
+import SpherePage from '../pages/SpherePage/SpherePage';
 import { AchievementsPage } from '../pages/AchievementsPage';
+import AboutPage from '../pages/AboutPage/AboutPage';
+import ContactsPage from '../pages/ContactPage/ContactsPage';
+import RulesPage from '../pages/RulesPage';
 
 export function AppRouter() {
 
@@ -14,7 +17,9 @@ export function AppRouter() {
     <Routes>
       {/* Главная — для всех */}
       <Route path="/" element={<LandingPage />} />
-      
+      <Route path="/rules" element={<RulesPage />} />
+      <Route path="/contacts" element={<ContactsPage />} />
+      <Route path="/about" element={<AboutPage />} />
       {/* Логин — только для гостей */}
       <Route 
         path="/login" 
