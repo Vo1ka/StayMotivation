@@ -1,25 +1,31 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
-import LandingPage from '../pages/LandingPage';
-import LoginPage from '../pages/LoginPage';
-import DashboardPage from '../pages/DashboardPage';
-import ProfilePage from '../pages/ProfilePage';
+import ProfilePage from '../pages/ProfilePage/ProfilePage';
 import  { PrivateRoute } from '../components/PrivateRoute';
 import  { PublicRoute } from '../components/PublicRoute';
 import SpherePage from '../pages/SpherePage/SpherePage';
-import { AchievementsPage } from '../pages/AchievementsPage';
 import AboutPage from '../pages/AboutPage/AboutPage';
 import ContactsPage from '../pages/ContactPage/ContactsPage';
-import RulesPage from '../pages/RulesPage';
+import RulesPage from '../pages/RulesPage/RulesPage';
+import { AchievementsPage } from '../pages/AchievementPage/AchievementsPage';
+import DashboardPage from '../pages/DashboardPage/DashboardPage';
+import LandingPage from '../pages/LandingPage/LandingPage';
+import LoginPage from '../pages/LoginPage/LoginPage';
+import HomePage from '../pages/HomePage/HomePage';
+import PrivacyPage from '../pages/PrivacyPage/PrivacyPage';
+import FAQPage from '../pages/FAQPage/FAQPage';
 
 export function AppRouter() {
 
   return (
     <Routes>
       {/* Главная — для всех */}
-      <Route path="/" element={<LandingPage />} />
+      <Route path="/" element={<HomePage />} />
+      <Route path="/landing" element={<LandingPage />} />
       <Route path="/rules" element={<RulesPage />} />
       <Route path="/contacts" element={<ContactsPage />} />
       <Route path="/about" element={<AboutPage />} />
+      <Route path="/privacy" element={<PrivacyPage />} />
+      <Route path="/faq" element={<FAQPage />} />
       {/* Логин — только для гостей */}
       <Route 
         path="/login" 

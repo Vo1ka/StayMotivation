@@ -1,0 +1,85 @@
+.privacypage, .rulespage {
+  width: 100%;
+  background: linear-gradient(90deg, #f7f8ff 70%, #e6fff9 100%);
+  padding-bottom: 36px;
+  min-height: 70vh;
+}
+.privacypage__hero, .rulespage__hero {
+  text-align: center;
+  padding: 50px 0 16px 0;
+}
+.privacypage__title, .rulespage__title {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #1d2657;
+  margin-bottom: 11px;
+  letter-spacing: -1px;
+}
+.privacypage__emoji, .rulespage__emoji {
+  font-size: 1.4em;
+  vertical-align: middle;
+  margin-left: 3px;
+}
+.privacypage__subtitle, .rulespage__subtitle {
+  font-size: 1.08rem;
+  color: #405067;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.privacypage__content, .rulespage__content {
+  max-width: 860px;
+  margin: 32px auto 0 auto;
+  padding: 0 18px;
+  background: #fff;
+  border-radius: 17px;
+  box-shadow: 0 4px 22px #dae9fa08;
+  font-size: 1.09rem;
+  color: #242f41;
+  line-height: 1.68;
+}
+.privacypage__content h2, .rulespage__content h2 {
+  font-size: 1.22rem;
+  font-weight: bold;
+  color: #2d7af0;
+  margin-top: 30px;
+  margin-bottom: 10px;
+}
+
+.privacypage__content ul, .rulespage__content ol {
+  margin: 10px 0 10px 17px;
+  padding-left: 13px;
+}
+.privacypage__content ul li, .rulespage__content ol li {
+  margin-bottom: 10px;
+  padding-left: 0.5em;
+  font-size: 1.06rem;
+}
+.rulespage__note {
+  background: #f0fde8;
+  border-radius: 14px;
+  font-size: 1rem;
+  color: #469944;
+  font-weight: 500;
+  padding: 19px 13px 17px 13px;
+  margin: 30px 0 9px 0;
+  text-align: center;
+}
+.privacypage__content a, .rulespage__content a {
+  color: #2d7af0;
+  text-decoration: underline;
+  font-weight: 500;
+}
+.privacypage__content a:hover, .rulespage__content a:hover {
+  color: #12ef93;
+}
+@media (max-width: 700px) {
+  .privacypage__content, .rulespage__content {
+    padding: 0 2vw;
+    font-size: .97rem;
+  }
+  .privacypage__title, .rulespage__title {
+    font-size: 1.25rem;
+  }
+  .privacypage__hero, .rulespage__hero { padding: 24px 0 9px 0; }
+}

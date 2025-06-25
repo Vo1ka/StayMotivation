@@ -1,5 +1,6 @@
-import type { UserAchievement } from "../entities/achievements/types";
-import { ACHIEVEMENTS } from "../features/achievements/ListAchievements";
+import type { UserAchievement } from "../../entities/achievements/types";
+import { ACHIEVEMENTS } from "../../features/achievements/ListAchievements";
+
 
 
 export function AchievementsPage({ userAchievements }: { userAchievements: UserAchievement[] }) {

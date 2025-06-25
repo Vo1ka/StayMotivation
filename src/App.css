@@ -1,0 +1,18 @@
+html, body, #root {
+  height: 100%;
+  min-height: 100vh;
+}
+
+.app-layout {
+  height: 100vh; /* !!! */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Это главное! */
+.main-content {
+  flex: 1 0 auto;
+  /* НЕ нужен display: flex, ни min-height, ни flex-direction! */
+  width: 100%;
+}

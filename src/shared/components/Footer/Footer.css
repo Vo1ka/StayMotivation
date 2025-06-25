@@ -1,0 +1,116 @@
+.footer {
+  background: #f6f8fa;
+  color: #393a50;
+  font-size: 1.12rem;
+  border-top: 1.5px solid #e3e7ee;
+  padding: 40px 0 10px 0;
+  width: 100%;
+  min-height: 192px;
+  box-sizing: border-box;
+}
+
+.footer__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 15px 36px;
+  display: flex;
+  gap: 46px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.footer__main {
+  flex: 1 1 280px;
+  min-width: 190px;
+}
+.footer__brand {
+  font-size: 1.44rem;
+  font-weight: 900;
+  color: #2d7af0;
+  margin-bottom: 8px;
+  letter-spacing: -1px;
+}
+.footer__desc {
+  font-size: 1.01rem;
+  margin-bottom: 16px;
+  color: #4c5570;
+  line-height: 1.32;
+}
+.footer__tagline { color: #12ef93; font-weight: 600; }
+.footer__socials {
+  margin-top: 9px;
+  display: flex;
+  gap: 13px;
+}
+.footer__socials a {
+  text-decoration: none;
+  color: #2d7af0;
+  background: #e7f2ffb8;
+  padding: 6px 14px 6px 10px;
+  border-radius: 17px;
+  font-weight: bold;
+  transition: background .16s, color .18s;
+}
+.footer__socials a:hover { background: #c9e8ff; color: #2740b5; }
+
+.footer__links {
+  flex: 2 1 410px;
+  min-width: 184px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+.footer__links a {
+  color: #304297;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.04rem;
+  transition: color .19s;
+}
+.footer__links a:hover {
+  color: #2d7af0;
+}
+
+.footer__meta {
+  flex: 1 1 210px;
+  min-width: 140px;
+  margin-top: 6px;
+  display: flex; flex-direction: column; align-items: flex-end;
+  gap: 18px;
+}
+
+.footer__feedback {
+  font-size: 1.05rem;
+  color: #29347c;
+}
+.footer__feedback-link {
+  font-weight: 600;
+  color: #2d7af0;
+  text-decoration: underline;
+  margin-left: 4px;
+}
+.footer__feedback-link:hover { color: #138afd; }
+.footer__copy {
+  margin-top: 37px;
+  color: #767c97;
+  font-size: 0.97em;
+}
+
+/* Адаптив */
+@media (max-width: 950px) {
+  .footer__container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+    padding: 0 14px;
+  }
+  .footer__main, .footer__links, .footer__meta {
+    min-width: unset;
+    width: 100%;
+    align-items: flex-start;
+    margin-top: 0;
+  }
+  .footer__meta { align-items: flex-start; }
+  .footer__copy { margin-top: 21px; }
+}

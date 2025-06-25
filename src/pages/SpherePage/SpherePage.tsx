@@ -9,7 +9,7 @@ export default function SpherePage() {
   // Можно получить название, иконку
   const sphere = SPHERES.find(s => s.id === sphereId);
 
-  // Получаешь список целей пользователя и фильтруешь по выбранной сфере:
+  // Получаем список целей пользователя и фильтруешь по выбранной сфере:
   const goals = useGoals();
   const sphereGoals = goals.filter(goal => goal.sphere === sphereId);
 

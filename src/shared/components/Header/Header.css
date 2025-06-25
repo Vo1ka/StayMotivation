@@ -1,0 +1,60 @@
+.header {
+  width: 100%;
+  background: #fff;
+  border-bottom: 1.5px solid #ededed;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header__logo {
+  font-size: 2rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: #2d7af0;
+}
+
+.header__nav {
+  display: flex;
+  gap: 28px;
+}
+
+.header__link {
+  color: #444;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.header__link:hover {
+  color: #2d7af0;
+}
+
+.header__auth {
+  margin-left: 12px;
+}
+
+.header__login-btn {
+  padding: 8px 18px;
+  border: 1px solid #2d7af0;
+  border-radius: 6px;
+  background: #fff;
+  color: #2d7af0;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+
+.header__login-btn:hover {
+  background: #2d7af0;
+  color: #fff;
+}
