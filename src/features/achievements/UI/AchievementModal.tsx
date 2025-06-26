@@ -23,9 +23,9 @@ export function AchievementsModal({ achievement, onClose, autoCloseMs = 3000 }: 
     <div className="achievements-modal-overlay">
       <div className="achievements-modal">
         <Confetti numberOfPieces={160} recycle={false} />
-        <div className="achievements-modal__icon" style={{ fontSize: 48 }}>{achievement.icon}</div>
+        <div className="achievements-modal__icon" style={{ fontSize: 48 }}>{achievement.iconUrl}</div>
         <div className="achievements-modal__title">Достижение!</div>
-        <div className="achievements-modal__name">{achievement.name}</div>
+        <div className="achievements-modal__name">{achievement.title}</div>
         <div className="achievements-modal__desc">{achievement.description}</div>
         <button className="achievements-modal__close-btn" onClick={onClose}>
           Ура!

@@ -6,12 +6,19 @@ import Confetti from 'react-confetti'
 import { useEffect, useState } from "react";
 
 
-export function GoalCard({ goal, onAddStep, completedNow }: { goal: Goal, onAddStep: (step: number) => void, completedNow: string[] }) {
+export function GoalCard({ goal, onAddStep, completedNow }: { goal: Goal, onAddStep: (step: number) => void, completedNow: boolean }) {
   const [showCongrats, setShowCongrats] = useState(false);
   const { register, handleSubmit, reset, formState: { errors } } = useForm<{ value: number }>();
-  const current = goal.steps.reduce((sum, s) => sum + s.progressValue, 0);
-  const percent = Math.min(100, Math.round((current / goal.targetValue) * 100));
-  const maxLeft = Math.max(0, goal.targetValue - current);
+  
+  const steps = goal.steps ?? [];
+  const current = steps.reduce((sum, s) => sum + Number(s.progressValue ?? 0), 0);
+  const targetValue = Number(goal.targetValue ?? 0);
+
+  const maxVal = targetValue > 0 ? targetValue : 1; // не допускай 0 или NaN
+  const percent = targetValue > 0 ? Math.min(100, Math.round((current / targetValue) * 100)) : 0;
+  const maxLeft = targetValue > 0 ? Math.max(0, targetValue - current) : 0;
+
+
    useEffect(() => {
     if (completedNow) {
       setShowCongrats(true);
@@ -22,7 +29,8 @@ export function GoalCard({ goal, onAddStep, completedNow }: { goal: Goal, onAddS
     <div className="goal-card">
     <h3 className="goal-card__title">{goal.title}</h3>
     <div className="goal-card__progress">{current} / {goal.targetValue} {goal.unit}</div>
-    <progress className="goal-card__progressbar" value={percent} max={100}></progress>
+    <progress className="goal-card__progressbar" max={100} value={targetValue} />
+
       <form
       onSubmit={handleSubmit(({ value }) => {
         const val = Number(value);
@@ -57,7 +65,7 @@ export function GoalCard({ goal, onAddStep, completedNow }: { goal: Goal, onAddS
         </div>
       )}
     <div className="goal-card__steps">
-      {goal.steps.map(step => (
+      {(goal.steps ?? []).map(step => (
         <div key={step.id} className="goal-card__step">
           {dayjs(step.date).format("DD.MM.YY")}: +{step.progressValue}
         </div>

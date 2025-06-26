@@ -7,9 +7,12 @@ import { useSelector } from 'react-redux';
 import type { RootState } from '../../../app/store';
 import './GoalsSection.css'
 import { SPHERES, type Sphere } from '../../../entities/spheres/types';
-import { nanoid } from "nanoid";
 import { PROGRESS_TEMPLATES } from '../../../entities/goal/progressTemplate';
-
+type CreateGoalPayload = Omit<GoalFormValues, "subtasks"> & {
+  subtasks?: { title: string }[];
+  progressType: string;
+  userId: string | undefined;
+};
 interface GoalsSectionProps {
   activeSphere: Sphere | null;
   // можно добавить еще пропсы если надо
@@ -17,20 +20,23 @@ interface GoalsSectionProps {
 
 type GoalFilter = "all" | "active" | "completed";
 
-export default function GoalsSection({activeSphere}:GoalsSectionProps) {
+export default function GoalsSection({ activeSphere }: GoalsSectionProps) {
   const user = useSelector((state: RootState) => state.auth.user);
-
-  const [goalFilter, setGoalFilter] = useState<GoalFilter>("all");
   const goalsFromServer = useGoals();
   const [goals, setGoals] = useState<Goal[]>([]);
-  // по статусу
-  const sphereFilteredGoals = activeSphere
-  ? goals.filter(goal => goal.sphere === activeSphere)
-  : goals;
 
-  //  по статусу
+  useEffect(() => {
+    setGoals(goalsFromServer);
+  }, [goalsFromServer]);
+
+  const [goalFilter, setGoalFilter] = useState<GoalFilter>("all");
+
+  const sphereFilteredGoals = activeSphere
+    ? goals.filter(goal => goal.sphere === activeSphere)
+    : goals;
+
   const filteredGoals = sphereFilteredGoals.filter((goal) => {
-    const current = goal.steps.reduce((sum, s) => sum + s.progressValue, 0);
+  const current = (goal.steps ?? []).reduce((sum, s) => sum + Number(s.progressValue ?? 0), 0);
     if (goalFilter === "active") return current < goal.targetValue;
     if (goalFilter === "completed") return current >= goal.targetValue;
     return true;
@@ -38,88 +44,123 @@ export default function GoalsSection({activeSphere}:GoalsSectionProps) {
 
   const [congratsGoalIds, setCongratsGoalIds] = useState<string[]>([]);
   const [prevCompletedGoalIds, setPrevCompletedGoalIds] = useState<string[]>([]);
+
   useEffect(() => {
-  const completedNow = goals
-    .filter(goal => goal.steps.reduce((s, st) => s + st.progressValue, 0) >= goal.targetValue)
-    .map(goal => goal.id);
+   const completedNow = goals
+        .filter(goal => (goal.steps ?? []).reduce((s, st) => s + st.progressValue, 0) >= goal.targetValue)
+        .map(goal => goal.id);
 
-  // Ново-завершённые за этот апдейт
-  const justCompleted = completedNow.filter(id => !prevCompletedGoalIds.includes(id));
 
-  if (justCompleted.length > 0) {
-    setCongratsGoalIds(justCompleted); // передадим этим карточкам конфетти
-    // justCompleted.forEach(goalId => {
-    //   fireGoalCompleted(goalId); // 👇 обновить ачивки, feed и т.д.
-    // });
-    setPrevCompletedGoalIds(completedNow); // не забудь обновить!
-  }
+    const justCompleted = completedNow.filter(id => !prevCompletedGoalIds.includes(id));
+    if (justCompleted.length > 0) {
+      setCongratsGoalIds(justCompleted);
+      setPrevCompletedGoalIds(completedNow);
+    }
   }, [goals]);
-    useEffect(() => {
+
+  useEffect(() => {
     if (congratsGoalIds.length > 0) {
       const timeout = setTimeout(() => setCongratsGoalIds([]), 3000);
       return () => clearTimeout(timeout);
     }
   }, [congratsGoalIds]);
 
+  async function createGoalApi(
+    goalData: CreateGoalPayload
+  ) {
+    const token = localStorage.getItem("motivate_jwt");
+    const response = await fetch("http://localhost:3000/goals", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(goalData),
+    });
 
-  useEffect(() => {
-    setGoals(goalsFromServer);
-  }, [goalsFromServer]);
+    if (!response.ok) {
+      const err = await response.text();
+      throw new Error(err || "Ошибка при создании цели");
+    }
 
-  const handleCreateGoal = (formData: GoalFormValues) => {
-  if (!user) return;
+    return response.json(); // Возвращает созданную цель
+  }
 
-  // Найдём шаблон, выбранный пользователем
-  const template: ProgressTemplate | undefined = PROGRESS_TEMPLATES.find(t => t.id === formData.progressTemplateId);
-  if (!template) return;
 
-  // Собираем новый goal-объект
-  const newGoal: Goal = {
-    id: nanoid(),
-    userId: user.id,
-    sphere: formData.sphere,
-    title: formData.title,
-    description: formData.description || "",
-    progressTemplateId: template.id,
-    progressType: template.type,
-    unit: formData.unit,
-    targetValue: formData.targetValue,
-    steps: [],
-    createdAt: new Date().toISOString(),
-    // Добавим subtasks если надо
-    ...(template.allowSubtasks ? { subtasks: (formData.subtasks || []).map((sub, i) => ({
-      id: nanoid(),
-      title: sub.title,
-      progressValue: 0,
-      steps: [],
-    })) } : {}),
-    // Можно добавить startDate/deadline/preferredDaysPerWeek/preferredHoursPerDay если введены
+    async function handleCreateGoal(formData: GoalFormValues) {
+      const template = PROGRESS_TEMPLATES.find(t => t.id === formData.progressTemplateId);
+      if (!template) {
+        alert('Нужно выбрать корректный шаблон');
+        return;
+      }
+      try {
+        const newGoal = await createGoalApi({
+          ...formData,
+          title: formData.title,
+          description: formData.description,
+          privacy: formData.privacy,
+          targetValue: Number(formData.targetValue), // Явно преобразуем в число
+          userId: user?.id,
+          progressType: template.type,
+          });
+        setGoals(prev => [...prev, newGoal]);
+      } catch (e) {
+        alert('Ошибка при создании цели: ' + (e as Error).message);
+      }
+    }
+
+
+  async function addStepApi(goalId: string, stepValue: number, note?: string) {
+  const token = localStorage.getItem('motivate_jwt');
+  const response = await fetch(`http://localhost:3000/goals/${goalId}/steps`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ value: stepValue, note }),
+  });
+  if (!response.ok) {
+    const errorText = await response.text();
+    throw new Error(errorText || 'Ошибка при добавлении шага');
+  }
+  return response.json(); // Возвращает новый шаг с id, датой и значением
+  }
+
+  const handleAddStep = async (goalId: string, stepValue: number, note?: string) => {
+    try {
+      const newStep = await addStepApi(goalId, stepValue, note);
+
+      setGoals(prevGoals =>
+          prevGoals.map(goal =>
+            goal.id === goalId
+              ? {
+                  ...goal,
+                  steps: [...(goal.steps ?? []), newStep],  // <- важное исправление
+                }
+                  : goal
+            )
+      );
+
+      // Проверка, достигнута ли цель после добавления шага
+      const updatedGoal = goals.find(g => g.id === goalId);
+      const totalProgress = (updatedGoal?.steps ?? []).reduce(
+          (sum, s) => sum + s.progressValue,
+          0
+        ) + stepValue;
+
+
+      if (totalProgress >= (updatedGoal?.targetValue ?? Infinity)) {
+        // Триггерить анимацию завершенной цели (например, добавляем goalId к congratsGoalIds)
+        setCongratsGoalIds(prev => [...prev, goalId]);
+        // Тут же можно вызвать другие эффекты, например обновление ачивок или feed
+      }
+
+    } catch (error: any) {
+      alert('Ошибка при добавлении прогресса: ' + error.message);
+    }
   };
 
-  setGoals(prev => [...prev, newGoal]);
-};
-
-
-  const handleAddStep = (goalId: string, stepValue: number) => {
-    setGoals(prevGoals =>
-      prevGoals.map(goal =>
-        goal.id === goalId
-          ? {
-              ...goal,
-              steps: [
-                ...goal.steps,
-                {
-                  id: Math.random().toString(36).slice(2),
-                  goalId,
-                  date: new Date().toISOString(),
-                  progressValue: stepValue,
-                },
-              ],
-            }
-          : goal
-      )
-    );
-  };
 
   return (
     <section className="dashboard__section dashboard__goals">
@@ -131,26 +172,26 @@ export default function GoalsSection({activeSphere}:GoalsSectionProps) {
         </h2>
       </div>
       <GoalForm onCreate={handleCreateGoal} />
-        <div className="goals__filters">
-          <button
-            className={goalFilter === "all" ? "active" : ""}
-            onClick={() => setGoalFilter("all")}
-          >
-            Все
-          </button>
-          <button
-            className={goalFilter === "active" ? "active" : ""}
-            onClick={() => setGoalFilter("active")}
-          >
-            Активные
-          </button>
-          <button
-            className={goalFilter === "completed" ? "active" : ""}
-            onClick={() => setGoalFilter("completed")}
-          >
-            Завершённые
-          </button>
-        </div>
+      <div className="goals__filters">
+        <button
+          className={goalFilter === "all" ? "active" : ""}
+          onClick={() => setGoalFilter("all")}
+        >
+          Все
+        </button>
+        <button
+          className={goalFilter === "active" ? "active" : ""}
+          onClick={() => setGoalFilter("active")}
+        >
+          Активные
+        </button>
+        <button
+          className={goalFilter === "completed" ? "active" : ""}
+          onClick={() => setGoalFilter("completed")}
+        >
+          Завершённые
+        </button>
+      </div>
       <ul className="dashboard__goals-list">
         {filteredGoals.map(goal => (
           <li className="dashboard__goals-item" key={goal.id}>
@@ -168,7 +209,5 @@ export default function GoalsSection({activeSphere}:GoalsSectionProps) {
         )}
       </ul>
     </section>
-
   );
 }
-

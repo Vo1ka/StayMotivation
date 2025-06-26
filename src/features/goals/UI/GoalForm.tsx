@@ -12,6 +12,7 @@ export interface GoalFormValues {
   progressTemplateId: string;
   unit: string;
   targetValue: number;
+  privacy: "public" | "private" | "friends-only"
   subtasks?: { title: string }[];
 }
 
@@ -120,8 +121,14 @@ export default function GoalForm({ onCreate }: { onCreate: (goal: GoalFormValues
             </div>
               )}
           />
-
+              
           )}
+          <label>Приватность</label>
+          <select {...register("privacy", { required: true })} defaultValue="public">
+              <option value="public">Публичная</option>
+              <option value="friends-only">Доступна друзьям</option>
+              <option value="private">Приватная</option>
+            </select>
         </>
       )}
 

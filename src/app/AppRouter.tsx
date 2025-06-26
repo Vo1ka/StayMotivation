@@ -1,18 +1,18 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import ProfilePage from '../pages/ProfilePage/ProfilePage';
-import  { PrivateRoute } from '../components/PrivateRoute';
 import  { PublicRoute } from '../components/PublicRoute';
 import SpherePage from '../pages/SpherePage/SpherePage';
 import AboutPage from '../pages/AboutPage/AboutPage';
 import ContactsPage from '../pages/ContactPage/ContactsPage';
 import RulesPage from '../pages/RulesPage/RulesPage';
-import { AchievementsPage } from '../pages/AchievementPage/AchievementsPage';
 import DashboardPage from '../pages/DashboardPage/DashboardPage';
 import LandingPage from '../pages/LandingPage/LandingPage';
 import LoginPage from '../pages/LoginPage/LoginPage';
 import HomePage from '../pages/HomePage/HomePage';
 import PrivacyPage from '../pages/PrivacyPage/PrivacyPage';
 import FAQPage from '../pages/FAQPage/FAQPage';
+import ProtectedRoute from '../components/ProtectedRoute';
+import AchievementsPage from '../pages/AchievementPage/AchievementsPage';
 
 export function AppRouter() {
 
@@ -35,15 +35,15 @@ export function AppRouter() {
           </PublicRoute>
         } 
       />
-      <Route path="/achievements" element={<AchievementsPage userAchievements={[]}/>} />
+      <Route path="/achievements" element={<AchievementsPage />} />
 
       {/* Приватные маршруты */}
       <Route
         path="/dashboard"
         element={
-          <PrivateRoute>
+          <ProtectedRoute>
             <DashboardPage />
-          </PrivateRoute>
+          </ProtectedRoute>
         }
       />
       <Route path="/sphere/:sphereId" element={<SpherePage />} />
@@ -51,9 +51,9 @@ export function AppRouter() {
       <Route
         path="/profile"
         element={
-          <PrivateRoute>
+          <ProtectedRoute>
             <ProfilePage />
-          </PrivateRoute>
+          </ProtectedRoute>
         }
       />
 

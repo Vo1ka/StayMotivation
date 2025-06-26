@@ -12,8 +12,9 @@ export default function LoginForm() {
   const [password, setPassword] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
+    dispatch(login({email, password}))
     e.preventDefault();
-    dispatch(login({ email, password }));
+
   };
   const user = useSelector((state: RootState) => state.auth.user);
 
@@ -23,6 +24,7 @@ export default function LoginForm() {
         navigate('/'); // или путь к Dashboard
     }
     }, [user]);
+    
 
   return (
     <form className="login-form" onSubmit={handleSubmit}>
