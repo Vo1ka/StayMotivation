@@ -1,9 +1,16 @@
+export type PrivacyType = 'public' | 'private' | 'friends-only' | null;
+
 export interface User {
-  id: string;
-  name: string;
+  id: number;
   email: string;
-  avatarUrl?: string;
-  bio?: string;
-  privacy: 'public' | 'private';
-  createdAt: string;
+  name: string | null;
+  bio?: string | null;
+  avatarUrl?: string | null;
+  privacy?: PrivacyType;
+  isBlocked?: boolean;
+  blockReason?: string | null;
+  currentStreak?: number | null;
+  longestStreak?: number | null;
+  createdAt: string; // ISO string
+  updatedAt: string; // ISO string
 }

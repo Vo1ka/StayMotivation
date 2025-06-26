@@ -1,4 +1,6 @@
-import type { Sphere } from "../spheres/types";
+import type { Step } from "./step/types";
+import type { SubTask } from "./subtasks/types";
+
 
 // Тип метрики для любого трека
 export type ProgressType = "quantity" | "days" | "subtasks" | "duration";
@@ -15,35 +17,28 @@ export interface ProgressTemplate {
   allowSubtasks?: boolean;
 }
 
-export interface Step {
-  id: string;
-  goalId: string;
-  date: string;
-  progressValue: number;
+export interface GoalTemplate {
+  id: number;
+  title: string;
+  description?: string | null;
+  category: string;
 }
 
-export interface SubTask {
-  id: string;
-  title: string;
-  progressValue: number;
-  steps?: Step[];
-}
 
 export interface Goal {
-  id: string;
-  userId: string;
-  sphere: Sphere;
+  id: number;
+  userId: number;
   title: string;
-  description?: string;
-  progressTemplateId: string;
+  description?: string | null;
+  privacy?: 'public' | 'private' | 'friends-only' | null;
   progressType: ProgressType;
-  unit: string;
-  targetValue: number;
-  steps: Step[];
-  subtasks?: SubTask[];
+  targetValue?: number | null;
   createdAt: string;
-  startDate?: string;
-  deadline?: string;
-  preferredDaysPerWeek?: number;
-  preferredHoursPerDay?: number;
+  updatedAt: string;
+  completedAt?: string | null;
+  isFlagged?: boolean;
+  flagReason?: string | null;
+  templateId?: number | null;
+  steps: Step[];
+  subtasks: SubTask[];
 }

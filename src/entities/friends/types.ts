@@ -1,6 +1,11 @@
+import type { User } from '../user/types';
+
+export type FriendshipStatus = 'pending' | 'accepted' | 'rejected';
+
 export interface Friend {
-  id: string;
-  name: string;
-  avatarUrl: string;
-  progress: number; // процент выполнения всех целей или "избранной"
+  id: number;
+  requester: User;
+  addressee: User;
+  status: FriendshipStatus;
+  createdAt: string;
 }

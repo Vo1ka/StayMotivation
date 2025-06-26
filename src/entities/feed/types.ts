@@ -1,18 +1,18 @@
+import type { User } from '../user/types';
+
 export type ActivityType =
-  | "goal_completed"
-  | "achievement"
-  | "friend_added"
-  | "group_joined"
-  | "progress_added";
+  | 'goal_created'
+  | 'goal_completed'
+  | 'achievement_unlocked'
+  | 'friend_added'
+  | 'group_joined'
+  | 'progress_added'
+  | string;
 
 export interface ActivityEvent {
-  id: string;
+  id: number;
   type: ActivityType;
-  user: {
-    id: string;
-    name: string;
-    avatarUrl?: string;
-  };
-  date: string;
-  details: Record<string, React.ReactNode>; // поля, зависящие от типа события (например, { goalTitle: '...', achievementName: '...' })
+  user: Pick<User, 'id' | 'name' | 'avatarUrl'>;
+  data?: Record<string, any>;         // дополнительные данные, зависит от типа события
+  createdAt: string;
 }
