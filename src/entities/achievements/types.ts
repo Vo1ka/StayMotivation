@@ -18,7 +18,7 @@ export interface AchievementDef {
   requirement?: AchievementCondition | null;
 }
 
-export interface UserAchievement {
+export interface UserAchievement extends AchievementDef{
   id: number;
   userId: number;
   achievementId: number;

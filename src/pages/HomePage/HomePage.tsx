@@ -1,6 +1,6 @@
 import "./HomePage.css";
 import { Link } from "react-router-dom";
-import mascot from './../../../public/mascot.jpg'
+
 const HomePage = () => (
   <div className="homepage">
     
@@ -22,7 +22,7 @@ const HomePage = () => (
       </div>
       <img
         className="homepage__mascot"
-        src={mascot}
+        src=''
         alt="Motivate mascot"
         loading="lazy"
       />

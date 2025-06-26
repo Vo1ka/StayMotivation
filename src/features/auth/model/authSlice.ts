@@ -2,7 +2,7 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import type { RootState } from "../../../app/store";
 
 export interface User {
-  id: string;
+  id: number;
   name: string;
   email: string;
   avatarUrl?: string;

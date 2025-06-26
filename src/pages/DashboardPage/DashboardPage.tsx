@@ -74,7 +74,7 @@ export default function DashboardPage() {
         <SpheresSection activeSphere={activeSphere} onSetSphere={setActiveSphere} />
         <GoalsSection activeSphere={activeSphere} />
         <AchievementsModal achievement={newAchievementsQueue[0] || null} onClose={handleCloseAchievement} />
-        <AchievementsSection userAchievements={userAchievements} />
+        <AchievementsSection />
         <FeedSection />
         <FriendsSection />
       </main>

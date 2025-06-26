@@ -1,3 +1,4 @@
+import type { Sphere } from "../spheres/types";
 import type { Step } from "./step/types";
 import type { SubTask } from "./subtasks/types";
 
@@ -27,6 +28,7 @@ export interface GoalTemplate {
 
 export interface Goal {
   id: number;
+  sphere?: Sphere;
   userId: number;
   title: string;
   description?: string | null;

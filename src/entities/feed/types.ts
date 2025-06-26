@@ -11,8 +11,17 @@ export type ActivityType =
 
 export interface ActivityEvent {
   id: number;
-  type: ActivityType;
-  user: Pick<User, 'id' | 'name' | 'avatarUrl'>;
-  data?: Record<string, any>;         // дополнительные данные, зависит от типа события
-  createdAt: string;
+  type: 
+    | 'goal_completed'
+    | 'achievement'
+    | 'friend_added'
+    | 'progress_added'
+    | string;
+  user: {
+    id: number;
+    name: string;
+    avatarUrl?: string | null;
+  };
+  createdAt: string; // из БД
+  details: Record<string, any>;
 }
