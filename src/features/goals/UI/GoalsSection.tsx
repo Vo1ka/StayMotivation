@@ -34,7 +34,6 @@ export default function GoalsSection({ activeSphere }: GoalsSectionProps) {
   const [addStep, { isLoading: isAddingStep }] = useAddStepMutation();
 
   const [goalFilter, setGoalFilter] = useState<GoalFilter>('all');
-  const [congratsGoalIds, setCongratsGoalIds] = useState<number[]>([]);
 
   // Фильтрация по сфере и статусу
   const filteredGoals = useMemo(() => {
@@ -52,42 +51,40 @@ export default function GoalsSection({ activeSphere }: GoalsSectionProps) {
 
   // Создание цели
   async function handleCreateGoal(formData: GoalFormValues) {
-  const template = PROGRESS_TEMPLATES.find(t => t.id === formData.progressTemplateId);
-  if (!template) {
-    alert('Нужно выбрать корректный шаблон');
-    return;
-  }
-
-  if (!user?.id) {
-    alert('Пользователь не авторизован');
-    return;
-  }
-
-  try {
-    const goalData: Partial<Goal> = {
-      title: formData.title.trim(),
-      description: formData.description?.trim(),
-      privacy: formData.privacy,
-      targetValue: Number(formData.targetValue),
-      userId: Number(user.id),
-      progressType: template.type,
-      sphere: formData.sphere,
-    };
-
-    // Обработка подзадач
-     if (formData.subtasks?.length) {
-      goalData.subtasks = formData.subtasks
-        .filter(subtask => subtask.title.trim())
-        .map(subtask => ({
-          // Временные значения, которые заменятся на бэкенде
-          id: -1, 
-          goalId: -1,
-          title: subtask.title.trim(),
-          completed: false,
-          isFlagged: false,
-          flagReason: null,
-        } as SubTask));
+    const template = PROGRESS_TEMPLATES.find(t => t.id === formData.progressTemplateId);
+    if (!template) {
+      alert('Нужно выбрать корректный шаблон');
+      return;
     }
+
+    if (!user?.id) {
+      alert('Пользователь не авторизован');
+      return;
+    }
+
+    try {
+      const goalData: Partial<Goal> = {
+        title: formData.title.trim(),
+        description: formData.description?.trim(),
+        privacy: formData.privacy,
+        targetValue: Number(formData.targetValue),
+        userId: Number(user.id),
+        progressType: template.type,
+        sphere: formData.sphere,
+      };
+
+      if (formData.subtasks?.length) {
+        goalData.subtasks = formData.subtasks
+          .filter(subtask => subtask.title.trim())
+          .map(subtask => ({
+            id: -1,
+            goalId: -1,
+            title: subtask.title.trim(),
+            completed: false,
+            isFlagged: false,
+            flagReason: null,
+          } as SubTask));
+      }
 
       await createGoal(goalData).unwrap();
     } catch (e) {
@@ -100,8 +97,7 @@ export default function GoalsSection({ activeSphere }: GoalsSectionProps) {
   async function handleAddStep(goalId: number, stepValue: number, note?: string) {
     try {
       await addStep({ goalId, value: stepValue, note }).unwrap();
-      // Триггерим анимацию завершения (если надо)
-      setCongratsGoalIds(prev => [...prev, goalId]);
+      // RTK Query сам обновит цели и steps!
     } catch (e: any) {
       alert('Ошибка при добавлении прогресса: ' + (e.message || ''));
     }
@@ -146,8 +142,7 @@ export default function GoalsSection({ activeSphere }: GoalsSectionProps) {
           <li className="dashboard__goals-item" key={goal.id}>
             <GoalCard
               goal={goal}
-              onAddStep={stepValue => handleAddStep(goal.id, stepValue)}
-              completedNow={congratsGoalIds.includes(goal.id)}
+              onAddStep={(stepValue, note) => handleAddStep(goal.id, stepValue, note)}
               isAddingStep={isAddingStep}
             />
           </li>

@@ -3,22 +3,21 @@ import type { Goal } from "../../../entities/goal/types";
 import dayjs from "dayjs";
 import "./GoalCard.css";
 import Confetti from "react-confetti";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 interface GoalCardProps {
   goal: Goal;
   onAddStep: (step: number, note?: string) => void;
-  completedNow: boolean;
   isAddingStep?: boolean;
 }
 
 export function GoalCard({
   goal,
   onAddStep,
-  completedNow,
   isAddingStep = false,
 }: GoalCardProps) {
   const [showCongrats, setShowCongrats] = useState(false);
+  const wasCompleted = useRef(false);
 
   const {
     register,
@@ -38,13 +37,17 @@ export function GoalCard({
     targetValue > 0 ? Math.min(100, Math.round((current / targetValue) * 100)) : 0;
   const maxLeft = targetValue > 0 ? Math.max(0, targetValue - current) : 0;
 
+  const isCompleted = targetValue > 0 && current >= targetValue;
+
   useEffect(() => {
-    if (completedNow) {
+    // Показать анимацию только если был переход "не выполнена" => "выполнена"
+    if (!wasCompleted.current && isCompleted) {
       setShowCongrats(true);
       const t = setTimeout(() => setShowCongrats(false), 2200);
       return () => clearTimeout(t);
     }
-  }, [completedNow]);
+    wasCompleted.current = isCompleted;
+  }, [isCompleted]);
 
   return (
     <div className="goal-card">
