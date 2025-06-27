@@ -1,98 +1,149 @@
 .faqpage {
-  width: 100%;
-  background: linear-gradient(95deg, #f3fdff 70%, #fffde7 100%);
-  min-height: 70vh;
-  padding-bottom: 40px;
+  background: linear-gradient(135deg, #0f1318 0%, #1a1f26 100%);
+  color: #c9d1d9;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  max-width: 960px;
+  margin: 3rem auto 6rem auto;
+  padding: 0 1.8rem;
+  user-select: none;
+  scroll-behavior: smooth;
 }
 
 .faqpage__hero {
   text-align: center;
-  padding: 48px 0 24px 0;
+  margin-bottom: 3rem;
 }
+
 .faqpage__title {
-  font-size: 2rem;
   font-weight: 900;
-  color: #2e2562;
-  margin-bottom: 9px;
-  letter-spacing: -1px;
+  font-size: 2.8rem;
+  color: #2d7af0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  user-select: none;
 }
-.faqpage__emoji { font-size: 1.2em; margin-left: 4px; }
+
+.faqpage__emoji {
+  display: inline-flex;
+  vertical-align: middle;
+  color: #12ef93;
+  filter: drop-shadow(0 0 6px #12ef93);
+}
+
 .faqpage__subtitle {
-  font-size: 1.07rem;
-  color: #3a4367;
-  font-weight: 500;
-  line-height: 1.5;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: #a0aec0;
+  max-width: 600px;
+  margin: 1rem auto 0 auto;
+  user-select: text;
 }
 
-.faqpage__content {
-  max-width: 970px;
-  margin: 42px auto 0 auto;
-  padding: 0 15px;
-  background: #fff;
-  border-radius: 17px;
-  box-shadow: 0 4px 29px #dae9fa0a;
-  font-size: 1.11rem;
-  color: #232b41;
-  line-height: 1.75;
+.faqpage__subtitle a {
+  color: #12ef93;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.3s ease;
 }
 
-.faqpage__content h2 {
-  font-size: 1.23rem;
-  font-weight: 800;
-  color: #1279f2;
-  margin-top: 38px;
-  margin-bottom: 18px;
-  text-align: left;
+.faqpage__subtitle a:hover,
+.faqpage__subtitle a:focus-visible {
+  color: #1affb1;
+  outline: none;
+}
+
+.faqpage__section {
+  margin-bottom: 3rem;
+}
+
+.faqpage__section--center {
+  text-align: center;
+  font-size: 1.15rem;
+  margin-top: 2rem;
+  user-select: text;
 }
 
 .faqpage__block {
-  border-radius: 17px;
-  background: #f7fafd;
-  box-shadow: 0 2px 31px #afd2fa06;
   display: flex;
-  flex-direction: column;
-  gap: 15px;
-  margin-bottom: 28px;
-  padding: 18px 22px 13px 18px;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-top: 1rem;
+  justify-content: flex-start;
 }
-.faqpage__block--center {
-  text-align: center;
+
+.faqpage__item {
+  display: flex;
+  gap: 1.2rem;
+  flex: 1 1 320px;
+  background: #1e222a;
+  padding: 1.3rem 1.6rem;
+  border-radius: 1.4rem;
+  box-shadow: 0 7px 26px rgba(15, 20, 30, 0.9);
+  color: #c9d1d9;
+  user-select: none;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  cursor: default;
+}
+
+.faqpage__item:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 38px rgba(18, 239, 147, 0.85);
+}
+
+.faqpage__item-icon {
+  flex-shrink: 0;
+  color: #12ef93;
+  filter: drop-shadow(0 0 8px #12ef93);
+  display: flex;
   align-items: center;
-  background: #fafdfe;
+  justify-content: center;
 }
 
-.faqpage__block b {
-  color: #22377e;
+.faqpage__item b {
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: block;
+  margin-bottom: 0.3rem;
+  color: #12ef93;
+  user-select: text;
 }
-.faqpage__block p {
-  margin: 3px 0 8px 0;
+
+.faqpage__item p {
+  font-size: 1rem;
+  color: #a0aec0;
+  margin: 0;
+  user-select: text;
 }
-.faqpage__block a {
-  color: #2d7af0;
-  text-decoration: underline;
-  font-weight: 600;
-}
-.faqpage__block a:hover { color: #12ef93; }
+
 .faqpage__thanks {
-  margin-top: 15px;
-  font-size: 1.14rem;
-  color: #36b266;
-  font-weight: 600;
+  display: inline-flex;
+  margin-top: 1rem;
+  justify-content: center;
+  color: #12ef93;
+  filter: drop-shadow(0 0 7px #12ef93);
 }
 
-@media (max-width: 700px) {
-  .faqpage__content {
-    padding: 0 4vw;
-    font-size: 1rem;
+/* Адаптивность */
+@media (max-width: 900px) {
+  .faqpage__block {
+    flex-direction: column;
+    gap: 1.8rem;
+  }
+  .faqpage__item {
+    flex: 1 1 auto;
   }
   .faqpage__title {
-    font-size: 1.12rem;
+    font-size: 2.2rem;
   }
-  .faqpage__hero {
-    padding: 19px 0 10px 0;
+}
+
+@media (max-width: 480px) {
+  .faqpage__title {
+    font-size: 1.8rem;
   }
-  .faqpage__block {
-    padding: 13px 7px 10px 7px;
-    font-size: .96rem;
+  .faqpage__subtitle {
+    font-size: 1rem;
   }
 }

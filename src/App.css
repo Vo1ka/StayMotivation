@@ -15,4 +15,11 @@ html, body, #root {
   flex: 1 0 auto;
   /* НЕ нужен display: flex, ни min-height, ни flex-direction! */
   width: 100%;
+  background: linear-gradient(135deg, #0f1318 0%, #1a1f26 100%);
+  min-height: calc(100vh - var(--header-height) - var(--footer-height)); /* подстроить под высоты Header и Footer */
+  padding: 2rem 1.5rem 3rem 1.5rem;
+  box-sizing: border-box;
+  color: #c9d1d9;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  overflow-x: hidden;
 }

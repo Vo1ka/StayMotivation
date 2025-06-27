@@ -1,60 +1,110 @@
 .header {
   width: 100%;
-  background: #fff;
-  border-bottom: 1.5px solid #ededed;
+  background: #121317;
+  border-bottom: 1.5px solid #2d7af0;
   position: sticky;
   top: 0;
   z-index: 100;
+  box-shadow: 0 2px 12px rgba(45, 122, 240, 0.3);
+  user-select: none;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .header__container {
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 12px 24px;
+  padding: 16px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 24px;
 }
 
 .header__logo {
-  font-size: 2rem;
-  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.9rem;
+  font-weight: 900;
   text-decoration: none;
-  color: #2d7af0;
+  color: #12ef93;
+  cursor: pointer;
+  transition: color 0.3s ease;
+  user-select: none;
+}
+
+.header__logo:hover,
+.header__logo:focus-visible {
+  color: #1affb1;
+  outline: none;
+}
+
+.header__logo-icon {
+  color: inherit;
+  filter: drop-shadow(0 0 6px #12ef93);
 }
 
 .header__nav {
   display: flex;
   gap: 28px;
+  font-weight: 600;
+  font-size: 1.1rem;
 }
 
 .header__link {
-  color: #444;
-  font-weight: 500;
+  color: #c9d1d9;
   text-decoration: none;
-  transition: color .2s;
+  position: relative;
+  transition: color 0.25s ease;
 }
 
-.header__link:hover {
-  color: #2d7af0;
+.header__link:hover,
+.header__link:focus-visible {
+  color: #12ef93;
+  outline: none;
+  text-shadow: 0 0 6px #12ef93;
 }
 
 .header__auth {
   margin-left: 12px;
+  display: flex;
+  align-items: center;
 }
 
 .header__login-btn {
-  padding: 8px 18px;
-  border: 1px solid #2d7af0;
-  border-radius: 6px;
-  background: #fff;
-  color: #2d7af0;
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  border: 1.8px solid #12ef93;
+  border-radius: 2em;
+  background: transparent;
+  color: #12ef93;
+  font-weight: 700;
   text-decoration: none;
-  transition: background .2s, color .2s;
+  user-select: none;
+  cursor: pointer;
+  font-size: 1.05rem;
+  box-shadow: 0 0 10px rgba(18, 239, 147, 0.4);
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.header__login-btn:hover {
-  background: #2d7af0;
-  color: #fff;
+.header__login-btn:hover,
+.header__login-btn:focus-visible {
+  background: #12ef93;
+  color: #121317;
+  outline: none;
+  box-shadow: 0 0 20px #12ef93;
+}
+
+/* Адаптив */
+@media (max-width: 700px) {
+  .header__container {
+    padding: 14px 16px;
+    gap: 16px;
+  }
+  .header__nav {
+    gap: 18px;
+    font-size: 1rem;
+  }
 }

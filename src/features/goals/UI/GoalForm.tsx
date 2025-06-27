@@ -56,9 +56,9 @@ export default function GoalForm({ onCreate, isLoading }: GoalFormProps) {
   };
 
   return (
-    <form className="goal-form" onSubmit={handleSubmit(onSubmit)}>
-      <label>Сфера</label>
-      <select {...register("sphere", { required: "Выберите сферу" })}>
+    <form className="goal-form dark" onSubmit={handleSubmit(onSubmit)} noValidate>
+      <label htmlFor="sphere">Сфера</label>
+      <select id="sphere" {...register("sphere", { required: "Выберите сферу" })} className={errors.sphere ? "input--error" : ""}>
         <option value="">Выбери...</option>
         <option value="education">Образование</option>
         <option value="hobby">Хобби</option>
@@ -66,8 +66,8 @@ export default function GoalForm({ onCreate, isLoading }: GoalFormProps) {
       </select>
       {errors.sphere && <span className="form-error">{errors.sphere.message}</span>}
 
-      <label>Тип прогресса</label>
-      <select {...register("progressTemplateId", { required: "Выберите тип прогресса" })}>
+      <label htmlFor="progressTemplateId">Тип прогресса</label>
+      <select id="progressTemplateId" {...register("progressTemplateId", { required: "Выберите тип прогресса" })} className={errors.progressTemplateId ? "input--error" : ""}>
         <option value="">Выбери...</option>
         {PROGRESS_TEMPLATES.map(t => (
           <option value={t.id} key={t.id}>{t.name}</option>
@@ -77,80 +77,60 @@ export default function GoalForm({ onCreate, isLoading }: GoalFormProps) {
 
       {template && (
         <>
-          {/* Единица измерения */}
-          <label>Единица</label>
-          <select {...register("unit", { required: true })}>
-            {template.units.map(unit =>
-              <option key={unit} value={unit}>{unit}</option>
-            )}
+          <label htmlFor="unit">Единица</label>
+          <select id="unit" {...register("unit", { required: true })}>
+            {template.units.map(unit => <option key={unit} value={unit}>{unit}</option>)}
           </select>
 
-          <label>Название</label>
-          <input
-            {...register("title", { required: "Введите название цели" })}
-            placeholder="Название"
-          />
+          <label htmlFor="title">Название</label>
+          <input id="title" {...register("title", { required: "Введите название цели" })} placeholder="Название" className={errors.title ? "input--error" : ""} />
           {errors.title && <span className="form-error">{errors.title.message}</span>}
 
-          <label>Целевое значение</label>
+          <label htmlFor="targetValue">Целевое значение</label>
           <input
+            id="targetValue"
             {...register("targetValue", {
               required: "Укажите целевое значение",
-              min: {
-                value: template.minValue ?? 1,
-                message: `Минимум ${template.minValue ?? 1}`,
-              },
-              max: template.maxValue
-                ? {
-                    value: template.maxValue,
-                    message: `Максимум ${template.maxValue}`,
-                  }
-                : undefined,
+              min: { value: template.minValue ?? 1, message: `Минимум ${template.minValue ?? 1}` },
+              max: template.maxValue ? { value: template.maxValue, message: `Максимум ${template.maxValue}` } : undefined,
               valueAsNumber: true,
             })}
             type="number"
             placeholder="Сколько нужно?"
+            className={errors.targetValue ? "input--error" : ""}
           />
           {errors.targetValue && <span className="form-error">{errors.targetValue.message}</span>}
 
-          <label>Описание (необязательно)</label>
-          <textarea {...register("description")} placeholder={template.description} />
+          <label htmlFor="description">Описание (необязательно)</label>
+          <textarea id="description" {...register("description")} placeholder={template.description} />
 
-          {/* Подцели, если шаблон поддерживает */}
           {template.allowSubtasks && (
             <Controller
               control={control}
               name="subtasks"
               render={({ field }) => (
-                <div>
+                <div className="goal-form__subtasks">
                   <label>Список подцелей</label>
                   {(field.value ?? []).map((sub, i) => (
-                    <div key={i} style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                    <div key={i} className="goal-form__subtask-row">
                       <input
+                        type="text"
                         value={sub.title}
                         onChange={e =>
                           field.onChange([
                             ...(field.value ?? []).slice(0, i),
                             { title: e.target.value },
-                            ...(field.value ?? []).slice(i + 1)
+                            ...(field.value ?? []).slice(i + 1),
                           ])
                         }
                         placeholder={`Подцель #${i + 1}`}
                       />
-                      <button
-                        type="button"
-                        onClick={() =>
-                          field.onChange((field.value ?? []).filter((_, idx) => idx !== i))
-                        }
-                      >
+                      <button type="button" onClick={() => field.onChange((field.value ?? []).filter((_, idx) => idx !== i))}>
                         Удалить
                       </button>
                     </div>
                   ))}
-                  <button
-                    type="button"
-                    onClick={() => field.onChange([...(field.value ?? []), { title: "" }])}
-                  >
+                  <button type="button" className="goal-form__add-subtask-btn" onClick={() => field.onChange([...(field.value ?? []), { title: "" }])}>
                     Добавить подцель
                   </button>
                 </div>
@@ -158,8 +138,8 @@ export default function GoalForm({ onCreate, isLoading }: GoalFormProps) {
             />
           )}
 
-          <label>Приватность</label>
-          <select {...register("privacy", { required: true })}>
+          <label htmlFor="privacy">Приватность</label>
+          <select id="privacy" {...register("privacy", { required: true })}>
             <option value="public">Публичная</option>
             <option value="friends-only">Доступна друзьям</option>
             <option value="private">Приватная</option>
@@ -167,9 +147,10 @@ export default function GoalForm({ onCreate, isLoading }: GoalFormProps) {
         </>
       )}
 
-      <button type="submit" disabled={!template || isLoading}>
+      <button type="submit" disabled={!template || isLoading} className="goal-form__submit-btn">
         {isLoading ? "Создание..." : "Создать цель"}
       </button>
     </form>
+
   );
 }

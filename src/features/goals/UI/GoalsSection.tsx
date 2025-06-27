@@ -104,55 +104,75 @@ export default function GoalsSection({ activeSphere }: GoalsSectionProps) {
   }
 
   return (
-    <section className="dashboard__section dashboard__goals">
+     <section className="dashboard__section dashboard__goals dark">
       <div className="dashboard__section-header">
         <h2 className="dashboard__section-title">
           {activeSphere
-            ? `Мои цели / ${SPHERES.find(s => s.id === activeSphere)?.name}`
-            : 'Мои цели'}
+            ? `Мои цели / ${SPHERES.find((s) => s.id === activeSphere)?.name}`
+            : "Мои цели"}
         </h2>
       </div>
+
       <GoalForm onCreate={handleCreateGoal} isLoading={isCreating} />
-      <div className="goals__filters">
-        <button
-          className={goalFilter === 'all' ? 'active' : ''}
-          onClick={() => setGoalFilter('all')}
-        >
-          Все
-        </button>
-        <button
-          className={goalFilter === 'active' ? 'active' : ''}
-          onClick={() => setGoalFilter('active')}
-        >
-          Активные
-        </button>
-        <button
-          className={goalFilter === 'completed' ? 'active' : ''}
-          onClick={() => setGoalFilter('completed')}
-        >
-          Завершённые
-        </button>
+
+      <div className="goals__filters" role="group" aria-label="Фильтр целей">
+        {(["all", "active", "completed"] as const).map((filterKey) => {
+          const label =
+            filterKey === "all"
+              ? "Все"
+              : filterKey === "active"
+              ? "Активные"
+              : "Завершённые";
+          return (
+            <button
+              key={filterKey}
+              className={`goals__filter-button ${
+                goalFilter === filterKey ? "active" : ""
+              }`}
+              onClick={() => setGoalFilter(filterKey)}
+              aria-pressed={goalFilter === filterKey}
+              type="button"
+            >
+              {label}
+            </button>
+          );
+        })}
       </div>
 
-      {isLoading && <div>Загрузка целей...</div>}
-      {error && <div style={{ color: 'red' }}>Ошибка загрузки целей</div>}
+      {isLoading && (
+        <div className="goals__loading" role="status" aria-live="polite">
+          Загрузка целей...
+        </div>
+      )}
+
+      {error && (
+        <div className="goals__error" role="alert">
+          Ошибка загрузки целей
+        </div>
+      )}
 
       <ul className="dashboard__goals-list">
-        {filteredGoals.map(goal => (
-          <li className="dashboard__goals-item" key={goal.id}>
-            <GoalCard
-              goal={goal}
-              onAddStep={(stepValue, note) => handleAddStep(goal.id, stepValue, note)}
-              isAddingStep={isAddingStep}
-            />
-          </li>
-        ))}
-        {filteredGoals.length === 0 && !isLoading && (
-          <div style={{ color: '#999', padding: '16px' }}>
-            Нет целей по выбранным фильтрам
-          </div>
+        {filteredGoals.length > 0 ? (
+          filteredGoals.map((goal) => (
+            <li className="dashboard__goals-item" key={goal.id}>
+              <GoalCard
+                goal={goal}
+                onAddStep={(stepValue, note) =>
+                  handleAddStep(goal.id, stepValue, note)
+                }
+                isAddingStep={isAddingStep}
+              />
+            </li>
+          ))
+        ) : (
+          !isLoading && (
+            <div className="goals__empty-message" role="status" aria-live="polite">
+              Нет целей по выбранным фильтрам
+            </div>
+          )
         )}
       </ul>
     </section>
+
   )
 };

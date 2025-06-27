@@ -61,19 +61,11 @@ export default function DashboardPage() {
   }, [userAchievements]);
 
   return (
-    <div className="dashboard">
-      <header className="dashboard__header">
-        <div className="dashboard__user">
-          <img className="dashboard__user-avatar" src={user?.avatarUrl} alt="avatar" />
-          <span className="dashboard__user-name">Привет, {user?.name}!</span>
-        </div>
-        <button className="dashboard__logout" onClick={() => dispatch(logout())}>Выйти</button>
-      </header>
-
+    <div className="dashboard dark">
       <main className="dashboard__main">
         <SpheresSection activeSphere={activeSphere} onSetSphere={setActiveSphere} />
         <GoalsSection activeSphere={activeSphere} />
-        <AchievementsModal achievement={newAchievementsQueue[0] || null} onClose={handleCloseAchievement} />
+        <AchievementsModal achievement={newAchievementsQueue[0] ?? null} onClose={handleCloseAchievement} />
         <AchievementsSection />
         <FeedSection />
         <FriendsSection />

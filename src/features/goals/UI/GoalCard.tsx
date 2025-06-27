@@ -4,6 +4,9 @@ import dayjs from "dayjs";
 import "./GoalCard.css";
 import Confetti from "react-confetti";
 import { useEffect, useState, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { CircularProgressbar, buildStyles } from "react-circular-progressbar";
+import { IconCheck, IconPlus } from "@tabler/icons-react";
 
 interface GoalCardProps {
   goal: Goal;
@@ -50,27 +53,43 @@ export function GoalCard({
   }, [isCompleted]);
 
   return (
-    <div className="goal-card">
-      <h3 className="goal-card__title">{goal.title}</h3>
-      <div className="goal-card__progress">
-        {current} / {goal.targetValue}
-      </div>
-      <progress
-        className="goal-card__progressbar"
-        max={targetValue}
-        value={current}
-      />
-      <div className="goal-card__percent">Прогресс: {percent}%</div>
+    <motion.div
+      className="goal-card dark"
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 12 }}
+      layout
+    >
+      <header className="goal-card__header">
+        <h3 className="goal-card__title">{goal.title}</h3>
+        <div className="goal-card__progress-text">
+          {current} / {goal.targetValue}
+        </div>
+      </header>
 
-      <form
-        className="goal-card__form"
-        onSubmit={handleSubmit(({ value, note }) => {
+      <div className="goal-card__circular-wrapper" aria-label={`Прогресс цели ${percent}%`}>
+        <CircularProgressbar
+          value={percent}
+          text={`${percent}%`}
+          strokeWidth={8}
+          styles={buildStyles({
+            pathColor: "#2d7af0",
+            trailColor: "#2d2d2d",
+            textColor: "#c9d1d9",
+            textSize: "24px",
+            pathTransitionDuration: 0.6,
+            strokeLinecap: "round",
+          })}
+        />
+      </div>
+
+      <form className="goal-card__form" onSubmit={handleSubmit(({ value, note }) => {
           const val = Number(value);
           if (val <= 0 || val > maxLeft) return;
           onAddStep(val, note);
           reset();
         })}
-      >
+        noValidate >
         <input
           {...register("value", {
             required: "Введите значение",
@@ -84,8 +103,11 @@ export function GoalCard({
           min={1}
           max={maxLeft}
           inputMode="numeric"
-          placeholder={`Добавить`}
+          placeholder="Добавить"
           disabled={maxLeft <= 0 || isAddingStep}
+          className={`goal-card__input ${errors.value ? "goal-card__input--error" : ""}`}
+          aria-invalid={!!errors.value}
+          aria-describedby="value-error"
         />
         <input
           {...register("note")}
@@ -93,43 +115,75 @@ export function GoalCard({
           placeholder="Комментарий (необязательно)"
           maxLength={60}
           disabled={isAddingStep}
+          className="goal-card__input goal-card__input--note"
         />
         <button
           type="submit"
           disabled={maxLeft <= 0 || !!errors.value || isAddingStep}
+          className="goal-card__button"
+          aria-label="Добавить шаг"
         >
-          {isAddingStep ? "Добавление..." : "Добавить"}
+          <IconPlus size={18} stroke={2} />
+          Добавить
         </button>
-        {errors.value && (
-          <span className="goal-card__error">{errors.value.message}</span>
-        )}
       </form>
 
-      {showCongrats && (
-        <div className="goal-card__congrats">
-          <span role="img" aria-label="confetti">
-            🎉
-          </span>
-          <span>Ура! Цель выполнена!</span>
-          <Confetti numberOfPieces={220} recycle={false} />
-        </div>
+      {errors.value && (
+        <motion.span
+          className="goal-card__error"
+          role="alert"
+          id="value-error"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+        >
+          {errors.value.message}
+        </motion.span>
       )}
 
-      <div className="goal-card__steps">
-        {steps.length === 0 && (
-          <div style={{ color: "#bbb", fontSize: 13 }}>Пока нет шагов</div>
+      <section className="goal-card__steps" aria-live="polite">
+        {steps.length === 0 ? (
+          <div className="goal-card__no-steps">Пока нет шагов</div>
+        ) : (
+          steps.map((step) => (
+            <motion.div
+              key={step.id}
+              className="goal-card__step"
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              layout
+              title={step.note || undefined}
+            >
+              <time dateTime={step.createdAt}>
+                {dayjs(step.createdAt).format("DD.MM.YY")}
+              </time>
+              : +{step.value}
+              {step.note && (
+                <span className="goal-card__step-note" aria-label={`Комментарий: ${step.note}`}>
+                  {" "}– {step.note}
+                </span>
+              )}
+            </motion.div>
+          ))
         )}
-        {steps.map((step) => (
-          <div key={step.id} className="goal-card__step">
-            {dayjs(step.createdAt).format("DD.MM.YY")}: +{step.value}
-            {step.note && (
-              <span className="goal-card__step-note" title={step.note}>
-                {" "}- {step.note}
-              </span>
-            )}
-          </div>
-        ))}
-      </div>
-    </div>
+      </section>
+
+      <AnimatePresence>
+        {showCongrats && (
+          <motion.div
+            className="goal-card__congrats"
+            initial={{ opacity: 0, scale: 0.85 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.85 }}
+            role="alert"
+            aria-live="assertive"
+          >
+            <IconCheck size={32} color="#12ef93" />
+            <span>Ура! Цель выполнена! 🎉</span>
+            <Confetti numberOfPieces={220} recycle={false} />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
   );
-}
+};
+
