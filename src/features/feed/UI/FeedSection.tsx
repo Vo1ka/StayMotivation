@@ -2,6 +2,8 @@ import dayjs from "dayjs";
 import type { ActivityEvent } from "../../../entities/feed/types";
 import { useGetFeedQuery } from "../feedApi";
 
+const MAX_FEED_EVENTS = 5;
+
 export function FeedSection() {
   const { data: feed = [], isLoading, error } = useGetFeedQuery();
 
@@ -10,66 +12,80 @@ export function FeedSection() {
   }
 
   if (error) {
-    return <div className="feed-error">
-      {"status" in error ? `Ошибка: ${error.status}` : "Ошибка загрузки ленты"}
-    </div>;
+    return (
+      <div className="feed-error">
+        {"status" in error ? `Ошибка: ${error.status}` : "Ошибка загрузки ленты"}
+      </div>
+    );
   }
 
   if (feed.length === 0) {
     return <div className="feed-empty">Лента активности пока пуста</div>;
   }
 
+  const recentFeed = feed.slice(0, MAX_FEED_EVENTS);
+
   return (
     <section className="dashboard__section dashboard__feed">
-      <h2 className="dashboard__section-title">Лента активности</h2>
+      <h2 className="dashboard__section-title">Недавняя активность</h2>
       <ul className="dashboard__feed-list">
-        {feed.map((event: ActivityEvent) => (
-          <li
-            key={event.id}
-            className={`dashboard__feed-item feed-card feed-card--${event.type}`}
-          >
+        {recentFeed.map((event: ActivityEvent) => (
+          <li key={event.id} className={`dashboard__feed-item feed-card feed-card--${event.type}`}>
             {event.user?.avatarUrl && (
               <img
                 className="feed-card__avatar"
                 src={event.user.avatarUrl}
-                alt={event.user.name || "User avatar"}
+                alt={event.user?.name || `User #${event.userId}`}
               />
             )}
-            <div className="feed-card__content">
-              {event.type === "goal_completed" && (
-                <span>
-                  <b>{event.user.name}</b> завершил(а) цель&nbsp;
-                  <i>«{event.details.goalTitle}»</i>
-                </span>
-              )}
-              {event.type === "achievement" && (
-                <span>
-                  <b>{event.user.name}</b> получил(а) достижение&nbsp;
-                  <span className="feed-card__achievement-icon">
-                    {event.details.achievementIcon}
-                  </span>
-                  <i>{event.details.achievementName}</i>
-                </span>
-              )}
-              {event.type === "friend_added" && (
-                <span>
-                  <b>{event.user.name}</b> добавил(а) друга
-                </span>
-              )}
-              {event.type === "progress_added" && (
-                <span>
-                  <b>{event.user.name}</b> добавил(а) прогресс: +{event.details.value}{" "}
-                  {event.details.unit}
-                </span>
-              )}
-              {/* Добавь сюда любые другие события */}
-            </div>
+            <div className="feed-card__content">{renderFeedEvent(event)}</div>
             <span className="feed-card__date">
               {dayjs(event.createdAt).format("DD.MM.YY HH:mm")}
             </span>
           </li>
         ))}
       </ul>
+
     </section>
   );
 }
+
+function renderFeedEvent(event: ActivityEvent) {
+  const userName = event.user?.name || `Пользователь #${event.userId}`;
+  switch (event.type) {
+    case "goal_completed":
+      return (
+        <span>
+          <b>{userName}</b> завершил(а) цель <i>«{event.data?.goalTitle || event.data?.title || event.data?.id}»</i>
+        </span>
+      );
+    case "achievement_unlocked":
+      return (
+        <span>
+          <b>{userName}</b> получил(а) достижение{" "}
+          <span className="feed-card__achievement-icon">{event.data?.achievementIcon || "🏆"}</span>
+          <i>{event.data?.achievementName || "достижение"}</i>
+        </span>
+      );
+    case "friend_added":
+      return (
+        <span>
+          <b>{userName}</b> добавил(а) друга
+        </span>
+      );
+    case "progress_added":
+      return (
+        <span>
+          <b>{userName}</b> добавил(а) прогресс: +{event.data?.value} {event.data?.unit}
+        </span>
+      );
+    default:
+      return (
+        <span>
+          <b>{userName}</b> выполнил(а) действие
+        </span>
+      );
+  }
+}
+
+

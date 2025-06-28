@@ -11,17 +11,13 @@ export type ActivityType =
 
 export interface ActivityEvent {
   id: number;
-  type: 
-    | 'goal_completed'
-    | 'achievement'
-    | 'friend_added'
-    | 'progress_added'
-    | string;
-  user: {
+  userId: number;
+  user?: {
     id: number;
-    name: string;
-    avatarUrl?: string | null;
-  };
-  createdAt: string; // из БД
-  details: Record<string, any>;
+    name?: string;
+    avatarUrl?: string;
+  }; // если backend отдаёт user как объект
+  type: string;
+  data?: Record<string, any>;
+  createdAt: string;
 }
