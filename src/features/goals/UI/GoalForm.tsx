@@ -6,6 +6,7 @@ import { PROGRESS_TEMPLATES } from "../../../entities/goal/progressTemplate";
 import './GoalsForm.css';
 
 export interface GoalFormValues {
+  
   sphere: Sphere;
   title: string;
   description?: string;
@@ -14,14 +15,17 @@ export interface GoalFormValues {
   targetValue: number;
   privacy: "public" | "private" | "friends-only";
   subtasks?: { title: string }[];
+  
 }
 
 interface GoalFormProps {
   onCreate: (goal: GoalFormValues) => void;
   isLoading?: boolean;
+  initialValues?: Partial<GoalFormValues>;
+  submitLabel?: string;
 }
 
-export default function GoalForm({ onCreate, isLoading }: GoalFormProps) {
+export default function GoalForm({ onCreate, isLoading , initialValues, submitLabel}: GoalFormProps) {
   const [template, setTemplate] = useState<ProgressTemplate | null>(null);
 
   const {
@@ -36,9 +40,17 @@ export default function GoalForm({ onCreate, isLoading }: GoalFormProps) {
     defaultValues: {
       privacy: "public",
       subtasks: [],
+      ...initialValues
     },
   });
-
+  //Сброс формы при смене цели
+   useEffect(() => {
+    reset({
+      privacy: "public",
+      subtasks: [],
+      ...initialValues,
+    });
+  }, [initialValues, reset]);
   // Watch для динамики шаблона
   const selectedTemplateId = watch("progressTemplateId");
   useEffect(() => {
@@ -148,7 +160,7 @@ export default function GoalForm({ onCreate, isLoading }: GoalFormProps) {
       )}
 
       <button type="submit" disabled={!template || isLoading} className="goal-form__submit-btn">
-        {isLoading ? "Создание..." : "Создать цель"}
+        {isLoading ? "Создание..." : (submitLabel || 'Создать цель')}
       </button>
     </form>
 

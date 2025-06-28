@@ -1,20 +1,15 @@
 import { useState, useMemo } from 'react';
-import { GoalCard } from './GoalCard';
-import GoalForm, { type GoalFormValues } from './GoalForm';
 import { useSelector } from 'react-redux';
+import { useGetGoalsQuery } from '../api/goalsApi';
+import GoalForm from './GoalForm';
+import { Modal } from '../../../shared/components/Modal/Modal';
 import type { RootState } from '../../../app/store';
-import './GoalsSection.css';
-import { SPHERES, type Sphere } from '../../../entities/spheres/types';
-import { PROGRESS_TEMPLATES } from '../../../entities/goal/progressTemplate';
-
-import {
-  useGetGoalsQuery,
-  useCreateGoalMutation,
-  useAddStepMutation,
-} from '../api/goalsApi';
+import type { Sphere } from '../../../entities/spheres/types';
 import type { Goal } from '../../../entities/goal/types';
-import type { SubTask } from '../../../entities/goal/subtasks/types';
-
+import { goalToFormValues } from '../helpers/goalFormMapping';
+import { useGoalActions } from '../hooks/useGoalActions';
+import { GoalList } from './GoalsList/GoalList';
+import './GoalsSection.css'
 type GoalFilter = 'all' | 'active' | 'completed';
 
 interface GoalsSectionProps {
@@ -23,24 +18,30 @@ interface GoalsSectionProps {
 
 export default function GoalsSection({ activeSphere }: GoalsSectionProps) {
   const user = useSelector((state: RootState) => state.auth.user);
-
   const {
     data: goals = [],
     isLoading,
     error,
   } = useGetGoalsQuery();
 
-  const [createGoal, { isLoading: isCreating }] = useCreateGoalMutation();
-  const [addStep, { isLoading: isAddingStep }] = useAddStepMutation();
+  const {
+    handleCreateGoal,
+    handleUpdateGoal,
+    handleDeleteGoal,
+    handleAddStep,
+    isCreating,
+    isUpdating,
+    isDeleting,
+    isAddingStep,
+  } = useGoalActions(user?.id);
 
+  const [editingGoal, setEditingGoal] = useState<Goal | null>(null);
+  const [deleteConfirmId, setDeleteConfirmId] = useState<number | null>(null);
   const [goalFilter, setGoalFilter] = useState<GoalFilter>('all');
 
-  // Фильтрация по сфере и статусу
   const filteredGoals = useMemo(() => {
     let result = goals;
-    if (activeSphere) {
-      result = result.filter(goal => goal.sphere === activeSphere);
-    }
+    if (activeSphere) result = result.filter(goal => goal.sphere === activeSphere);
     return result.filter(goal => {
       const current = (goal.steps ?? []).reduce((sum, s) => sum + Number(s.value ?? 0), 0);
       if (goalFilter === 'active') return current < (goal.targetValue ?? Infinity);
@@ -49,73 +50,11 @@ export default function GoalsSection({ activeSphere }: GoalsSectionProps) {
     });
   }, [goals, activeSphere, goalFilter]);
 
-  // Создание цели
-  async function handleCreateGoal(formData: GoalFormValues) {
-    const template = PROGRESS_TEMPLATES.find(t => t.id === formData.progressTemplateId);
-    if (!template) {
-      alert('Нужно выбрать корректный шаблон');
-      return;
-    }
-
-    if (!user?.id) {
-      alert('Пользователь не авторизован');
-      return;
-    }
-
-    try {
-      const goalData: Partial<Goal> = {
-        title: formData.title.trim(),
-        description: formData.description?.trim(),
-        privacy: formData.privacy,
-        targetValue: Number(formData.targetValue),
-        userId: Number(user.id),
-        progressType: template.type,
-        sphere: formData.sphere,
-      };
-
-      if (formData.subtasks?.length) {
-        goalData.subtasks = formData.subtasks
-          .filter(subtask => subtask.title.trim())
-          .map(subtask => ({
-            id: -1,
-            goalId: -1,
-            title: subtask.title.trim(),
-            completed: false,
-            isFlagged: false,
-            flagReason: null,
-          } as SubTask));
-      }
-
-      await createGoal(goalData).unwrap();
-    } catch (e) {
-      console.error('Ошибка при создании цели:', e);
-      alert(`Ошибка при создании цели: ${e instanceof Error ? e.message : 'Неизвестная ошибка'}`);
-    }
-  }
-
-  // Добавление шага
-  async function handleAddStep(goalId: number, stepValue: number, note?: string) {
-    try {
-      await addStep({ goalId, value: stepValue, note }).unwrap();
-      // RTK Query сам обновит цели и steps!
-    } catch (e: any) {
-      alert('Ошибка при добавлении прогресса: ' + (e.message || ''));
-    }
-  }
-
   return (
-     <section className="dashboard__section dashboard__goals dark">
-      <div className="dashboard__section-header">
-        <h2 className="dashboard__section-title">
-          {activeSphere
-            ? `Мои цели / ${SPHERES.find((s) => s.id === activeSphere)?.name}`
-            : "Мои цели"}
-        </h2>
-      </div>
-
+    <section className="dashboard__section dashboard__goals dark">
+      
       <GoalForm onCreate={handleCreateGoal} isLoading={isCreating} />
-
-      <div className="goals__filters" role="group" aria-label="Фильтр целей">
+        <div className="goals__filters" role="group" aria-label="Фильтр целей">
         {(["all", "active", "completed"] as const).map((filterKey) => {
           const label =
             filterKey === "all"
@@ -138,41 +77,41 @@ export default function GoalsSection({ activeSphere }: GoalsSectionProps) {
           );
         })}
       </div>
-
-      {isLoading && (
-        <div className="goals__loading" role="status" aria-live="polite">
-          Загрузка целей...
-        </div>
+      <GoalList
+        goals={filteredGoals}
+        onAddStep={handleAddStep}
+        onEditGoal={setEditingGoal}
+        onDeleteGoal={setDeleteConfirmId}
+        isAddingStep={isAddingStep}
+      />
+      {editingGoal && (
+        <Modal onClose={() => setEditingGoal(null)} title="Редактировать цель">
+          <GoalForm
+            onCreate={async (values) => {
+              await handleUpdateGoal(editingGoal.id, values);
+              setEditingGoal(null);
+            }}
+            isLoading={isUpdating}
+            initialValues={goalToFormValues(editingGoal)}
+            submitLabel='Внести изменения'
+          />
+        </Modal>
       )}
-
-      {error && (
-        <div className="goals__error" role="alert">
-          Ошибка загрузки целей
-        </div>
+      {deleteConfirmId && (
+        <Modal onClose={() => setDeleteConfirmId(null)}>
+          <h3>Удалить цель?</h3>
+          <button
+            onClick={async () => {
+              await handleDeleteGoal(deleteConfirmId);
+              setDeleteConfirmId(null);
+            }}
+            disabled={isDeleting}
+          >
+            Удалить
+          </button>
+          <button onClick={() => setDeleteConfirmId(null)}>Отмена</button>
+        </Modal>
       )}
-
-      <ul className="dashboard__goals-list">
-        {filteredGoals.length > 0 ? (
-          filteredGoals.map((goal) => (
-            <li className="dashboard__goals-item" key={goal.id}>
-              <GoalCard
-                goal={goal}
-                onAddStep={(stepValue, note) =>
-                  handleAddStep(goal.id, stepValue, note)
-                }
-                isAddingStep={isAddingStep}
-              />
-            </li>
-          ))
-        ) : (
-          !isLoading && (
-            <div className="goals__empty-message" role="status" aria-live="polite">
-              Нет целей по выбранным фильтрам
-            </div>
-          )
-        )}
-      </ul>
     </section>
-
-  )
-};
+  );
+}

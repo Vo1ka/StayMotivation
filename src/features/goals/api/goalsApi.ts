@@ -34,8 +34,23 @@ export const goalsApi = api.injectEndpoints({
       }),
       invalidatesTags: (result, error, { goalId }) => [{ type: 'Goal' as const, id: goalId }],
     }),
-    // ... другие endpoints
+    updateGoal: builder.mutation<Goal, { goalId: number; updates: Partial<Goal> }>({
+      query: ({ goalId, updates }) => ({
+        url: `/goals/${goalId}`,
+        method: "PATCH",
+        body: updates,
+      }),
+      invalidatesTags: (result, error, { goalId }) => [{ type: "Goal" as const, id: goalId }],
+      }),
+      deleteGoal: builder.mutation<{ success: boolean }, number>({
+        query: (goalId) => ({
+          url: `/goals/${goalId}`,
+          method: "DELETE",
+        }),
+        invalidatesTags: [{ type: "Goal" as const, id: "LIST" }],
+      }),
   }),
+  
   overrideExisting: false,
 });
 
@@ -43,4 +58,6 @@ export const {
   useGetGoalsQuery,
   useCreateGoalMutation,
   useAddStepMutation,
+  useUpdateGoalMutation,
+  useDeleteGoalMutation
 } = goalsApi;

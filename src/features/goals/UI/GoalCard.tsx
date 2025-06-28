@@ -2,25 +2,76 @@ import { useForm } from "react-hook-form";
 import type { Goal } from "../../../entities/goal/types";
 import dayjs from "dayjs";
 import "./GoalCard.css";
-import Confetti from "react-confetti";
 import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CircularProgressbar, buildStyles } from "react-circular-progressbar";
-import { IconCheck, IconPlus } from "@tabler/icons-react";
+import {
+  IconCheck,
+  IconPlus,
+  IconTrash,
+  IconEdit,
+  IconDotsVertical,
+} from "@tabler/icons-react";
+
+// Вынесенная анимация успеха
+function GoalCongrats({ onClose }: { onClose?: () => void }) {
+  useEffect(() => {
+    const t = setTimeout(() => onClose && onClose(), 1800);
+    return () => clearTimeout(t);
+  }, [onClose]);
+  return (
+    <motion.div
+      className="goal-card__congrats"
+      initial={{ opacity: 0, scale: 0.85 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.85 }}
+      role="alert"
+      aria-live="assertive"
+      style={{
+        boxShadow: "0 0 32px #43d14c7a, 0 0 0 8px #12ef9340",
+        borderRadius: 20,
+        background: "#232a2f",
+        padding: 24,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+      }}
+    >
+      <motion.div
+        initial={{ scale: 0.5, opacity: 0 }}
+        animate={{ scale: 1.3, opacity: 1 }}
+        transition={{ type: "spring", stiffness: 130, damping: 8 }}
+        style={{ marginBottom: 8 }}
+      >
+        <IconCheck size={42} color="#12ef93" stroke={2.3} />
+      </motion.div>
+      <span style={{ color: "#12ef93", fontWeight: 600, fontSize: 18 }}>
+        Цель выполнена!
+      </span>
+    </motion.div>
+  );
+}
 
 interface GoalCardProps {
   goal: Goal;
   onAddStep: (step: number, note?: string) => void;
+  onEditGoal?: (goal: Goal) => void;
+  onDeleteGoal?: (goalId: number) => void;
+  onDeleteStep?: (stepId: number, goalId: number) => void;
   isAddingStep?: boolean;
 }
 
 export function GoalCard({
   goal,
   onAddStep,
+  onEditGoal,
+  onDeleteGoal,
+  onDeleteStep,
   isAddingStep = false,
 }: GoalCardProps) {
   const [showCongrats, setShowCongrats] = useState(false);
   const wasCompleted = useRef(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const {
     register,
@@ -30,10 +81,7 @@ export function GoalCard({
   } = useForm<{ value: number; note?: string }>();
 
   const steps = goal.steps ?? [];
-  const current = steps.reduce(
-    (sum, s) => sum + Number(s.value ?? 0),
-    0
-  );
+  const current = steps.reduce((sum, s) => sum + Number(s.value ?? 0), 0);
   const targetValue = Number(goal.targetValue ?? 0);
 
   const percent =
@@ -43,14 +91,13 @@ export function GoalCard({
   const isCompleted = targetValue > 0 && current >= targetValue;
 
   useEffect(() => {
-    // Показать анимацию только если был переход "не выполнена" => "выполнена"
     if (!wasCompleted.current && isCompleted) {
       setShowCongrats(true);
-      const t = setTimeout(() => setShowCongrats(false), 2200);
-      return () => clearTimeout(t);
     }
     wasCompleted.current = isCompleted;
   }, [isCompleted]);
+
+  const handleCongratsClose = () => setShowCongrats(false);
 
   return (
     <motion.div
@@ -59,12 +106,35 @@ export function GoalCard({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 12 }}
       layout
+      style={{ position: "relative" }}
     >
       <header className="goal-card__header">
         <h3 className="goal-card__title">{goal.title}</h3>
         <div className="goal-card__progress-text">
           {current} / {goal.targetValue}
         </div>
+        <button
+          className="goal-card__menu-btn"
+          aria-label="Управление целью"
+          onClick={() => setMenuOpen((v) => !v)}
+        >
+          <IconDotsVertical size={21} />
+        </button>
+        {menuOpen && (
+          <motion.div
+            className="goal-card__menu"
+            initial={{ opacity: 0, y: 5 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 5 }}
+          >
+            <button onClick={() => onEditGoal?.(goal)}>
+              <IconEdit size={18} /> Редактировать
+            </button>
+            <button onClick={() => onDeleteGoal?.(goal.id)}>
+              <IconTrash size={18} color="#ff4d4f" /> Удалить цель
+            </button>
+          </motion.div>
+        )}
       </header>
 
       <div className="goal-card__circular-wrapper" aria-label={`Прогресс цели ${percent}%`}>
@@ -73,7 +143,7 @@ export function GoalCard({
           text={`${percent}%`}
           strokeWidth={8}
           styles={buildStyles({
-            pathColor: "#2d7af0",
+            pathColor: isCompleted ? "#43d14c" : "#2d7af0",
             trailColor: "#2d2d2d",
             textColor: "#c9d1d9",
             textSize: "24px",
@@ -83,13 +153,16 @@ export function GoalCard({
         />
       </div>
 
-      <form className="goal-card__form" onSubmit={handleSubmit(({ value, note }) => {
+      <form
+        className="goal-card__form"
+        onSubmit={handleSubmit(({ value, note }) => {
           const val = Number(value);
           if (val <= 0 || val > maxLeft) return;
           onAddStep(val, note);
           reset();
         })}
-        noValidate >
+        noValidate
+      >
         <input
           {...register("value", {
             required: "Введите значение",
@@ -144,46 +217,63 @@ export function GoalCard({
         {steps.length === 0 ? (
           <div className="goal-card__no-steps">Пока нет шагов</div>
         ) : (
-          steps.map((step) => (
-            <motion.div
-              key={step.id}
-              className="goal-card__step"
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              layout
-              title={step.note || undefined}
-            >
-              <time dateTime={step.createdAt}>
-                {dayjs(step.createdAt).format("DD.MM.YY")}
-              </time>
-              : +{step.value}
-              {step.note && (
-                <span className="goal-card__step-note" aria-label={`Комментарий: ${step.note}`}>
-                  {" "}– {step.note}
+          <AnimatePresence>
+            {steps.map((step) => (
+              <motion.div
+                key={step.id}
+                className="goal-card__step"
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 10 }}
+                layout
+                title={step.note || undefined}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 8,
+                  background: "#232a2f",
+                  borderRadius: 999,
+                  padding: "2px 12px",
+                  marginBottom: 4,
+                }}
+              >
+                <span>
+                  <time dateTime={step.createdAt}>
+                    {dayjs(step.createdAt).format("DD.MM.YY")}
+                  </time>
+                  : +{step.value}
                 </span>
-              )}
-            </motion.div>
-          ))
+                {step.note && (
+                  <span className="goal-card__step-note" aria-label={`Комментарий: ${step.note}`}>
+                    {" "}– {step.note}
+                  </span>
+                )}
+                {onDeleteStep && (
+                  <button
+                    className="goal-card__step-delete"
+                    aria-label="Удалить шаг"
+                    onClick={() => onDeleteStep(step.id, goal.id)}
+                    style={{
+                      background: "transparent",
+                      border: "none",
+                      cursor: "pointer",
+                      color: "#888",
+                    }}
+                  >
+                    <IconTrash size={15} />
+                  </button>
+                )}
+              </motion.div>
+            ))}
+          </AnimatePresence>
         )}
       </section>
 
       <AnimatePresence>
         {showCongrats && (
-          <motion.div
-            className="goal-card__congrats"
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.85 }}
-            role="alert"
-            aria-live="assertive"
-          >
-            <IconCheck size={32} color="#12ef93" />
-            <span>Ура! Цель выполнена! 🎉</span>
-            <Confetti numberOfPieces={220} recycle={false} />
-          </motion.div>
+          <GoalCongrats onClose={handleCongratsClose} />
         )}
       </AnimatePresence>
     </motion.div>
   );
-};
-
+}
