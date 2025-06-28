@@ -99,17 +99,19 @@ export default function GoalsSection({ activeSphere }: GoalsSectionProps) {
       )}
       {deleteConfirmId && (
         <Modal onClose={() => setDeleteConfirmId(null)}>
-          <h3>Удалить цель?</h3>
-          <button
-            onClick={async () => {
-              await handleDeleteGoal(deleteConfirmId);
-              setDeleteConfirmId(null);
-            }}
-            disabled={isDeleting}
-          >
-            Удалить
-          </button>
-          <button onClick={() => setDeleteConfirmId(null)}>Отмена</button>
+          <div className="delete-goal-modal">
+            <h3>Удалить цель?</h3>
+            <button
+              onClick={async () => {
+                await handleDeleteGoal(deleteConfirmId);
+                setDeleteConfirmId(null);
+              }}
+              disabled={isDeleting}
+            >
+              Удалить
+            </button>
+            <button onClick={() => setDeleteConfirmId(null)}>Отмена</button>
+          </div>
         </Modal>
       )}
     </section>

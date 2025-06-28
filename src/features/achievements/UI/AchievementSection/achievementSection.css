@@ -1,0 +1,66 @@
+.dashboard__achievements {
+  grid-area: achievements;
+  
+  border-radius: 1rem;
+  padding: 1.5rem 1.8rem;
+  box-shadow: 0 4px 12px rgba(18, 239, 147, 0.6);
+  color: #121317;
+  font-weight: 700;
+  font-size: 1.1rem;
+  user-select: none;
+
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard__section-title {
+  margin: 0 0 1rem 0;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: #121317;
+  user-select: none;
+}
+
+/* Список достижений */
+.dashboard__achievements-list {
+  display: grid;
+  gap: 16px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  flex: 1;
+
+}
+
+/* Плейсхолдер для пустого состояния */
+.dashboard__achievements-empty {
+  background: #232a2f;
+  padding: 24px;
+  border-radius: 16px;
+  color: #c9d1d9;
+  font-weight: 600;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dashboard__achievements-empty a {
+  color: #40e0d0;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.dashboard__achievements-empty a:hover {
+  color: #12ef93;
+}
+
+/* Ошибка загрузки */
+.dashboard__achievements-error {
+  color: #ff4d4f;
+  font-weight: 700;
+  font-size: 1rem;
+  user-select: none;
+}

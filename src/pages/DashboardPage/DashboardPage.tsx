@@ -4,7 +4,7 @@ import type { RootState } from '../../app/store';
 import './dashboard.css';
 import useGoals from '../../features/goals/hooks/useGoals';
 import GoalsSection from '../../features/goals/UI/GoalsSection';
-import { AchievementsSection } from '../../features/achievements/UI/AchievementSection';
+import { AchievementsSection } from '../../features/achievements/UI/AchievementSection/AchievementSection';
 import { useState, useEffect } from 'react';
 import type { UserAchievement } from '../../entities/achievements/types';
 import { FeedSection } from '../../features/feed/UI/FeedSection';

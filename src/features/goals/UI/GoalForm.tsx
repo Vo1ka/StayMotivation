@@ -95,7 +95,11 @@ export default function GoalForm({ onCreate, isLoading , initialValues, submitLa
           </select>
 
           <label htmlFor="title">Название</label>
-          <input id="title" {...register("title", { required: "Введите название цели" })} placeholder="Название" className={errors.title ? "input--error" : ""} />
+          <input id="title" 
+          {...register("title", { required: "Введите название цели" })} 
+          placeholder="Название" 
+          className={`input ${errors.title ? "input--error" : ""}`} 
+          />
           {errors.title && <span className="form-error">{errors.title.message}</span>}
 
           <label htmlFor="targetValue">Целевое значение</label>

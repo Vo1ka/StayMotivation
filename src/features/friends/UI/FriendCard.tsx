@@ -1,13 +1,19 @@
-import type { Friend } from "../../../entities/friends/types";
+import type { User } from "../../../entities/user/types";
 
-export function FriendCard({ friend }: { friend: Friend }) {
+interface FriendCardProps {
+  user: User;
+  onProfile?: () => void;
+}
+
+export function FriendCard({ user, onProfile }: FriendCardProps) {
   return (
     <div className="friend-card">
-      <img className="friend-card__avatar" src={friend.avatarUrl} alt={friend.name} />
-      <span className="friend-card__name">{friend.name}</span>
-      <span className="friend-card__progress">{friend.progress}%</span>
-      <button className="friend-card__profile-btn">👁‍ Перейти в профиль</button>
-      {/* Можно добавить "удалить"/"лайкнуть" и т.д. */}
+      <img className="friend-card__avatar" src={user.avatarUrl || ''} alt={user.name ? user.name: 'Avatar'} />
+      <span className="friend-card__name">{user.name}</span>
+      {/* progress или другая мета-инфа, если есть */}
+      <button className="friend-card__profile-btn" onClick={onProfile}>
+        Перейти в профиль
+      </button>
     </div>
   );
 }

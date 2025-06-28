@@ -18,7 +18,7 @@
   margin-bottom: 0.3em;
   user-select: none;
 }
-
+.goal-form.dark input,
 .goal-form.dark select,
 .goal-form.dark input[type="text"],
 .goal-form.dark input[type="number"],

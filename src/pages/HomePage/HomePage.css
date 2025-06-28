@@ -94,6 +94,7 @@
   margin: 0 auto;
   padding: 0 1.5rem; /* боковые отступы для предотвращения прижатия */
   box-sizing: border-box;
+  
 }
 
 .homepage__features-title {

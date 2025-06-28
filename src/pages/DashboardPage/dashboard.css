@@ -47,21 +47,6 @@
   max-height: 100%;
 }
 
-.dashboard__achievements {
-  grid-area: achievements;
-  background: linear-gradient(90deg, #2d7af0 70%, #12ef93 95%);
-  border-radius: 1rem;
-  padding: 1.5rem 1.8rem;
-  box-shadow: 0 4px 12px rgba(18, 239, 147, 0.6);
-  color: #121317;
-  font-weight: 700;
-  font-size: 1.1rem;
-  user-select: none;
-  max-height: 48%;
-  overflow-y: auto;
-  margin-bottom: 1rem;
-}
-
 .dashboard__friends {
   grid-area: friends;
   background: #1e222a;
@@ -87,9 +72,7 @@
   max-height: 280px; /* фиксированная высота, можно подстроить */
 }
 
-/* Списки */
-.dashboard__goals-list,
-.dashboard__achievements-list,
+
 .dashboard__friends-list,
 .dashboard__feed-list,
 .dashboard__spheres-list {
@@ -102,16 +85,12 @@
 
 /* Скроллбар стили для колонок с overflow */
 .dashboard__spheres::-webkit-scrollbar,
-.dashboard__goals::-webkit-scrollbar,
-.dashboard__achievements::-webkit-scrollbar,
 .dashboard__friends::-webkit-scrollbar,
 .dashboard__feed::-webkit-scrollbar {
   width: 7px;
 }
 
 .dashboard__spheres::-webkit-scrollbar-thumb,
-.dashboard__goals::-webkit-scrollbar-thumb,
-.dashboard__achievements::-webkit-scrollbar-thumb,
 .dashboard__friends::-webkit-scrollbar-thumb,
 .dashboard__feed::-webkit-scrollbar-thumb {
   background: rgba(45, 122, 240, 0.4);
@@ -134,8 +113,6 @@
     height: auto;
   }
   .dashboard__spheres,
-  .dashboard__goals,
-  .dashboard__achievements,
   .dashboard__friends,
   .dashboard__feed {
     max-height: none;
