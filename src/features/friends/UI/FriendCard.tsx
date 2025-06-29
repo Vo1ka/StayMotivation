@@ -4,9 +4,10 @@ interface FriendCardProps {
   user: User;
   onProfile?: () => void;
   extra?: React.ReactNode;
+  actionButton?: React.ReactNode;
 }
 
-export function FriendCard({ user, onProfile, extra }: FriendCardProps) {
+export function FriendCard({ user, onProfile, extra, actionButton }: FriendCardProps) {
   return (
     <div className="friend-card">
       <img className="friend-card__avatar" src={user.avatarUrl || ''} alt={user.name || 'Avatar'} />
@@ -15,6 +16,7 @@ export function FriendCard({ user, onProfile, extra }: FriendCardProps) {
         Профиль
       </button>
       {extra}
+      {actionButton && <div className="friend-card__actions">{actionButton}</div>}
     </div>
   );
 }

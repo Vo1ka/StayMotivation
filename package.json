@@ -17,6 +17,7 @@
     "date-fns": "^4.1.0",
     "dayjs": "^1.11.13",
     "framer-motion": "^12.19.2",
+    "lodash.debounce": "^4.0.8",
     "nanoid": "^5.1.5",
     "react": "^19.1.0",
     "react-circular-progressbar": "^2.2.0",

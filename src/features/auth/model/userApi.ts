@@ -35,6 +35,9 @@ export const userApi = api.injectEndpoints({
       }),
       invalidatesTags: [{ type: "User", id: "ME" }],
     }),
+    searchUsers: builder.query<User[], string>({
+      query: (query) => `/users/search?query=${encodeURIComponent(query)}`,
+    }),
   }),
   overrideExisting: false,
 });
@@ -44,4 +47,5 @@ export const {
   useGetUserByIdQuery,
   useUpdateProfileMutation,
   useDeleteProfileMutation,
+  useSearchUsersQuery
 } = userApi;

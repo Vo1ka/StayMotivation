@@ -3,43 +3,39 @@ import type { Friendship } from '../../entities/friends/types';
 
 export const friendsApi = api.injectEndpoints({
   endpoints: (builder) => ({
-    // Получить друзей и заявки (все дружбы, где ты requester или addressee)
+    // Список подтвержденных друзей (или всех friendship, если бэк это поддерживает)
     getFriends: builder.query<Friendship[], void>({
       query: () => '/friends',
       providesTags: [{ type: 'Friends', id: 'LIST' }],
     }),
 
-    // Отправить заявку в друзья
+    // Заявки в друзья (pending, входящие и/или исходящие)
+    getFriendRequests: builder.query<Friendship[], void>({
+      query: () => '/friends/requests',
+      providesTags: [{ type: 'Friends', id: 'REQUESTS' }],
+    }),
+
+    // Остальные мутации (добавление, принятие, отклонение)
     sendFriendRequest: builder.mutation<Friendship, { userId: number }>({
       query: ({ userId }) => ({
         url: `/friends/request/${userId}`,
         method: 'POST',
       }),
-      invalidatesTags: [{ type: 'Friends', id: 'LIST' }],
+      invalidatesTags: [{ type: 'Friends', id: 'LIST' }, { type: 'Friends', id: 'REQUESTS' }],
     }),
-
-    // Принять заявку в друзья
     acceptFriendRequest: builder.mutation<Friendship, { friendshipId: number }>({
       query: ({ friendshipId }) => ({
         url: `/friends/accept/${friendshipId}`,
         method: 'POST',
       }),
-      invalidatesTags: [{ type: 'Friends', id: 'LIST' }],
+      invalidatesTags: [{ type: 'Friends', id: 'LIST' }, { type: 'Friends', id: 'REQUESTS' }],
     }),
-
-    // Отклонить заявку или удалить друга
     removeFriend: builder.mutation<{ success: boolean }, { friendshipId: number }>({
       query: ({ friendshipId }) => ({
         url: `/friends/${friendshipId}`,
         method: 'DELETE',
       }),
-      invalidatesTags: [{ type: 'Friends', id: 'LIST' }],
-    }),
-
-    // Получить список всех входящих заявок (если нужно отдельным списком)
-    getFriendRequests: builder.query<Friendship[], void>({
-      query: () => '/friends/requests',
-      providesTags: [{ type: 'Friends', id: 'REQUESTS' }],
+      invalidatesTags: [{ type: 'Friends', id: 'LIST' }, { type: 'Friends', id: 'REQUESTS' }],
     }),
   }),
   overrideExisting: false,
@@ -47,8 +43,8 @@ export const friendsApi = api.injectEndpoints({
 
 export const {
   useGetFriendsQuery,
+  useGetFriendRequestsQuery,
   useSendFriendRequestMutation,
   useAcceptFriendRequestMutation,
   useRemoveFriendMutation,
-  useGetFriendRequestsQuery,
 } = friendsApi;
