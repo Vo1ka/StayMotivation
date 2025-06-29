@@ -1,0 +1,84 @@
+.privacypage {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  color: #c9d1d9;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.privacypage__hero {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.privacypage__title {
+  font-weight: 800;
+  font-size: 2rem;
+  color: #2d7af0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  user-select: none;
+}
+
+.privacypage__icon {
+  color: #12ef93;
+  display: inline-flex;
+}
+
+.privacypage__subtitle {
+  font-size: 1.1rem;
+  color: #a0aec0;
+  margin-top: 0.5rem;
+  user-select: text;
+}
+
+.privacypage__content {
+  background: #121317;
+  border-radius: 1.2rem;
+  padding: 1.8rem 2rem;
+  box-shadow: 0 6px 20px rgba(18, 239, 147, 0.4);
+  user-select: text;
+}
+
+.privacypage__content h2 {
+  color: #12ef93;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  margin-bottom: 0.8rem;
+  font-size: 1.3rem;
+}
+
+.privacypage__content ul {
+  margin-left: 1.2rem;
+  margin-bottom: 1rem;
+  list-style: disc inside;
+  color: #c9d1d9;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.privacypage__content ul ul {
+  list-style: circle inside;
+  margin-left: 1rem;
+}
+
+.privacypage__content p {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #c9d1d9;
+}
+
+.privacypage__link {
+  color: #40e0d0;
+  text-decoration: underline;
+  transition: color 0.3s ease;
+}
+
+.privacypage__link:hover,
+.privacypage__link:focus {
+  color: #12ef93;
+  outline: none;
+}

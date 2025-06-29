@@ -1,0 +1,128 @@
+.profile-page {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 2.5rem;
+  padding: 2rem;
+  color: #c9d1d9;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  background: #121317;
+  box-sizing: border-box;
+}
+
+.profile-page__sidebar {
+  background: #1e222a;
+  border-radius: 1.5rem;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 8px 24px rgba(18, 239, 147, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  user-select: none;
+}
+
+.profile-page__avatar-container {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin-bottom: 1rem;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 20px #12ef93;
+}
+
+.profile-page__avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.profile-page__edit-btn {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: #12ef93;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  color: #121317;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px #12ef93;
+  transition: background-color 0.3s ease;
+}
+
+.profile-page__edit-btn:hover {
+  background: #0bb66f;
+}
+
+.profile-page__username {
+  font-weight: 700;
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.profile-page__level {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #12ef93;
+  margin-bottom: 1.5rem;
+  user-select: none;
+}
+
+/* Навигация вкладок */
+.profile-page__tabs {
+  display: flex;
+  gap: 1.2rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid #2d7af0;
+}
+
+.profile-page__tab {
+  background: transparent;
+  border: none;
+  color: #a0aec0;
+  font-weight: 600;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.profile-page__tab svg {
+  stroke: #a0aec0;
+  transition: stroke 0.3s ease;
+}
+
+.profile-page__tab--active {
+  color: #12ef93;
+  border-bottom-color: #12ef93;
+}
+
+.profile-page__tab--active svg {
+  stroke: #12ef93;
+}
+
+.profile-page__tab:hover:not(.profile-page__tab--active) {
+  color: #12ef93;
+}
+
+.profile-page__tab:hover:not(.profile-page__tab--active) svg {
+  stroke: #12ef93;
+}
+
+/* Контент вкладок */
+.profile-page__tab-content {
+  min-height: 400px; /* подберите под контент */
+  user-select: text;
+}

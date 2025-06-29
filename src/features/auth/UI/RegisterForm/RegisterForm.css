@@ -1,0 +1,96 @@
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.register-form__title {
+  color: #12ef93;
+  font-size: 1.8rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  user-select: none;
+}
+
+.register-form__input {
+  background: #1e222a;
+  border: 1.6px solid #2d7af0;
+  border-radius: 2em;
+  padding: 0.8em 1.3em;
+  font-size: 1rem;
+  color: #c9d1d9;
+  outline-offset: 2px;
+  outline-color: transparent;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.register-form__input::placeholder {
+  color: #7a8099;
+}
+
+.register-form__input:focus {
+  border-color: #12ef93;
+  box-shadow: 0 0 12px #12ef93cc;
+  color: #fff;
+}
+
+.register-form__button {
+  background: linear-gradient(90deg, #2d7af0, #12ef93);
+  color: #121317;
+  font-weight: 700;
+  border: none;
+  border-radius: 2em;
+  padding: 1em 0;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(18, 239, 147, 0.85);
+  user-select: none;
+  transition: background 0.3s ease, color 0.3s ease, opacity 0.2s ease;
+  width: 100%;
+  max-width: 100%;
+}
+
+.register-form__button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.register-form__button:hover:not(:disabled) {
+  background: linear-gradient(90deg, #12ef93, #2d7af0);
+  color: #fff;
+}
+
+.register-form__error {
+  color: #ef5350;
+  font-weight: 700;
+  font-size: 0.95rem;
+  user-select: text;
+  text-align: center;
+  margin-top: -0.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.register-form__footer {
+  font-size: 0.95rem;
+  color: #a0aec0;
+  text-align: center;
+  user-select: none;
+  margin-top: 1rem;
+}
+
+.register-form__link {
+  color: #40e0d0;
+  text-decoration: underline;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.register-form__link:hover,
+.register-form__link:focus {
+  color: #12ef93;
+  outline: none;
+}

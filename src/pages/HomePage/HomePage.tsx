@@ -18,7 +18,7 @@ import {
   IconQuestionMark,
 } from "@tabler/icons-react";
 import './HomePage.css'
-import Levik from './../../assets/Levik.png'
+import Levik2 from './../../assets/Levik2.jpg'
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
   visible: (custom: number) => ({
@@ -66,8 +66,8 @@ const HomePage: React.FC = () => {
         </motion.div>
         <motion.img
           className="homepage__mascot"
-          src={Levik}
-          alt="Levik"
+          src={Levik2}
+          alt="Levik2"
           loading="lazy"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}

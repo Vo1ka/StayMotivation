@@ -13,6 +13,8 @@ import PrivacyPage from '../pages/PrivacyPage/PrivacyPage';
 import FAQPage from '../pages/FAQPage/FAQPage';
 import ProtectedRoute from '../components/ProtectedRoute';
 import AchievementsPage from '../pages/AchievementPage/AchievementsPage';
+import RegisterPage from '../pages/RegisterPage/RegisterPage';
+import GroupDashboard from '../features/groups/UI/GroupDashboard/GroupDashboard';
 
 export function AppRouter() {
 
@@ -35,6 +37,14 @@ export function AppRouter() {
           </PublicRoute>
         } 
       />
+      <Route 
+        path="/register" 
+        element={
+          <PublicRoute>
+            <RegisterPage />
+          </PublicRoute>
+        } 
+      />
       <Route path="/achievements" element={<AchievementsPage />} />
 
       {/* Приватные маршруты */}
@@ -46,8 +56,15 @@ export function AppRouter() {
           </ProtectedRoute>
         }
       />
-      <Route path="/sphere/:sphereId" element={<SpherePage />} />
+      <Route path="/groups" element={
+        <ProtectedRoute>
+          <GroupDashboard />
+        </ProtectedRoute>
+        } />
 
+      <Route path="/sphere/:sphereId" element={<SpherePage />} />
+      <Route path="/profile/:userId" element={<ProfilePage />} />
+      <Route path="/profile" element={<ProfilePage />} />
       <Route
         path="/profile"
         element={

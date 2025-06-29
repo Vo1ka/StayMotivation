@@ -1,0 +1,36 @@
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at center, #122a34 0%, #0a1620 80%);
+  position: relative;
+  padding: 2rem;
+  box-sizing: border-box;
+  overflow: hidden;
+  color: #c9d1d9;
+}
+
+.register-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: url('/path-to-subtle-noise.png'); /* если используете текстуру */
+  opacity: 0.04;
+  z-index: 0;
+}
+
+.register-page__container {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  background: rgba(18, 19, 23, 0.9);
+  border-radius: 1.5rem;
+  box-shadow: 0 12px 36px rgba(18, 239, 147, 0.5);
+  padding: 3rem 3.5rem;
+  box-sizing: border-box;
+  user-select: none;
+  z-index: 1;
+}
+

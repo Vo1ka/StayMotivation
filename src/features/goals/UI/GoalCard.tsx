@@ -2,7 +2,7 @@ import { useForm } from "react-hook-form";
 import type { Goal } from "../../../entities/goal/types";
 import dayjs from "dayjs";
 import "./GoalCard.css";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CircularProgressbar, buildStyles } from "react-circular-progressbar";
 import {
@@ -68,7 +68,7 @@ export function GoalCard({
   onDeleteGoal,
   onDeleteStep,
   isAddingStep = false,
-}: GoalCardProps) {
+}: GoalCardProps){
   const [showCongrats, setShowCongrats] = useState(false);
   const wasCompleted = useRef(false);
   const [menuOpen, setMenuOpen] = useState(false);

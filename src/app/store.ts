@@ -5,8 +5,7 @@ export const store = configureStore({
   reducer: {
     auth: authReducer,
     [api.reducerPath]: api.reducer
-    // goals: goalsReducer,
-    // ...наполняется по мере развития
+
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat(api.middleware)

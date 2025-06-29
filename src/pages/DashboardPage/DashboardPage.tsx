@@ -1,8 +1,4 @@
-import { useSelector, useDispatch } from 'react-redux';
-import { logout } from '../../features/auth/model/authSlice';
-import type { RootState } from '../../app/store';
 import './dashboard.css';
-import useGoals from '../../features/goals/hooks/useGoals';
 import GoalsSection from '../../features/goals/UI/GoalsSection';
 import { AchievementsSection } from '../../features/achievements/UI/AchievementSection/AchievementSection';
 import { useState, useEffect } from 'react';
@@ -12,47 +8,17 @@ import { FriendsSection } from '../../features/friends/UI/FriendSection';
 import { SpheresSection } from '../../features/spheres/UI/SpheresSection';
 import type { Sphere } from '../../entities/spheres/types';
 import { AchievementsModal } from '../../features/achievements/UI/AchievementModal';
+import { useGetUserAchievementsQuery } from '../../features/achievements/achievementApi';
+
 
 export default function DashboardPage() {
-  const dispatch = useDispatch();
-  const user = useSelector((state: RootState) => state.auth.user);
-  const token = useSelector((state: RootState) => state.auth.accessToken);
-
-  const goals = useGoals();
-
+  const { data: userAchievements = [] } = useGetUserAchievementsQuery();
   const [newAchievementsQueue, setNewAchievementsQueue] = useState<UserAchievement[]>([]);
-  const [userAchievements, setUserAchievements] = useState<UserAchievement[]>([]);
   const [activeSphere, setActiveSphere] = useState<Sphere | null>(null);
-
-  // Запрос списка ачивок пользователя с бэка
-  useEffect(() => {
-    async function fetchUserAchievements() {
-      if (!token) {
-        setUserAchievements([]);
-        return;
-      }
-      try {
-        const res = await fetch('http://localhost:3000/achievements', {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          }
-        });
-        if (!res.ok) throw new Error('Ошибка загрузки достижений');
-        const data: UserAchievement[] = await res.json();
-        setUserAchievements(data);
-      } catch (error) {
-        setUserAchievements([]);
-        // Ошибка по желанию может отображаться или логгироваться
-      }
-    }
-    fetchUserAchievements();
-  }, [token, goals]); // можно убрать goals, если ачивки стабильны без постоянного обновления
-
   // Управление очередью для модалки (например, show popup при добавлении новой ачивки)
   const handleCloseAchievement = () => {
     setNewAchievementsQueue(q => q.slice(1));
   };
-
   // Пример как ты можешь обновлять очередь новых достижений при изменении userAchievements
   useEffect(() => {
     if (userAchievements.length === 0) return;

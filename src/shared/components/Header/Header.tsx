@@ -1,7 +1,7 @@
 import React from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-import { IconTarget, IconLogin, IconLogout, IconUser, IconAward, IconUsers } from "@tabler/icons-react";
+import { IconTarget, IconLogin, IconLogout, IconUser, IconAward, IconUsers, IconUsersGroup } from "@tabler/icons-react";
 import { motion } from "framer-motion";
 import "./Header.css";
 
@@ -18,16 +18,18 @@ const Header: React.FC = () => {
 
   // Ссылки для навигации (по MVP)
   const authNavLinks = [
-    { to: "/", label: "Дашборд", icon: <IconTarget size={18} /> },
+    { to: "/dashboard", label: "Дашборд", icon: <IconTarget size={18} /> },
     { to: "/friends", label: "Друзья", icon: <IconUsers size={18} /> },
     { to: "/achievements", label: "Достижения", icon: <IconAward size={18} /> },
     { to: "/profile", label: "Профиль", icon: <IconUser size={18} /> },
+    { to: "/groups", label: "Группы", icon: <IconUsersGroup size={18} /> }
   ];
 
   const guestNavLinks = [
     { to: "/", label: "Главная", icon: <IconTarget size={18} /> },
     { to: "/about", label: "О нас", icon: null },
-    { to: "/rules", label: "Правила", icon: null }
+    { to: "/rules", label: "Правила", icon: null },
+    
     // Можно добавить регистрацию, если реализуешь flow
   ];
 
