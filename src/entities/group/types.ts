@@ -1,23 +1,20 @@
+import type { User } from "../user/types";
+
 export interface Group {
   id: number;
   title: string;
   description?: string | null;
   createdAt: string;
-  // members?: GroupMember[]; // если включается в ответ
-  // goals?: GroupGoal[]; // если будет использоваться
 }
 
 export interface GroupMember {
   id: number;
   groupId: number;
   userId: number;
-  role: "owner" | "admin" | "member";
+  role: string; // "owner" | "admin" | "member"
   joinedAt: string;
-  user: {
-    id: number;
-    name: string;
-    avatarUrl?: string | null;
-  }
+  group: Group; // <-- ключевой момент!
+  user: User; // <--- обязательно!
 }
 
 export interface GroupGoal {

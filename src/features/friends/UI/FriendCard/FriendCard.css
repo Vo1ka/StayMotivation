@@ -1,0 +1,52 @@
+/* --- Карточка друга --- */
+@import url('./../friends.css');
+.friend-card {
+  background: #1e222a;
+  border-radius: 1.5rem;
+  box-shadow: 0 6px 20px rgba(18, 239, 147, 0.3);
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  user-select: none;
+  color: #c9d1d9;
+}
+
+.friend-card__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 10px #12ef93aa;
+  flex-shrink: 0;
+}
+
+.friend-card__name {
+  font-weight: 700;
+  flex-grow: 1;
+  user-select: text;
+}
+
+.friend-card__profile-btn {
+  background: linear-gradient(90deg, #2d7af0, #12ef93);
+  border: none;
+  border-radius: 2em;
+  padding: 0.5em 1.4em;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #121317;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(18, 239, 147, 0.7);
+  transition: background 0.3s ease, color 0.3s ease;
+  user-select: none;
+}
+
+.friend-card__profile-btn:hover {
+  background: linear-gradient(90deg, #12ef93, #2d7af0);
+  color: #fff;
+}
+
+.friend-card__actions {
+  display: flex;
+  gap: 0.8rem;
+}

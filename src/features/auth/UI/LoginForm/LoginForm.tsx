@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import './LoginForm.css'
 import type { AppDispatch, RootState } from '../../../../app/store';
 import { login } from '../../model/authSlice';
@@ -59,9 +59,9 @@ export default function LoginForm() {
     {error && <div className="login-form__error" role="alert" aria-live="assertive">{error}</div>}
 
     <div className="login-form__footer">
-      <a href="/forgot" className="login-form__link" tabIndex={0}>Забыли пароль?</a>
+      <Link to={"/forgot"} className="login-form__link" tabIndex={0}>Забыли пароль?</Link>
       <span className="login-form__divider" aria-hidden="true">·</span>
-      <a href="/register" className="login-form__link" tabIndex={0}>Регистрация</a>
+      <Link to={"/register"} className="login-form__link" tabIndex={0}>Регистрация</Link>
     </div>
   </form>
 

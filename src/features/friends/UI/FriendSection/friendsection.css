@@ -1,0 +1,11 @@
+.dashboard__friends {
+  grid-area: friends;
+  background: #1e222a;
+  border-radius: 1rem;
+  padding: 1.8rem 1.8rem;
+  box-shadow: 0 6px 25px rgba(15, 20, 30, 0.85);
+  font-size: 0.97rem;
+  color: #c9d1d9;
+  overflow-y: auto;
+  max-height: 48%;
+}

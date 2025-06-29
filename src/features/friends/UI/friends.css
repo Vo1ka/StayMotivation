@@ -1,0 +1,38 @@
+/* Общие кнопки */
+.btn {
+  border: none;
+  border-radius: 2em;
+  padding: 0.4em 1.2em;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Специфичные кнопки */
+.btn--accept {
+  background: linear-gradient(90deg, #12ef93, #2d7af0);
+  color: #121317;
+  box-shadow: 0 0 8px #12ef93aa;
+}
+
+.btn--accept:hover:not(:disabled) {
+  background: linear-gradient(90deg, #2d7af0, #12ef93);
+  color: #fff;
+}
+
+.btn--decline {
+  background: #ef5350;
+  color: #fff;
+  box-shadow: 0 0 8px #ef5350aa;
+}
+
+.btn--decline:hover:not(:disabled) {
+  background: #d32f2f;
+}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import './RegisterForm.css';
 import type { AppDispatch, RootState } from '../../../../app/store';
 import { register } from '../../model/authSlice';
@@ -100,7 +100,7 @@ export default function RegisterForm() {
 
         <div className="register-form__footer">
         Уже есть аккаунт?{' '}
-        <a href="/login" className="register-form__link" tabIndex={0}>Войти</a>
+        <Link to={"/login"} className="register-form__link" tabIndex={0}>Войти</Link>
         </div>
     </form>
     );

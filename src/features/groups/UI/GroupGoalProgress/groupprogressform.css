@@ -1,0 +1,54 @@
+.group-goal-progress-form {
+  margin-top: 0.8rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.group-goal-progress-form input[type="number"] {
+  width: 100px;
+  padding: 0.5em 1em;
+  border-radius: 2em;
+  border: 1.6px solid #2d7af0;
+  background: #1e222a;
+  font-size: 1rem;
+  color: #c9d1d9;
+  outline-offset: 2px;
+  outline-color: transparent;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.group-goal-progress-form input[type="number"]::placeholder {
+  color: #7a8099;
+}
+
+.group-goal-progress-form input[type="number"]:focus {
+  border-color: #12ef93;
+  box-shadow: 0 0 10px #12ef93aa;
+  color: #fff;
+}
+
+.group-goal-progress-form button {
+  background: linear-gradient(90deg, #2d7af0, #12ef93);
+  color: #121317;
+  font-weight: 700;
+  border: none;
+  border-radius: 2em;
+  padding: 0.7em 1.6em;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(18, 239, 147, 0.7);
+  user-select: none;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.group-goal-progress-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.group-goal-progress-form button:hover:not(:disabled) {
+  background: linear-gradient(90deg, #12ef93, #2d7af0);
+  color: #fff;
+}

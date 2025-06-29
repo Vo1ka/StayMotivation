@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { GroupCreateForm } from "../GroupCreateForm/GroupCreateForm";
-import { GroupList } from "../GroupList/GorupList";
-import { GroupMembers } from "../GroupMembers/GroupMembers";
-
-
+import GroupCreateForm from "../GroupCreateForm/GroupCreateForm";
+import GroupGoals from "../GroupGoal/GroupGoals";
+import GroupList from "../GroupList/GroupList";
+import GroupMembers from "../GroupMembers/GroupMembers";
+import GroupSearch from "../GroupSearch/GroupsSearch";
+import './groupDashboard.css'
 export default function GroupDashboard() {
   const [selectedGroupId, setSelectedGroupId] = useState<number | null>(null);
   const [showCreate, setShowCreate] = useState(false);
@@ -14,12 +15,16 @@ export default function GroupDashboard() {
       <button onClick={() => setShowCreate(s => !s)} style={{ margin: "8px 0" }}>
         {showCreate ? "Скрыть создание" : "Создать новую группу"}
       </button>
-      {showCreate && <GroupCreateForm onSuccess={() => setShowCreate(false)} />}
+      {showCreate && <GroupCreateForm onSuccess={() => setShowCreate(!showCreate)} />}
+      <GroupSearch onJoinSuccess={setSelectedGroupId} />
       <GroupList onSelectGroup={setSelectedGroupId} />
+
       {selectedGroupId && (
-        <div style={{ marginTop: 24 }}>
+        <div>
           <h3>Участники группы</h3>
           <GroupMembers groupId={selectedGroupId} />
+          <h3>Цели группы</h3>
+          <GroupGoals groupId={selectedGroupId} />
         </div>
       )}
     </section>

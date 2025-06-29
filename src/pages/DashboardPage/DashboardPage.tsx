@@ -4,7 +4,7 @@ import { AchievementsSection } from '../../features/achievements/UI/AchievementS
 import { useState, useEffect } from 'react';
 import type { UserAchievement } from '../../entities/achievements/types';
 import { FeedSection } from '../../features/feed/UI/FeedSection';
-import { FriendsSection } from '../../features/friends/UI/FriendSection';
+import { FriendsSection } from '../../features/friends/UI/FriendSection/FriendSection';
 import { SpheresSection } from '../../features/spheres/UI/SpheresSection';
 import type { Sphere } from '../../entities/spheres/types';
 import { AchievementsModal } from '../../features/achievements/UI/AchievementModal';

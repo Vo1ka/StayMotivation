@@ -3,19 +3,14 @@ import type { Friendship } from '../../entities/friends/types';
 
 export const friendsApi = api.injectEndpoints({
   endpoints: (builder) => ({
-    // Список подтвержденных друзей (или всех friendship, если бэк это поддерживает)
     getFriends: builder.query<Friendship[], void>({
       query: () => '/friends',
       providesTags: [{ type: 'Friends', id: 'LIST' }],
     }),
-
-    // Заявки в друзья (pending, входящие и/или исходящие)
     getFriendRequests: builder.query<Friendship[], void>({
       query: () => '/friends/requests',
       providesTags: [{ type: 'Friends', id: 'REQUESTS' }],
     }),
-
-    // Остальные мутации (добавление, принятие, отклонение)
     sendFriendRequest: builder.mutation<Friendship, { userId: number }>({
       query: ({ userId }) => ({
         url: `/friends/request/${userId}`,

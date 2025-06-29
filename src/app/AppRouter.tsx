@@ -15,6 +15,7 @@ import ProtectedRoute from '../components/ProtectedRoute';
 import AchievementsPage from '../pages/AchievementPage/AchievementsPage';
 import RegisterPage from '../pages/RegisterPage/RegisterPage';
 import GroupDashboard from '../features/groups/UI/GroupDashboard/GroupDashboard';
+import GroupDetailsPage from '../pages/GroupDetailsPage/GroupDetailsPage';
 
 export function AppRouter() {
 
@@ -53,6 +54,14 @@ export function AppRouter() {
         element={
           <ProtectedRoute>
             <DashboardPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path={`/groups/:groupId`}
+        element={
+          <ProtectedRoute>
+            <GroupDetailsPage />
           </ProtectedRoute>
         }
       />
