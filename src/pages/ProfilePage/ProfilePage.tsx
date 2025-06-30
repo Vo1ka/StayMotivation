@@ -49,7 +49,14 @@ export default function ProfilePage() {
   });
   
 
-
+  function getFullAvatarUrl(avatarUrl?: string | null): string {
+  if (!avatarUrl) return "";
+  // Если уже абсолютный путь (http/https), ничего не делай
+  if (avatarUrl.startsWith("http://") || avatarUrl.startsWith("https://")) return avatarUrl;
+  // Для production можно использовать import.meta.env.VITE_API_URL или process.env.REACT_APP_API_URL
+  const baseUrl = "http://localhost:3000"; // или вынеси в ENV
+  return `${baseUrl}${avatarUrl.startsWith("/") ? "" : "/"}${avatarUrl}`;
+  }
   // TODO: при появлении backend/кастомизации — загружать настройки из API/localStorage для себя
 
   const [updateProfile, { isLoading: isUpdating }] = useUpdateProfileMutation();
@@ -90,7 +97,7 @@ export default function ProfilePage() {
       <ProfileBanner
         stickers={bannerSettings.stickers}
         username={user.name || "Без имени"}
-        avatarUrl={user.avatarUrl || ''}
+        avatarUrl={getFullAvatarUrl(user.avatarUrl) || ''}
       />
       <div className="profile-tabs">
         {tabs
@@ -118,7 +125,7 @@ export default function ProfilePage() {
       {isMyProfile && activePopup === 'settings' && user && (
         <ProfileSettingsPanel
         user={user}  
-        onSave={handleProfileSave}
+        onSave={()=>handleProfileSave}
         close={() => setActivePopup(null)}
         isLoading={isUpdating}
         />
