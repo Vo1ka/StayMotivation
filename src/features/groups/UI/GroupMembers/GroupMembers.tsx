@@ -2,7 +2,7 @@ import { useSelector } from "react-redux";
 import type { RootState } from "../../../../app/store";
 import { useGetGroupMembersQuery, useRemoveGroupMemberMutation, useChangeGroupMemberRoleMutation, useLeaveGroupMutation } from "../../groupsApi";
 import { useState } from "react";
-
+import './groupmembers.css'
 
 export default function GroupMembers({ groupId }: { groupId: number }) {
   const user = useSelector((state: RootState) => state.auth.user);

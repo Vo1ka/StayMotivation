@@ -1,14 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import type { RootState } from "../../../app/store";
-
-export interface User {
-  id: number;
-  name: string;
-  email: string;
-  avatarUrl?: string;
-  bio?: string;
-  privacy?: "public" | "private" | "friends-only";
-}
+import type { User } from "../../../entities/user/types";
 
 // Чтение/сохранение токена (можно сделать файлом-утилитой)
 const TOKEN_KEY = "motivate_jwt";

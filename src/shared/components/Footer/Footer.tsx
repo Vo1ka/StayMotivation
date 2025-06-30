@@ -1,6 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { IconBrandTelegram, IconBrandDiscord } from "@tabler/icons-react";
+import Logo from './../../../assets/Logo.png'
+
+
 import './Footer.css'
 const currentYear = new Date().getFullYear();
 
@@ -8,7 +11,9 @@ const Footer: React.FC = () => (
   <footer className="footer">
     <div className="footer__container">
       <div className="footer__main">
-        <div className="footer__brand" aria-label="Логотип LevelUp">🎯 LevelUp</div>
+        <div className="footer__brand" aria-label="Логотип LevelUp">
+          <img src={Logo} alt="Logo" />
+          </div>
         <div className="footer__desc">
           Платформа для роста, достижений и игры<br />
           <span className="footer__tagline">Вдохновляйся каждый день!</span>

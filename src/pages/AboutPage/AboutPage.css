@@ -37,10 +37,33 @@
   margin-left: auto;
   margin-right: auto;
 }
+/* Maskot */
+
+.aboutpage__mascot-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 2rem 0; /* отступ сверху и снизу */
+  user-select: none;
+}
+
+.aboutpage__mascot {
+  max-width: 240px;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 0 12px rgba(18, 239, 147, 0.6)); /* мягкое свечение */
+  transition: transform 0.3s ease;
+}
+
+.aboutpage__mascot-wrapper:hover .aboutpage__mascot {
+  transform: scale(1.05);
+}
 
 /* VALUES */
 .aboutpage__values {
   margin-bottom: 4rem;
+  text-align: center;
 }
 
 .aboutpage__values h2 {
@@ -72,6 +95,7 @@
 /* BENEFITS */
 .aboutpage__benefits {
   margin-bottom: 4rem;
+  text-align: center;
 }
 
 .aboutpage__benefits h2 {
@@ -84,7 +108,7 @@
 
 .aboutpage__benefits-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 2rem;
 }
 

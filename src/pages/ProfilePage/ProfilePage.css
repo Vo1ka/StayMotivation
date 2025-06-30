@@ -1,6 +1,6 @@
 .profile-page {
-  display: grid;
-  grid-template-columns: 280px 1fr;
+  display: flex;
+  flex-direction: column;
   gap: 2.5rem;
   padding: 2rem;
   color: #c9d1d9;
@@ -77,14 +77,16 @@
 }
 
 /* Навигация вкладок */
-.profile-page__tabs {
-  display: flex;
-  gap: 1.2rem;
-  margin-bottom: 1.5rem;
-  border-bottom: 2px solid #2d7af0;
+.profile-tabs {
+    display: flex;
+    gap: 1.2rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #2d7af0;
+    padding: 0 30px;
+
 }
 
-.profile-page__tab {
+.profile-tabs {
   background: transparent;
   border: none;
   color: #a0aec0;
@@ -93,23 +95,25 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.6rem 1rem;
+  padding: 0.6rem 1.2rem 0.6rem 1.2rem;
   cursor: pointer;
   border-bottom: 3px solid transparent;
-  transition: color 0.3s ease, border-color 0.3s ease;
+  transition: color 0.3s, border-color 0.3s;
+  outline: none;
+
 }
 
-.profile-page__tab svg {
-  stroke: #a0aec0;
-  transition: stroke 0.3s ease;
-}
-
-.profile-page__tab--active {
+.profile-tabs button.active {
   color: #12ef93;
   border-bottom-color: #12ef93;
 }
-
-.profile-page__tab--active svg {
+.profile-tabs button.active svg {
+  stroke: #12ef93;
+}
+.profile-tabs button:not(.active):hover {
+  color: #12ef93;
+}
+.profile-tabs button:not(.active):hover svg {
   stroke: #12ef93;
 }
 

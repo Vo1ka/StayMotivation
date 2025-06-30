@@ -4,7 +4,7 @@ import GroupGoals from "../../features/groups/UI/GroupGoal/GroupGoals";
 import GroupMembers from "../../features/groups/UI/GroupMembers/GroupMembers";
 import GroupGoalLeaderboard from "../../features/groups/UI/GroupLeaderboard/GroupLeaderboard";
 import GroupChat from "../../features/groups/UI/GroupMessage/GroupChat";
-
+import './GroupDetailsPage.css'
 
 export default function GroupDetailsPage() {
   const { groupId } = useParams<{ groupId: string }>();
@@ -15,7 +15,7 @@ export default function GroupDetailsPage() {
   if (!group) return <div>Группа не найдена</div>;
 
   return (
-    <section className="dashboard__section dashboard__group-details">
+    <section className="grouppage">
       <h2>{group.title}</h2>
       {group.description && <p>{group.description}</p>}
       <GroupMembers groupId={numGroupId} />

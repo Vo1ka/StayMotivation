@@ -1,5 +1,4 @@
 import dayjs from 'dayjs';
-import { useState } from 'react';
 import { useGetUserAchievementsQuery } from '../../achievementApi';
 import { AchievementCard } from '../AchievementCard/AchievementCard';
 import './achievementSection.css'

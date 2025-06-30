@@ -1,0 +1,32 @@
+.grouppage {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1rem 2rem;
+  color: #c9d1d9;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  user-select: text;
+}
+
+.grouppage h2 {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #12ef93;
+  margin-bottom: 0.5rem;
+  user-select: text;
+}
+
+.grouppage p {
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: #b8c1cc;
+  margin-bottom: 1.5rem;
+  user-select: text;
+}
+
+.grouppage h3 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #2d7af0;
+  margin: 2rem 0 1rem 0;
+  user-select: none;
+}

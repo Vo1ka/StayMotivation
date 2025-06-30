@@ -1,5 +1,8 @@
 import { useGetGroupGoalLeaderboardQuery } from "../../groupsApi";
 import './groupLeaderboard.css'
+
+
+
 interface LeaderboardEntry {
   user: { id: number; name: string; avatarUrl?: string | null };
   progress: number;

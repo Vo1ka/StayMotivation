@@ -36,6 +36,23 @@
   filter: drop-shadow(0 0 10px #12ef93);
 }
 
+.footer__brand img {
+  height: 80px;
+  max-width: 160px;
+  width: auto;
+  filter: drop-shadow(0 0 8px #12ef93);
+  transition: filter 0.3s ease, transform 0.3s ease;
+  user-select: none;
+  pointer-events: none;
+}
+
+.footer__brand:hover img,
+.footer__brand:focus-visible img {
+  filter: drop-shadow(0 0 12px #1affb1);
+  transform: scale(1.05);
+  outline: none;
+}
+
 .footer__desc {
   font-size: 1.05rem;
   margin-bottom: 18px;

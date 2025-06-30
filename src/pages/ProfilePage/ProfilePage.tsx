@@ -1,21 +1,26 @@
+import { useParams } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { useEffect, useState } from "react";
+import { useState, useEffect } from "react";
 import { IconTarget, IconTrophy, IconUserCircle, IconSettings } from "@tabler/icons-react";
 import ProfileBanner from "./ProfileBanner/ProfileBanner";
-import WidgetsContainer, { type WidgetKey } from "./ProfileWidgetContainer/WidgetsContainer";
+import WidgetsContainer from "./ProfileWidgetContainer/WidgetsContainer";
 import ProfileSettingsPanel from "./ProfileSettingsPanel/ProfileSettingsPanel";
 import Popups from "./Popups/Popups";
-import { useParams } from "react-router-dom";
+import { useGetUserByIdQuery, useGetMyProfileQuery, useUpdateProfileMutation } from "../../features/auth/model/userApi";
 import type { RootState } from "../../app/store";
-import { useGetUserByIdQuery, useGetMyProfileQuery } from "../../features/auth/model/userApi";
+import type { WidgetKey } from "../../entities/widgets/types";
+import './ProfilePage.css'
+import type { User } from "../../entities/user/types";
+import { useGetFeedQuery } from "../../features/feed/feedApi";
+import { useGetGoalsQuery } from "../../features/goals/api/goalsApi";
+import { useGetUserAchievementsQuery } from "../../features/achievements/achievementApi";
 
-const tabs: { id: WidgetKey; label: string; icon: any; onlyMine?: boolean }[] = [
+const tabs = [
   { id: "goals", label: "Цели", icon: IconTarget },
   { id: "achievements", label: "Достижения", icon: IconTrophy },
+  { id: "activity", label: "История", icon: IconUserCircle },
   { id: "settings", label: "Настройки", icon: IconSettings, onlyMine: true },
 ];
-
-type WidgetLayoutItem = { i: WidgetKey; x: number; y: number; w: number; h: number };
 
 export default function ProfilePage() {
   const { userId } = useParams();
@@ -23,7 +28,7 @@ export default function ProfilePage() {
 
   const isMyProfile = !userId || String(userId) === String(myUser?.id);
 
-  // Загружаем профиль: если свой — через стор, если чужой — через RTK Query
+  // RTK Query: свой профиль или чужой
   const { data: otherUser, isLoading: isOtherUserLoading } = useGetUserByIdQuery(Number(userId), {
     skip: isMyProfile || !userId,
   });
@@ -35,40 +40,54 @@ export default function ProfilePage() {
 
   const [activeTab, setActiveTab] = useState<WidgetKey>("goals");
   const [activePopup, setActivePopup] = useState<string | null>(null);
-
-  // TODO: Подгружай кастомные настройки (баннер, layout) только для себя, для чужого профиля не давай редактировать
+  
+  // Заглушки для фронта (пока нет backend-кастомизации)
   const [bannerSettings, setBannerSettings] = useState({
     backgroundUrl: user?.bannerUrl || "",
     overlayColor: user?.overlayColor || "rgba(18, 239, 147, 0.4)",
     stickers: user?.stickers || [],
   });
+  
 
-  const [widgetsLayout, setWidgetsLayout] = useState([]); // типизируй если есть структура
-  const widgetsData: Record<WidgetKey, any> = {
-  goals: [],
-  achievements: [],
-  activity: [],
-  settings: []
-  // ... другие, если есть
-};
 
-  useEffect(() => {
-    // TODO: load from сервер/localStorage только для себя
-    // if (isMyProfile) { ... }
-  }, [isMyProfile, userId]);
+  // TODO: при появлении backend/кастомизации — загружать настройки из API/localStorage для себя
 
-  const handleLayoutChange = (newLayout) => {
-    setWidgetsLayout(newLayout);
-    // TODO: сохранять layout на сервер/в localStorage если isMyProfile
+  const [updateProfile, { isLoading: isUpdating }] = useUpdateProfileMutation();
+   // Функция для сохранения настроек профиля
+  const handleProfileSave = async (data: { name: string; password?: string; avatarFile?: File }) => {
+    let avatarUrl = user?.avatarUrl || "";
+
+    // 1. Сначала загрузи аватар на сервер, если выбран новый файл
+    if (data.avatarFile) {
+      const formData = new FormData();
+      formData.append("file", data.avatarFile);
+      const resp = await fetch("/upload-avatar", {
+        method: "POST",
+        body: formData,
+      });
+      const res = await resp.json();
+      avatarUrl = res.avatarUrl;
+    }
+
+    // 2. Затем вызывай RTK Query mutation для PATCH /profile/me
+    await updateProfile({
+      name: data.name,
+      avatarUrl,
+      ...(data.password ? { password: data.password } : {}),
+    }).unwrap();
+
+    setActivePopup(null);
   };
+  const { data: userGoals = [] } = useGetGoalsQuery();
+  const { data: userAchievements = [] } = useGetUserAchievementsQuery();
+  const { data: userFeed = [] } = useGetFeedQuery();
+
 
   if (isLoading || !user) return <div>Загрузка профиля...</div>;
 
   return (
     <div className="profile-page">
       <ProfileBanner
-        backgroundUrl={bannerSettings.backgroundUrl}
-        overlayColor={bannerSettings.overlayColor}
         stickers={bannerSettings.stickers}
         username={user.name || "Без имени"}
         avatarUrl={user.avatarUrl || ''}
@@ -79,7 +98,7 @@ export default function ProfilePage() {
           .map(tab => (
             <button
               key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => setActiveTab(tab.id as WidgetKey)}
               className={tab.id === activeTab ? "active" : ""}
             >
               <tab.icon size={20} /> {tab.label}
@@ -87,19 +106,22 @@ export default function ProfilePage() {
           ))}
       </div>
       <WidgetsContainer
-        layout={widgetsLayout}
-        widgetsData={widgetsData}
-        onLayoutChange={handleLayoutChange}
+        widgetsData={{
+    goals: userGoals,
+    achievements: userAchievements,
+    activity: userFeed,
+    settings: user, // Используется в ProfileSettingsPanel
+  }}
         openSettings={() => setActivePopup('settings')}
         activeTab={activeTab}
       />
-      {isMyProfile && activePopup === 'settings' && (
+      {isMyProfile && activePopup === 'settings' && user && (
         <ProfileSettingsPanel
-          bannerSettings={bannerSettings}
-          setBannerSettings={setBannerSettings}
-          close={() => setActivePopup(null)}
+        user={user}  
+        onSave={handleProfileSave}
+        close={() => setActivePopup(null)}
+        isLoading={isUpdating}
         />
-
       )}
       <Popups active={activePopup} close={() => setActivePopup(null)} />
     </div>

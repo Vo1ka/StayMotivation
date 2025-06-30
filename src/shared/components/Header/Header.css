@@ -21,28 +21,40 @@
 }
 
 .header__logo {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: 1.9rem;
-  font-weight: 900;
-  text-decoration: none;
-  color: #12ef93;
   cursor: pointer;
-  transition: color 0.3s ease;
   user-select: none;
+  text-decoration: none;
+  transition: filter 0.3s ease, transform 0.3s ease;
+  outline-offset: 3px;
+  padding: 4px 0; /* добавить вертикальные отступы */
+}
+@media (max-width: 768px) {
+  .header__logo img {
+    height: 40px;
+    max-width: 140px;
+  }
+}
+.header__logo img {
+  height: 100px; /*  с 36 до 48 */
+  max-width: 180px; /* чтобы не растягивался слишком сильно */
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 0 8px #12ef93);
+  transition: filter 0.3s ease, transform 0.3s ease;
+  user-select: none;
+  pointer-events: none;
 }
 
-.header__logo:hover,
-.header__logo:focus-visible {
-  color: #1affb1;
+/* Hover и фокус для всего блока */
+.header__logo:hover img,
+.header__logo:focus-visible img {
+  filter: drop-shadow(0 0 12px #1affb1);
+  transform: scale(1.05);
   outline: none;
 }
 
-.header__logo-icon {
-  color: inherit;
-  filter: drop-shadow(0 0 6px #12ef93);
-}
 
 .header__nav {
   display: flex;
@@ -88,14 +100,68 @@
   box-shadow: 0 0 10px rgba(18, 239, 147, 0.4);
   transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
-
-.header__login-btn:hover,
-.header__login-btn:focus-visible {
-  background: #12ef93;
-  color: #121317;
-  outline: none;
-  box-shadow: 0 0 20px #12ef93;
+.header__profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
+
+.header__profile-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #12ef93;
+  text-decoration: none;
+  font-size: 1.1rem;
+  outline: none;
+  transition: color 0.25s;
+}
+
+.header__profile-link:hover,
+.header__profile-link:focus-visible {
+  color: #fff;
+}
+
+.header__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #222;
+  border: 2px solid #12ef93;
+  box-shadow: 0 0 8px #12ef9340;
+}
+
+.header__profile-name {
+  max-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 700;
+}
+
+.header__logout-btn {
+  background: none;
+  border: none;
+  color: #ff4d4f;
+  margin-left: 6px;
+  cursor: pointer;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  outline: none;
+  border-radius: 50%;
+  padding: 7px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.header__logout-btn:hover,
+.header__logout-btn:focus-visible {
+  background: #ff4d4f33;
+  color: #fff;
+}
+
 
 /* Адаптив */
 @media (max-width: 700px) {

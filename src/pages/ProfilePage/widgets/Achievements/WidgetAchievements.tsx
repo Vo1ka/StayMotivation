@@ -1,7 +1,11 @@
 import React from 'react';
 import './../widget.css'
+interface WidgetBaseProps<T = any> {
+  data: T[];
+  openSettings: (widgetKey: string) => void;
+}
 
-const WidgetAchievements = ({ data, openSettings }) => {
+const WidgetAchievements = ({ data, openSettings }:WidgetBaseProps) => {
   return (
     <div className="widget widget-achievements">
       <header className="widget-header">
@@ -11,8 +15,14 @@ const WidgetAchievements = ({ data, openSettings }) => {
       <div className="widget-content">
         {data?.length ? (
           <ul>
+            
             {data.map(ach => (
-              <li key={ach.id}>{ach.title}</li>
+              
+                <li key={ach.id}>
+                  <p>{ach.achievement.title}</p>
+                  <p>{ach.achievement.description}</p>
+                </li>
+              
             ))}
           </ul>
         ) : (

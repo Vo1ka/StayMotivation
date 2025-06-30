@@ -1,7 +1,10 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useGetGroupMessagesQuery, useSendGroupMessageMutation } from "../../groupsApi";
 import { useSelector } from "react-redux";
 import type { RootState } from "../../../../app/store";
+import './GroupChat.css'
+import { AnimatePresence, motion } from "framer-motion";
+
 
 export default function GroupChat({ groupId }: { groupId: number }) {
   const user = useSelector((state: RootState) => state.auth.user);
@@ -16,29 +19,48 @@ export default function GroupChat({ groupId }: { groupId: number }) {
     setText("");
   };
 
+   const messagesContainerRef = useRef<HTMLUListElement | null>(null);
+
+  useEffect(() => {
+    if (messagesContainerRef.current) {
+      // Если используете column-reverse, scrollTop = 0
+      messagesContainerRef.current.scrollTop = messagesContainerRef.current.scrollHeight;
+    }
+  }, [messages]);
+
   return (
     <section className="group-chat">
       <h3>Чат группы</h3>
       {isLoading ? <div>Загрузка сообщений...</div> : (
-        <ul className="group-chat__messages">
-          {messages.map(msg => (
-            <li key={msg.id} className={msg.userId === user?.id ? "my-message" : ""}>
-              <div>
-                <img
-                  src={msg.user?.avatarUrl || ""}
-                  alt={msg.user?.name}
-                  width={22}
-                  height={22}
-                  style={{ borderRadius: "50%", marginRight: 8, verticalAlign: "middle" }}
-                />
-                <b>{msg.user?.name || "Пользователь"}</b>
-                <span style={{ marginLeft: 12, fontSize: 11, color: "#888" }}>
-                  {new Date(msg.createdAt).toLocaleTimeString()}
-                </span>
-              </div>
-              <div>{msg.text}</div>
-            </li>
-          ))}
+        <ul className="group-chat__messages" ref={messagesContainerRef}>
+          <AnimatePresence initial={false}>
+            {messages.map((msg) => (
+              <motion.li
+                key={msg.id}
+                className={msg.userId === user?.id ? "my-message" : ""}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 10 }}
+                layout
+                transition={{ duration: 0.3 }}
+              >
+                <div>
+                  <img
+                    src={msg.user?.avatarUrl || ""}
+                    alt={msg.user?.name}
+                    width={22}
+                    height={22}
+                    style={{ borderRadius: "50%", marginRight: 8, verticalAlign: "middle" }}
+                  />
+                  <b>{msg.user?.name || "Пользователь"}</b>
+                  <span style={{ marginLeft: 12, fontSize: 11, color: "#888" }}>
+                    {new Date(msg.createdAt).toLocaleTimeString()}
+                  </span>
+                </div>
+                <div>{msg.text}</div>
+              </motion.li>
+            ))}
+          </AnimatePresence>
         </ul>
       )}
       <form className="group-chat__form" onSubmit={handleSend}>

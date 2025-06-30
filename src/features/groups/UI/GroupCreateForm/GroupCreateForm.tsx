@@ -3,7 +3,8 @@ import { PROGRESS_TEMPLATES } from "../../../../entities/goal/progressTemplate";
 import './groupcreateform.css'
 import { useCreateGroupMutation, useCreateGroupGoalMutation } from "../../groupsApi";
 import type { Group } from "../../../../entities/group/types";
-import './groupcreateform.css'
+
+
 export interface GroupGoalFormValues {
   title: string;
   description?: string;

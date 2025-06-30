@@ -1,6 +1,13 @@
 import React from 'react';
 import './../widget.css'
-const WidgetGoals = ({ data, openSettings }) => {
+
+interface WidgetBaseProps<T = any> {
+  data: T[];
+  openSettings: (widgetKey: string) => void;
+}
+
+
+const WidgetGoals = ({ data, openSettings }:WidgetBaseProps) => {
   return (
     <div className="widget widget-goals">
       <header className="widget-header">
