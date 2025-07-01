@@ -7,6 +7,7 @@ import "./Header.css";
 import Logo from './../../../assets/Logo.png'
 import { logout } from "../../../features/auth/model/authSlice";
 import type { RootState } from "../../../app/store";
+import { getFullUrl } from "../../utils/getFullUrl";
 
 const MotionLink = motion(Link);
 
@@ -69,8 +70,8 @@ const Header: React.FC = () => {
               whileHover={{ scale: 1.07 }}
             >
               <img
-                src={
-                  user.avatarUrl
+                src={getFullUrl(user.avatarUrl)
+                  
                     || "https://ui-avatars.com/api/?name="
                       + encodeURIComponent(user.name || user.email || "User")
                 }

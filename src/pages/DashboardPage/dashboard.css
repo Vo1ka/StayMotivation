@@ -1,121 +1,146 @@
 .dashboard.dark {
   background: linear-gradient(135deg, #0f1318 0%, #1a1f26 100%);
-  /* чуть шумовой или текстурный фон для живости */
   background-image: radial-gradient(circle at 20% 20%, rgba(45, 122, 240, 0.04), transparent 60%);
   min-height: 100vh;
   padding-bottom: 3rem;
   color: #c9d1d9;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  
 }
 
-
-/* Убираем хедер */
-
-/* Main Layout: изменим сетку для лучшего UX и контраста блоков */
 .dashboard__main {
   max-width: 1280px;
   margin: 2rem auto 0 auto;
   padding: 0 2rem 3rem 2rem;
   display: grid;
-  grid-template-columns: 280px 1fr 320px;
+  grid-template-columns: 280px 1fr 340px;
   grid-template-rows: auto 1fr auto;
   grid-template-areas:
     "spheres goals achievements"
     "spheres goals friends"
     "feed feed feed";
   gap: 2.5rem 2rem;
-  
-}
-.dashboard__spheres {
-  grid-area: spheres;
-  background: #1e222a;
-  border-radius: 1rem;
-  padding: 1.5rem 1.8rem;
-  box-shadow: 0 6px 25px rgba(15, 20, 30, 0.85);
-  overflow-y: auto;
-  max-height: 100%;
 }
 
-.dashboard__goals {
-  grid-area: goals;
-  background: #1e222a;
-  border-radius: 1rem;
-  padding: 2rem;
-  box-shadow: 0 6px 25px rgba(15, 20, 30, 0.85);
-  overflow-y: auto;
-  max-height: 100%;
+.dashboard__block {
+  background: #232a2f;
+  border-radius: 1.1rem;
+  box-shadow: 0 4px 24px #12ef9340;
+  padding: 1.5rem 2rem;
+  min-width: 0;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.7rem;
+  transition: box-shadow 0.18s;
 }
 
-.dashboard__friends {
-  grid-area: friends;
-  background: #1e222a;
-  border-radius: 1rem;
-  padding: 1.8rem 1.8rem;
-  box-shadow: 0 6px 25px rgba(15, 20, 30, 0.85);
-  font-size: 0.97rem;
-  color: #c9d1d9;
-  overflow-y: auto;
-  max-height: 48%;
+.dashboard__block-title {
+  color: #12ef93;
+  font-size: 1.19rem;
+  font-weight: 850;
+  margin-bottom: 1.2rem;
+  letter-spacing: .01em;
+  user-select: none;
 }
 
-/* Лента */
-.dashboard__feed {
-  grid-area: feed;
-  background: #1e222a;
-  border-radius: 1rem;
-  padding: 1.8rem 2rem;
-  box-shadow: 0 6px 25px rgba(15, 20, 30, 0.85);
-  font-size: 0.97rem;
-  color: #c9d1d9;
-  overflow-y: auto;
-  max-height: 280px; /* фиксированная высота, можно подстроить */
-}
+/* Grid area mapping */
+.dashboard__spheres   { grid-area: spheres; }
+.dashboard__goals     { grid-area: goals; }
+.dashboard__achievements { grid-area: achievements; }
+.dashboard__friends   { grid-area: friends; }
+.dashboard__feed      { grid-area: feed; }
 
-
-.dashboard__friends-list,
-.dashboard__feed-list,
-.dashboard__spheres-list {
+/* Списки внутри блоков */
+.dashboard__block ul,
+.dashboard__block-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  min-width: 0;
 }
 
-/* Скроллбар стили для колонок с overflow */
-.dashboard__spheres::-webkit-scrollbar,
-.dashboard__friends::-webkit-scrollbar,
-.dashboard__feed::-webkit-scrollbar {
+/* Cards/листы: scroll только по вертикали, ширина 100% */
+.dashboard__friends-list,
+.dashboard__achievements-list,
+.dashboard__feed-list {
+  width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.dashboard__block input[type="search"],
+.dashboard__block input[type="text"] {
+  width: 100%;
+  padding: 0.8em 1em;
+  border-radius: 0.8em;
+  border: 1.5px solid #2d7af0;
+  background: #1e222a;
+  color: #eee;
+  font-size: 1.07rem;
+  margin-bottom: 1rem;
+}
+
+.dashboard__block input[type="search"]::placeholder,
+.dashboard__block input[type="text"]::placeholder {
+  color: #a0aec0;
+  opacity: 1;
+}
+
+.dashboard__block p, .dashboard__block li {
+  color: #c9d1d9;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.dashboard__block h3 {
+  margin-top: 0;
+}
+
+/* Скроллбар */
+.dashboard__block,
+.dashboard__block-list {
+  scrollbar-width: thin;
+  scrollbar-color: #12ef9340 #222;
+}
+.dashboard__block::-webkit-scrollbar,
+.dashboard__block-list::-webkit-scrollbar {
   width: 7px;
 }
-
-.dashboard__spheres::-webkit-scrollbar-thumb,
-.dashboard__friends::-webkit-scrollbar-thumb,
-.dashboard__feed::-webkit-scrollbar-thumb {
-  background: rgba(45, 122, 240, 0.4);
-  border-radius: 4px;
+.dashboard__block::-webkit-scrollbar-thumb,
+.dashboard__block-list::-webkit-scrollbar-thumb {
+  background: rgba(18,239,147,0.13);
+  border-radius: 6px;
 }
 
 /* Адаптивность */
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
+  .dashboard__main {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      "spheres goals"
+      "achievements friends"
+      "feed feed";
+    gap: 2rem;
+    padding: 0 1rem 2rem 1rem;
+  }
+}
+@media (max-width: 900px) {
   .dashboard__main {
     grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto auto auto;
     grid-template-areas:
       "spheres"
       "goals"
       "achievements"
       "friends"
       "feed";
-    gap: 2rem;
-    padding: 0 1rem 2rem 1rem;
-    height: auto;
+    gap: 1.8rem;
   }
-  .dashboard__spheres,
-  .dashboard__friends,
-  .dashboard__feed {
-    max-height: none;
-    overflow: visible;
+  .dashboard__block {
+    padding: 1.1rem 0.8rem;
+    min-height: 120px;
   }
 }

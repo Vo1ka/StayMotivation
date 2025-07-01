@@ -1,66 +1,38 @@
-.dashboard__achievements {
-  grid-area: achievements;
-  
-  border-radius: 1rem;
-  padding: 1.5rem 1.8rem;
-  box-shadow: 0 4px 12px rgba(18, 239, 147, 0.6);
-  color: #121317;
-  font-weight: 700;
-  font-size: 1.1rem;
-  user-select: none;
-
-  margin-bottom: 1rem;
+.dashboard__achievements-list {
   display: flex;
   flex-direction: column;
-}
-
-.dashboard__section-title {
-  margin: 0 0 1rem 0;
-  font-weight: 700;
-  font-size: 1.3rem;
-  color: #121317;
-  user-select: none;
-}
-
-/* Список достижений */
-.dashboard__achievements-list {
-  display: grid;
-  gap: 16px;
+  gap: 18px;
   padding: 0;
   margin: 0;
   list-style: none;
   flex: 1;
-
+  min-width: 0;
 }
 
-/* Плейсхолдер для пустого состояния */
-.dashboard__achievements-empty {
+.achievement-card-widget, .dashboard__achievements-list li {
   background: #232a2f;
-  padding: 24px;
-  border-radius: 16px;
-  color: #c9d1d9;
-  font-weight: 600;
-  font-size: 1rem;
+  border-radius: 12px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 10px #2d7af040;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 16px;
+  font-size: 1.09rem;
+  color: #e2f7e7;
+  transition: background 0.16s;
 }
 
-.dashboard__achievements-empty a {
-  color: #40e0d0;
-  text-decoration: underline;
-  cursor: pointer;
-  transition: color 0.25s ease;
+.achievement-card-widget:hover, .dashboard__achievements-list li:hover {
+  background: #1a2130;
+  box-shadow: 0 2px 18px #2d7af060;
 }
 
-.dashboard__achievements-empty a:hover {
-  color: #12ef93;
-}
-
-/* Ошибка загрузки */
-.dashboard__achievements-error {
-  color: #ff4d4f;
-  font-weight: 700;
-  font-size: 1rem;
+.dashboard__block-title {
+  color: #2d7af0;
+  font-size: 1.19rem;
+  font-weight: 850;
+  margin-bottom: 1.2rem;
+  letter-spacing: .01em;
   user-select: none;
+  margin-top: 0;
 }

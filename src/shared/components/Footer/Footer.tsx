@@ -19,10 +19,10 @@ const Footer: React.FC = () => (
           <span className="footer__tagline">Вдохновляйся каждый день!</span>
         </div>
         <div className="footer__socials" role="list">
-          <a href="https://t.me/motivate_app" target="_blank" rel="noopener noreferrer" aria-label="Telegram" role="listitem">
+          <a href="https://t.me/levelupLevi" target="_blank" rel="noopener noreferrer" aria-label="Telegram" role="listitem">
             <IconBrandTelegram size={24} stroke={1.8} />
           </a>
-          <a href="https://discord.gg/your-invite" target="_blank" rel="noopener noreferrer" aria-label="Discord" role="listitem">
+          <a href="/" target="_blank" rel="noopener noreferrer" aria-label="Discord" role="listitem">
             <IconBrandDiscord size={24} stroke={1.8} />
           </a>
           {/* Можно добавить Instagram и другие соцсети */}

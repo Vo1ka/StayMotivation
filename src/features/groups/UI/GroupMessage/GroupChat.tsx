@@ -4,6 +4,7 @@ import { useSelector } from "react-redux";
 import type { RootState } from "../../../../app/store";
 import './GroupChat.css'
 import { AnimatePresence, motion } from "framer-motion";
+import { getFullUrl } from "../../../../shared/utils/getFullUrl";
 
 
 export default function GroupChat({ groupId }: { groupId: number }) {
@@ -46,7 +47,7 @@ export default function GroupChat({ groupId }: { groupId: number }) {
               >
                 <div>
                   <img
-                    src={msg.user?.avatarUrl || ""}
+                    src={getFullUrl(msg.user?.avatarUrl) || ""}
                     alt={msg.user?.name}
                     width={22}
                     height={22}

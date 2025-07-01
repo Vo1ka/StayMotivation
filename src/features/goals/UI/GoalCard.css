@@ -21,24 +21,33 @@
 
 .goal-card__header {
   display: flex;
+  align-items: flex-start;
   justify-content: space-between;
-  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  position: relative;
 }
-
 .goal-card__title {
   font-size: 1.3rem;
   font-weight: 700;
   color: #2d7af0;
   margin: 0;
   user-select: none;
+  letter-spacing: 0.01em;
+  flex: 1 1 auto;
+  word-break: break-word;
 }
 
 .goal-card__progress-text {
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 1.05rem;
+  font-weight: 700;
   color: #12ef93;
-  letter-spacing: 0.2px;
+  margin: 0;
+  text-align: right;
+  min-width: 54px;
+  line-height: 1.1;
   user-select: none;
+  align-self: flex-start;
 }
 
 .goal-card__menu-btn {
@@ -130,20 +139,128 @@
   display: flex;
   gap: 1rem;
   align-items: center;
+  flex-direction: column;
   flex-wrap: wrap;
+  margin-bottom: 0.7rem;
+  width: 100%;
+  min-width: 0;
+}
+/* Переключатель */
+.goal-card__progress-switcher {
+  display: flex;
+  gap: 0.53em;
+  margin-bottom: 0.6em;
+  justify-content: flex-end;
+}
+.goal-card__progress-switcher button {
+  background: none;
+  border: none;
+  color: #aaa;
+  font-size: 1.18rem;
+  cursor: pointer;
+  opacity: 0.7;
+  border-radius: 8px;
+  padding: 2px 10px;
+  transition: color 0.2s, transform 0.16s, background 0.14s;
+}
+.goal-card__progress-switcher button.active,
+.goal-card__progress-switcher button:hover {
+  color: #2d7af0;
+  background: #222c;
+  opacity: 1;
+  transform: scale(1.07);
+}
+.goal-card__circular-wrapper {
+  width: 90px;
+  height: 90px;
+  margin: 0 auto;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Для адаптива можно добавить: */
+  max-width: 110px;
+  max-height: 110px;
+}
+.goal-card__circular-wrapper svg {
+  width: 100% !important;
+  height: 100% !important;
+}
+.goal-card__circular-wrapper svg text {
+  dominant-baseline: middle;
+  text-anchor: middle;
+  font-size: 1.2em;
+  fill: #c9d1d9;
+}
+.goal-card__linear-progress {
+  width: 100%;
+  max-width: 280px;
+  margin: 0.5em auto;
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+}
+.goal-card__linear-progress-bar {
+  width: 100%;
+  height: 14px;
+  border-radius: 8px;
+  background: #222c;
+  overflow: hidden;
+  flex: 1 1 auto;
+}
+.goal-card__linear-progress-inner {
+  height: 100%;
+  border-radius: 8px;
+  transition: width 0.35s cubic-bezier(.77,0,.18,1);
+}
+.goal-card__progress-label {
+  font-weight: 700;
+  color: #12ef93;
+  font-size: 1rem;
+  min-width: 38px;
+  text-align: center;
+}
+
+.goal-card__steps-bar {
+  display: flex;
+  gap: 7px;
+  margin: 0.3em auto 0.5em auto;
+  justify-content: center;
+}
+.goal-card__step-chip {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #222c;
+  border: 2px solid #2d7af0;
+  transition: background 0.2s;
+  box-shadow: 0 1px 4px #2d7af025;
+}
+.goal-card__step-chip.active {
+  background: #12ef93;
+  border-color: #43d14c;
+}
+
+.goal-card__inputs {
+  display: flex;
+  flex-direction: column;
+  
+  gap: 1rem;
+  min-width: 0;
 }
 
 .goal-card__input {
   background: #1e222a;
   border: 1.6px solid #2d7af0;
   border-radius: 2em;
-  padding: 0.55em 1.3em;
+  padding: 0.8em 1.5em;
   font-size: 1rem;
   font-weight: 500;
   color: #c9d1d9;
   outline-offset: 2px;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  flex: 1 1 100px;
+}
+.goal-card__input--note {
 }
 
 .goal-card__input::placeholder {
@@ -156,9 +273,6 @@
   color: #fff;
 }
 
-.goal-card__input--note {
-  flex: 2 1 180px;
-}
 
 .goal-card__input--error {
   border-color: #ef5350;

@@ -1,0 +1,30 @@
+.feed-card {
+  background: #232a2f;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px #12ef9320;
+  padding: 13px 16px;
+  margin-bottom: 13px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  transition: background 0.22s;
+}
+.feed-card__avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #161c1f;
+}
+.feed-card__content {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.07rem;
+}
+.feed-card__date {
+  color: #a0aec0;
+  font-size: 0.93em;
+  opacity: 0.8;
+  margin-left: 10px;
+}

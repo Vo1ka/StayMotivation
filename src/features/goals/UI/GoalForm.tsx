@@ -70,7 +70,12 @@ export default function GoalForm({ onCreate, isLoading , initialValues, submitLa
   return (
     <form className="goal-form dark" onSubmit={handleSubmit(onSubmit)} noValidate>
       <label htmlFor="sphere">Сфера</label>
-      <select id="sphere" {...register("sphere", { required: "Выберите сферу" })} className={errors.sphere ? "input--error" : ""}>
+      <select
+        id="sphere"
+        {...register("sphere", { required: "Выберите сферу" })}
+        className={errors.sphere ? "input--error" : ""}
+        autoFocus
+      >
         <option value="">Выбери...</option>
         <option value="education">Образование</option>
         <option value="hobby">Хобби</option>
@@ -79,7 +84,11 @@ export default function GoalForm({ onCreate, isLoading , initialValues, submitLa
       {errors.sphere && <span className="form-error">{errors.sphere.message}</span>}
 
       <label htmlFor="progressTemplateId">Тип прогресса</label>
-      <select id="progressTemplateId" {...register("progressTemplateId", { required: "Выберите тип прогресса" })} className={errors.progressTemplateId ? "input--error" : ""}>
+      <select
+        id="progressTemplateId"
+        {...register("progressTemplateId", { required: "Выберите тип прогресса" })}
+        className={errors.progressTemplateId ? "input--error" : ""}
+      >
         <option value="">Выбери...</option>
         {PROGRESS_TEMPLATES.map(t => (
           <option value={t.id} key={t.id}>{t.name}</option>
@@ -95,10 +104,11 @@ export default function GoalForm({ onCreate, isLoading , initialValues, submitLa
           </select>
 
           <label htmlFor="title">Название</label>
-          <input id="title" 
-          {...register("title", { required: "Введите название цели" })} 
-          placeholder="Название" 
-          className={`input ${errors.title ? "input--error" : ""}`} 
+          <input
+            id="title"
+            {...register("title", { required: "Введите название цели" })}
+            placeholder="Название"
+            className={`input ${errors.title ? "input--error" : ""}`}
           />
           {errors.title && <span className="form-error">{errors.title.message}</span>}
 
@@ -108,7 +118,9 @@ export default function GoalForm({ onCreate, isLoading , initialValues, submitLa
             {...register("targetValue", {
               required: "Укажите целевое значение",
               min: { value: template.minValue ?? 1, message: `Минимум ${template.minValue ?? 1}` },
-              max: template.maxValue ? { value: template.maxValue, message: `Максимум ${template.maxValue}` } : undefined,
+              max: template.maxValue
+                ? { value: template.maxValue, message: `Максимум ${template.maxValue}` }
+                : undefined,
               valueAsNumber: true,
             })}
             type="number"
@@ -118,7 +130,13 @@ export default function GoalForm({ onCreate, isLoading , initialValues, submitLa
           {errors.targetValue && <span className="form-error">{errors.targetValue.message}</span>}
 
           <label htmlFor="description">Описание (необязательно)</label>
-          <textarea id="description" {...register("description")} placeholder={template.description} />
+          <textarea
+            id="description"
+            {...register("description")}
+            placeholder={template.description}
+            rows={3}
+            maxLength={180}
+          />
 
           {template.allowSubtasks && (
             <Controller
@@ -141,12 +159,23 @@ export default function GoalForm({ onCreate, isLoading , initialValues, submitLa
                         }
                         placeholder={`Подцель #${i + 1}`}
                       />
-                      <button type="button" onClick={() => field.onChange((field.value ?? []).filter((_, idx) => idx !== i))}>
+                      <button
+                        type="button"
+                        aria-label={`Удалить подцель #${i + 1}`}
+                        onClick={() =>
+                          field.onChange((field.value ?? []).filter((_, idx) => idx !== i))
+                        }
+                      >
                         Удалить
                       </button>
                     </div>
                   ))}
-                  <button type="button" className="goal-form__add-subtask-btn" onClick={() => field.onChange([...(field.value ?? []), { title: "" }])}>
+                  <button
+                    type="button"
+                    className="goal-form__add-subtask-btn"
+                    aria-label="Добавить подцель"
+                    onClick={() => field.onChange([...(field.value ?? []), { title: "" }])}
+                  >
                     Добавить подцель
                   </button>
                 </div>
@@ -167,6 +196,7 @@ export default function GoalForm({ onCreate, isLoading , initialValues, submitLa
         {isLoading ? "Создание..." : (submitLabel || 'Создать цель')}
       </button>
     </form>
+
 
   );
 }

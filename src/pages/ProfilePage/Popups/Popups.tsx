@@ -1,12 +1,19 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import './popup.css'
+import ProfileSettingsPanel from '../ProfileSettingsPanel/ProfileSettingsPanel';
+import type { PrivacyType, User } from '../../../entities/user/types';
+import type { ProfileFormData } from '../ProfilePage';
+
 
 interface PopupsProps {
   active: string | null; // или enum типа "settings" | "delete" | ...
+  user: User;
+  onSave: (data: ProfileFormData) => void | Promise<void>;
   close: () => void;
 }
 
-const Popups = ({ active, close }:PopupsProps) => {
+const Popups = ({ active, close, user, onSave }:PopupsProps) => {
   return (
     <AnimatePresence>
       {active && (
@@ -24,11 +31,15 @@ const Popups = ({ active, close }:PopupsProps) => {
             exit={{ scale: 0.9, opacity: 0 }}
             onClick={e => e.stopPropagation()}
           >
-            {active === "settings" && (
-              <div>
-                <h3>Настройки профиля</h3>
-                {/* ...твоя форма */}
-              </div>
+            {active === "settings" && user && (
+              
+               
+                <ProfileSettingsPanel
+                  user={user}
+                  close={close}
+                  onSave={onSave}
+                />
+              
             )}
             {active === "delete" && (
               <div>

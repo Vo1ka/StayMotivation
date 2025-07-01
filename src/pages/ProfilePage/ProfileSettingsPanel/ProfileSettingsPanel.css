@@ -1,0 +1,95 @@
+.profile-settings-panel {
+  background: #181c1f;
+  border-radius: 18px;
+  padding: 2.1rem 2.7rem 2.1rem 2.7rem;
+  min-width: 320px;
+  max-width: 95vw;
+  color: #eaeaea;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 48px #12ef9380, 0 2px 30px #000b;
+}
+
+.profile-settings-panel h2 {
+  font-size: 1.35rem;
+  margin-bottom: 1.4rem;
+  color: #12ef93;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.profile-settings-panel form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.profile-settings-panel section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.profile-settings-panel input[type="text"],
+.profile-settings-panel textarea,
+.profile-settings-panel select {
+  padding: 0.7rem 1rem;
+  border-radius: 0.8em;
+  border: 1.5px solid #232a2f;
+  background: #232a2f;
+  color: #eee;
+  font-size: 1.07rem;
+  transition: border-color 0.22s;
+}
+.profile-settings-panel input:focus,
+.profile-settings-panel textarea:focus,
+.profile-settings-panel select:focus {
+  border-color: #12ef93;
+  outline: none;
+}
+
+.profile-settings-panel input[type="file"] {
+  padding: 0.6rem 0;
+  color: #eee;
+  background: none;
+  border: none;
+}
+
+.profile-settings-panel button[type="submit"] {
+  background: #12ef93;
+  color: #181c1f;
+  font-weight: 600;
+  border: none;
+  border-radius: 1em;
+  padding: 0.68rem 2.2rem;
+  cursor: pointer;
+  margin-top: 1.2rem;
+  font-size: 1.07rem;
+  transition: background 0.18s, color 0.22s;
+  align-self: flex-end;
+}
+.profile-settings-panel button[type="submit"]:hover,
+.profile-settings-panel button[type="submit"]:focus-visible {
+  background: #0bb66f;
+  color: #fff;
+}
+
+.profile-settings-panel .close-btn {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-size: 2.1rem;
+  color: #aaa;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0 8px;
+  border-radius: 11px;
+  outline: none;
+}
+.profile-settings-panel .close-btn:hover,
+.profile-settings-panel .close-btn:focus-visible {
+  color: #12ef93;
+  background: #232a2f66;
+}

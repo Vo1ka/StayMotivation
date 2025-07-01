@@ -1,36 +1,20 @@
-/* Корневая секция */
-.dashboard__section.dashboard__goals.dark {
-  background: #121317;
+.dashboard__block.dashboard__goals {
+  background: #232a2f;
   border-radius: 1.25rem;
   padding: 2rem 2.2rem;
-  box-shadow: 0 6px 24px rgba(15, 20, 30, 0.9);
+  box-shadow: 0 6px 24px #2d7af040;
   color: #c9d1d9;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   display: flex;
   flex-direction: column;
   gap: 1.8rem;
 }
 
-/* Заголовок */
-.dashboard__section-header {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-}
-
-.dashboard__section-title {
-  font-weight: 700;
-  font-size: 1.8rem;
-  color: #2d7af0;
-  user-select: none;
-  margin: 0;
-}
-
-/* Фильтры */
 .goals__filters {
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
+  margin-top: 0.6rem;
+  margin-bottom: 0.7rem;
 }
 
 .goals__filter-button {
@@ -43,10 +27,10 @@
   padding: 0.55em 1.5em;
   cursor: pointer;
   transition: all 0.22s ease;
-  box-shadow: 0 2px 8px rgba(45, 122, 240, 0.16);
+  box-shadow: 0 2px 8px #2d7af026;
   user-select: none;
   outline-offset: 3px;
-  outline-color: transparent;
+  outline: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -57,8 +41,8 @@
 .goals__filter-button:focus:not(.active) {
   background: #2d7af0;
   color: #121317;
-  box-shadow: 0 6px 20px rgba(45, 122, 240, 0.8);
-  outline-color: #2d7af0;
+  box-shadow: 0 6px 20px #2d7af080;
+  outline: 2px solid #2d7af0;
 }
 
 .goals__filter-button.active {
@@ -66,42 +50,11 @@
   color: #121317;
   font-weight: 700;
   border-color: #2d7af0;
-  box-shadow: 0 8px 28px rgba(18, 239, 147, 0.85);
+  box-shadow: 0 8px 28px #12ef9385;
 }
 
-.goals__filter-button:active {
-  transform: scale(0.96);
-}
-
-/* Загрузка и ошибки */
-.goals__loading,
-.goals__error {
-  font-size: 1.1rem;
-  text-align: center;
-  padding: 1rem 0;
-  user-select: none;
-}
-
-.goals__error {
-  color: #f44336;
-}
-
-/* Сообщение пустого фильтра */
-.goals__empty-message {
-  color: #777d94;
-  background: #1e222a;
-  border-radius: 1em;
-  padding: 1.4em 1.2em;
-  font-size: 1.1rem;
-  text-align: center;
-  margin-top: 1em;
-  user-select: none;
-  box-shadow: inset 0 0 8px rgba(45, 122, 240, 0.15);
-}
-
-/* Список целей */
 .dashboard__goals-list {
-  margin-top: 1.5rem;
+  margin: 1.5rem 0 0 0;
   display: flex;
   flex-direction: column;
   gap: 1.6rem;
@@ -109,6 +62,8 @@
 
 .dashboard__goals-item {
   list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 /* Модалка подтверждения удаления */

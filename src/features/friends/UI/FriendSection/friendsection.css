@@ -1,11 +1,30 @@
-.dashboard__friends {
-  grid-area: friends;
-  background: #1e222a;
-  border-radius: 1rem;
-  padding: 1.8rem 1.8rem;
-  box-shadow: 0 6px 25px rgba(15, 20, 30, 0.85);
-  font-size: 0.97rem;
-  color: #c9d1d9;
-  overflow-y: auto;
-  max-height: 48%;
+.dashboard__friends-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  width: 100%;
+  min-width: 0;
+}
+.friend-card {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  justify-content: center;
+  align-items: center;
+}
+.friend-card__profile-btn,
+.friend-card__actions {
+  margin: 0 auto 0 auto;
+  display: block;
+}
+.friend-card__name {
+  text-align: center;
+  width: 100%;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

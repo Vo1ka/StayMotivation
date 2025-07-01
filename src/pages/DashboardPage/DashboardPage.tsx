@@ -29,12 +29,26 @@ export default function DashboardPage() {
   return (
     <div className="dashboard dark">
       <main className="dashboard__main">
-        <SpheresSection activeSphere={activeSphere} onSetSphere={setActiveSphere} />
-        <GoalsSection activeSphere={activeSphere} />
+        <section className="dashboard__block dashboard__spheres">
+          <h3 className="dashboard__block-title">Сферы</h3>
+          <SpheresSection activeSphere={activeSphere} onSetSphere={setActiveSphere} />
+        </section>
+        <section className="dashboard__block dashboard__goals">
+          <h3 className="dashboard__block-title">Цели</h3>
+          <GoalsSection activeSphere={activeSphere} />
+        </section>
+        <section className="dashboard__block dashboard__achievements">
+          <h3 className="dashboard__block-title">Мои достижения</h3>
+          <AchievementsSection />
+        </section>
+
+          <FriendsSection />
+        
+        <section className="dashboard__block dashboard__feed">
+          <h3 className="dashboard__block-title">Лента активности</h3>
+          <FeedSection />
+        </section>
         <AchievementsModal achievement={newAchievementsQueue[0] ?? null} onClose={handleCloseAchievement} />
-        <AchievementsSection />
-        <FeedSection />
-        <FriendsSection />
       </main>
     </div>
   );

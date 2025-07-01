@@ -2,10 +2,10 @@ import React from "react";
 import WidgetAchievements from "../widgets/Achievements/WidgetAchievements";
 import WidgetActivityFeed from "../widgets/Activity/WidgetActivityFeed";
 import WidgetGoals from "../widgets/Goals/WidgetGoals";
-import ProfileSettingsPanel from "../ProfileSettingsPanel/ProfileSettingsPanel";
 import './WidgetsContainer.css'
+import ProfileSettingsPanel from "../ProfileSettingsPanel/ProfileSettingsPanel";
 
-export type WidgetKey = "goals" | "achievements" | "activity"  | 'settings'; 
+export type WidgetKey = "goals" | "achievements" | "activity" | 'settings' ; 
 
 const widgetComponents: Record<WidgetKey, React.ComponentType<any>> = {
   goals: WidgetGoals,

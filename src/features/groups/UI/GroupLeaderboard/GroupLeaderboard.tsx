@@ -1,3 +1,4 @@
+import { getFullUrl } from "../../../../shared/utils/getFullUrl";
 import { useGetGroupGoalLeaderboardQuery } from "../../groupsApi";
 import './groupLeaderboard.css'
 
@@ -24,7 +25,7 @@ export default function GroupGoalLeaderboard({ groupId, goalId }: { groupId: num
         <li key={entry.user.id} className="group-goal-leaderboard__item">
           <span>{idx + 1}.</span>
           <img
-            src={entry.user.avatarUrl || ""}
+            src={getFullUrl(entry.user.avatarUrl) || ""}
             alt={entry.user.name}
             width={24}
             height={24}
