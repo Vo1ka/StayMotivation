@@ -6,7 +6,6 @@ import type { User } from "../../../../entities/user/types";
 import { getFullUrl } from "../../../../shared/utils/getFullUrl";
 import { useGetFriendsQuery, useGetFriendRequestsQuery, useAcceptFriendRequestMutation, useRemoveFriendMutation } from "../../friendsApi";
 import { FriendCard } from "../FriendCard/FriendCard";
-import { FriendSearch } from "../FriendSearch/FriendSearch";
 import './friendsection.css'
 
 function getFriendUser(friendship: Friendship, myId: number): User | null {
@@ -29,7 +28,7 @@ export function FriendsSection() {
   return (
     <section className="dashboard__block dashboard__friends">
       <h2 className="dashboard__section-title">Друзья</h2>
-      <FriendSearch />
+      
       <ul className="dashboard__friends-list">
         {isLoadingFriends ? (
           <li className="dashboard__friends-status">Загрузка друзей...</li>
@@ -111,6 +110,7 @@ export function FriendsSection() {
           })
         )}
       </ul>
+     
     </section>
   );
 }

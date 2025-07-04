@@ -15,7 +15,7 @@ import {
   IconDeviceMobile,
   IconWorld,
   IconRocket,
-  IconQuestionMark,
+
 } from "@tabler/icons-react";
 import './HomePage.css'
 import Levik2 from './../../assets/Levik2.jpg'

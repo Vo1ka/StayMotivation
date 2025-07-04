@@ -20,8 +20,7 @@ export default function GoalsSection({ activeSphere }: GoalsSectionProps) {
   const user = useSelector((state: RootState) => state.auth.user);
   const {
     data: goals = [],
-    isLoading,
-    error,
+    
   } = useGetGoalsQuery();
 
   const {

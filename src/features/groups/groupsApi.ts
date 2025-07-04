@@ -28,7 +28,7 @@ export const groupsApi = api.injectEndpoints({
     }),
     getGroupMembers: builder.query<GroupMember[], number>({
       query: (groupId) => `/groups/${groupId}/members`,
-      providesTags: (result, error, groupId) => [{ type: 'Groups', id: groupId }],
+      providesTags: (_, __, groupId) => [{ type: 'Groups', id: groupId }],
     }),
     createGroupGoal: builder.mutation<GroupGoal, { groupId: number; title: string; description?: string }>({
       query: ({ groupId, title, description }) => ({
@@ -52,7 +52,7 @@ export const groupsApi = api.injectEndpoints({
     }),
     getGroupGoalLeaderboard: builder.query<any[], { groupId: number; goalId: number }>({
         query: ({ groupId, goalId }) => `/groups/${groupId}/goals/${goalId}/leaderboard`,
-        providesTags: (result, error, { groupId, goalId }) => [
+        providesTags: (_, __, { groupId, goalId }) => [
             { type: 'Groups', id: groupId },
             { type: 'Groups', id: `GOAL-${goalId}` },
         ],
@@ -66,7 +66,7 @@ export const groupsApi = api.injectEndpoints({
     }),
     getGroupById: builder.query<Group, number>({
         query: (groupId) => `/groups/${groupId}`,
-        providesTags: (result, error, groupId) => [{ type: 'Groups', id: groupId }],
+        providesTags: (_, __, groupId) => [{ type: 'Groups', id: groupId }],
     }),
     changeGroupMemberRole: builder.mutation<
         { success: boolean }, // или другой тип, если сервер возвращает что-то ещё
@@ -77,7 +77,7 @@ export const groupsApi = api.injectEndpoints({
             method: "PATCH",
             body: { role },
         }),
-        invalidatesTags: (result, error, { groupId }) => [
+        invalidatesTags: (_, __, { groupId }) => [
             { type: "Groups", id: groupId }
         ],
     }),
@@ -89,13 +89,13 @@ export const groupsApi = api.injectEndpoints({
             url: `/groups/${groupId}/members/${memberId}`,
             method: "DELETE",
         }),
-        invalidatesTags: (result, error, { groupId }) => [
+        invalidatesTags: (_, __, { groupId }) => [
             { type: "Groups", id: groupId }
         ],
     }),
      getGroupMessages: builder.query<GroupMessage[], number>({
       query: (groupId) => `/groups/${groupId}/chat`,
-      providesTags: (result, error, groupId) => [{ type: "Groups", id: `MESSAGES-${groupId}` }],
+      providesTags: (_, __, groupId) => [{ type: "Groups", id: `MESSAGES-${groupId}` }],
     }),
     sendGroupMessage: builder.mutation<GroupMessage, { groupId: number; text: string }>({
       query: ({ groupId, text }) => ({
@@ -103,7 +103,7 @@ export const groupsApi = api.injectEndpoints({
         method: "POST",
         body: { text },
       }),
-      invalidatesTags: (result, error, { groupId }) => [{ type: "Groups", id: `MESSAGES-${groupId}` }],
+      invalidatesTags: (_, __, { groupId }) => [{ type: "Groups", id: `MESSAGES-${groupId}` }],
     }),
     // ... другие endpoints для leaderboard и т.д.
   }),

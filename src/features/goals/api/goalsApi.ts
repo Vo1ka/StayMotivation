@@ -32,7 +32,7 @@ export const goalsApi = api.injectEndpoints({
         method: 'POST',
         body: { value, note },
       }),
-      invalidatesTags: (result, error, { goalId }) => [{ type: 'Goal' as const, id: goalId }],
+      invalidatesTags: (_result, _error, { goalId }) => [{ type: 'Goal' as const, id: goalId }],
     }),
     updateGoal: builder.mutation<Goal, { goalId: number; updates: Partial<Goal> }>({
       query: ({ goalId, updates }) => ({
@@ -40,7 +40,7 @@ export const goalsApi = api.injectEndpoints({
         method: "PATCH",
         body: updates,
       }),
-      invalidatesTags: (result, error, { goalId }) => [{ type: "Goal" as const, id: goalId }],
+      invalidatesTags: (_result, _error, { goalId }) => [{ type: "Goal" as const, id: goalId }],
       }),
       deleteGoal: builder.mutation<{ success: boolean }, number>({
         query: (goalId) => ({

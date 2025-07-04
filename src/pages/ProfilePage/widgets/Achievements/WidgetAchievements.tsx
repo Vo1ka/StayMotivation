@@ -1,4 +1,3 @@
-import React from 'react';
 import './../widget.css'
 interface WidgetBaseProps<T = any> {
   data: T[];

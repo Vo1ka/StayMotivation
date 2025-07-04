@@ -1,5 +1,3 @@
-import type { User } from '../user/types';
-
 export type ActivityType =
   | 'goal_created'
   | 'goal_completed'

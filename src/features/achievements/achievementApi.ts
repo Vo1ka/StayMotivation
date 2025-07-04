@@ -12,8 +12,12 @@ export const achievementsApi = api.injectEndpoints({
       query: () => '/achievements/all',
       providesTags: [{ type: 'Achievements', id: 'ALL' }],
     }),
+    getAchievementsByUserId: builder.query<UserAchievement[], number>({
+      query: (userId) => `/achievements/user/${userId}`,
+      providesTags: [{ type: 'Achievements', id: 'USER' }],
+    }),
   }),
   overrideExisting: false,
 });
 
-export const { useGetUserAchievementsQuery, useGetAllAchievementsQuery } = achievementsApi;
+export const { useGetUserAchievementsQuery, useGetAllAchievementsQuery, useGetAchievementsByUserIdQuery } = achievementsApi;

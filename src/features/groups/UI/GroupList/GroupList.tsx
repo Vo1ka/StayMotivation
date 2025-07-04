@@ -42,8 +42,16 @@ export default function GroupList({ onSelectGroup }: GroupListProps) {
           tabIndex={0}
           role="button"
           aria-label={`Выбрать группу ${gm.group.title}`}
-          onClick={() => navigate(`/groups/${gm.group.id}`)}
-          onKeyDown={e => { if (e.key === "Enter" || e.key === " ") navigate(`/groups/${gm.group.id}`); }}
+          onClick={() => {
+            onSelectGroup(gm.group.id);          // <- пробрасываешь наружу
+            navigate(`/groups/${gm.group.id}`);  // <- переходишь на страницу
+          }}
+          onKeyDown={e => {
+            if (e.key === "Enter" || e.key === " ") {
+              onSelectGroup(gm.group.id);
+              navigate(`/groups/${gm.group.id}`);
+            }
+          }}
         >
           <div className="group-list__main">
             <span className="group-list__title">{gm.group.title}</span>

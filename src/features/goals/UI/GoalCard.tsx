@@ -2,11 +2,10 @@ import { useForm } from "react-hook-form";
 import type { Goal } from "../../../entities/goal/types";
 import dayjs from "dayjs";
 import "./GoalCard.css";
-import { useEffect, useState, useRef, memo } from "react";
+import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CircularProgressbar, buildStyles } from "react-circular-progressbar";
 import {
-  IconCheck,
   IconPlus,
   IconTrash,
   IconEdit,
@@ -22,43 +21,43 @@ const progressViews = [
 type ProgressView = typeof progressViews[number]["id"];
 
 // Вынесенная анимация успеха
-function GoalCongrats({ onClose }: { onClose?: () => void }) {
-  useEffect(() => {
-    const t = setTimeout(() => onClose && onClose(), 1800);
-    return () => clearTimeout(t);
-  }, [onClose]);
-  return (
-    <motion.div
-      className="goal-card__congrats"
-      initial={{ opacity: 0, scale: 0.85 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.85 }}
-      role="alert"
-      aria-live="assertive"
-      style={{
-        boxShadow: "0 0 32px #43d14c7a, 0 0 0 8px #12ef9340",
-        borderRadius: 20,
-        background: "#232a2f",
-        padding: 24,
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-      }}
-    >
-      <motion.div
-        initial={{ scale: 0.5, opacity: 0 }}
-        animate={{ scale: 1.3, opacity: 1 }}
-        transition={{ type: "spring", stiffness: 130, damping: 8 }}
-        style={{ marginBottom: 8 }}
-      >
-        <IconCheck size={42} color="#12ef93" stroke={2.3} />
-      </motion.div>
-      <span style={{ color: "#12ef93", fontWeight: 600, fontSize: 18 }}>
-        Цель выполнена!
-      </span>
-    </motion.div>
-  );
-}
+// function GoalCongrats({ onClose }: { onClose?: () => void }) {
+//   useEffect(() => {
+//     const t = setTimeout(() => onClose && onClose(), 1800);
+//     return () => clearTimeout(t);
+//   }, [onClose]);
+//   return (
+//     <motion.div
+//       className="goal-card__congrats"
+//       initial={{ opacity: 0, scale: 0.85 }}
+//       animate={{ opacity: 1, scale: 1 }}
+//       exit={{ opacity: 0, scale: 0.85 }}
+//       role="alert"
+//       aria-live="assertive"
+//       style={{
+//         boxShadow: "0 0 32px #43d14c7a, 0 0 0 8px #12ef9340",
+//         borderRadius: 20,
+//         background: "#232a2f",
+//         padding: 24,
+//         display: "flex",
+//         flexDirection: "column",
+//         alignItems: "center",
+//       }}
+//     >
+//       <motion.div
+//         initial={{ scale: 0.5, opacity: 0 }}
+//         animate={{ scale: 1.3, opacity: 1 }}
+//         transition={{ type: "spring", stiffness: 130, damping: 8 }}
+//         style={{ marginBottom: 8 }}
+//       >
+//         <IconCheck size={42} color="#12ef93" stroke={2.3} />
+//       </motion.div>
+//       <span style={{ color: "#12ef93", fontWeight: 600, fontSize: 18 }}>
+//         Цель выполнена!
+//       </span>
+//     </motion.div>
+//   );
+// }
 
 interface GoalCardProps {
   goal: Goal;
@@ -105,7 +104,7 @@ export function GoalCard({
     wasCompleted.current = isCompleted;
   }, [isCompleted]);
 
-  const handleCongratsClose = () => setShowCongrats(false);
+  //const handleCongratsClose = () => setShowCongrats(false);
 
   const [progressView, setProgressView] = useState<ProgressView>("circle");
 

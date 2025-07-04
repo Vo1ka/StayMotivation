@@ -1,7 +1,6 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import "../widget.css";
-import { IconUserCircle } from "@tabler/icons-react";
 import { ActivityCardWidget } from "./ActivityCardFeed";
 
 interface WidgetBaseProps<T = any> {

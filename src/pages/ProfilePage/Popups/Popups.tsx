@@ -1,9 +1,8 @@
-import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import './popup.css'
-import ProfileSettingsPanel from '../ProfileSettingsPanel/ProfileSettingsPanel';
-import type { PrivacyType, User } from '../../../entities/user/types';
-import type { ProfileFormData } from '../ProfilePage';
+import ProfileSettingsPanel, { type ProfileFormData } from '../ProfileSettingsPanel/ProfileSettingsPanel';
+import type { User } from '../../../entities/user/types';
+
 
 
 interface PopupsProps {

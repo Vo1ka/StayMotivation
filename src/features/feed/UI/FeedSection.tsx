@@ -1,4 +1,3 @@
-import dayjs from "dayjs";
 import type { ActivityEvent } from "../../../entities/feed/types";
 import { useGetFeedQuery } from "../feedApi";
 import FeedCard from "./FeedCard/FeedCard";

@@ -14,7 +14,7 @@ export const userApi = api.injectEndpoints({
     // Получить профиль любого пользователя (GET /users/:id)
     getUserById: builder.query<User, number>({
       query: (userId) => `/users/${userId}`,
-      providesTags: (result, error, userId) => [{ type: "User", id: userId }],
+      providesTags: (_result, _error, userId) => [{ type: "User", id: userId }],
     }),
 
     // Обновить свой профиль (PATCH /profile/me)

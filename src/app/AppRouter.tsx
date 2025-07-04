@@ -16,6 +16,7 @@ import AchievementsPage from '../pages/AchievementPage/AchievementsPage';
 import RegisterPage from '../pages/RegisterPage/RegisterPage';
 import GroupDashboard from '../features/groups/UI/GroupDashboard/GroupDashboard';
 import GroupDetailsPage from '../pages/GroupDetailsPage/GroupDetailsPage';
+import FriendsPage from '../pages/FriendsPage/FriendsPage';
 
 export function AppRouter() {
 
@@ -54,6 +55,14 @@ export function AppRouter() {
         element={
           <ProtectedRoute>
             <DashboardPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/friends"
+        element={
+          <ProtectedRoute>
+            <FriendsPage />
           </ProtectedRoute>
         }
       />

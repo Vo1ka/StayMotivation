@@ -38,7 +38,7 @@ export default function GroupChat({ groupId }: { groupId: number }) {
             {messages.map((msg) => (
               <motion.li
                 key={msg.id}
-                className={msg.userId === user?.id ? "my-message" : ""}
+                className={msg.user?.id === user?.id ? "my-message" : ""}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}
@@ -47,19 +47,20 @@ export default function GroupChat({ groupId }: { groupId: number }) {
               >
                 <div>
                   <img
-                    src={getFullUrl(msg.user?.avatarUrl) || ""}
-                    alt={msg.user?.name}
+                    src={getFullUrl(msg.user?.avatarUrl) || "/default-avatar.png"}
+                    alt={msg.user?.name || "Пользователь"}
                     width={22}
                     height={22}
                     style={{ borderRadius: "50%", marginRight: 8, verticalAlign: "middle" }}
                   />
-                  <b>{msg.user?.name || "Пользователь"}</b>
+                  <b>{msg.user?.name ?? "Пользователь"}</b>
                   <span style={{ marginLeft: 12, fontSize: 11, color: "#888" }}>
                     {new Date(msg.createdAt).toLocaleTimeString()}
                   </span>
                 </div>
                 <div>{msg.text}</div>
               </motion.li>
+
             ))}
           </AnimatePresence>
         </ul>

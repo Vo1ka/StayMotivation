@@ -29,13 +29,17 @@ export default function GroupSearch({onJoinSuccess}:GroupSearchProps) {
         <li key={group.id} className="group-search__item">
             <span className="group-search__title">{group.title}</span>
             <button
-            className="btn btn--join"
-            onClick={() => joinGroup({ groupId: group.id })}
-            disabled={isJoining}
-            aria-disabled={isJoining}
+              className="btn btn--join"
+              onClick={async () => {
+                await joinGroup({ groupId: group.id }).unwrap();
+                if (onJoinSuccess) onJoinSuccess(group.id);
+              }}
+              disabled={isJoining}
+              aria-disabled={isJoining}
             >
-            Вступить
+              Вступить
             </button>
+
         </li>
         ))}
     </ul>

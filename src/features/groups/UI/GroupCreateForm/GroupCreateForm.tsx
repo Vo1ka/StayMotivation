@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { PROGRESS_TEMPLATES } from "../../../../entities/goal/progressTemplate";
 import './groupcreateform.css'
 import { useCreateGroupMutation, useCreateGroupGoalMutation } from "../../groupsApi";

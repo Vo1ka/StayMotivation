@@ -23,13 +23,11 @@ const ProfileSettingsPanel: React.FC<ProfileSettingsPanelProps> = ({
   close,
   isLoading,
 }) => {
-  if (!user) return <div>Загрузка профиля...</div>; 
   const [name, setName] = useState(user.name || "");
   const [bio, setBio] = useState(user.bio || "");
   const [privacy, setPrivacy] = useState<PrivacyType>(user.privacy || "public");
   const [avatarFile, setAvatarFile] = useState<File | undefined>(undefined);
   const [avatarUrl, setAvatarUrl] = useState(user.avatarUrl || "");
-  const [localLoading, setLocalLoading] = useState(false);
 
   useEffect(() => {
     setName(user.name || "");
@@ -43,7 +41,7 @@ const ProfileSettingsPanel: React.FC<ProfileSettingsPanelProps> = ({
     if (e.target.files && e.target.files.length > 0) {
       const file = e.target.files[0];
       setAvatarFile(file);
-      setAvatarUrl(URL.createObjectURL(file)); // Показываем превью локально
+      setAvatarUrl(URL.createObjectURL(file));
     }
   };
 
@@ -71,7 +69,8 @@ const ProfileSettingsPanel: React.FC<ProfileSettingsPanelProps> = ({
             value={name}
             onChange={e => setName(e.target.value)}
             required
-            disabled={isLoading || localLoading}
+            disabled={isLoading}
+            autoFocus
           />
         </section>
         <section>
@@ -80,7 +79,7 @@ const ProfileSettingsPanel: React.FC<ProfileSettingsPanelProps> = ({
             id="settings-bio"
             value={bio}
             onChange={e => setBio(e.target.value)}
-            disabled={isLoading || localLoading}
+            disabled={isLoading}
             rows={3}
           />
         </section>
@@ -90,7 +89,7 @@ const ProfileSettingsPanel: React.FC<ProfileSettingsPanelProps> = ({
             id="settings-privacy"
             value={privacy || "public"}
             onChange={e => setPrivacy(e.target.value as PrivacyType)}
-            disabled={isLoading || localLoading}
+            disabled={isLoading}
           >
             <option value="public">Публичный</option>
             <option value="friends-only">Только для друзей</option>
@@ -104,7 +103,7 @@ const ProfileSettingsPanel: React.FC<ProfileSettingsPanelProps> = ({
             type="file"
             accept="image/*"
             onChange={handleAvatarChange}
-            disabled={isLoading || localLoading}
+            disabled={isLoading}
           />
           <div style={{ marginTop: 8 }}>
             <img
@@ -116,8 +115,8 @@ const ProfileSettingsPanel: React.FC<ProfileSettingsPanelProps> = ({
             />
           </div>
         </section>
-        <button type="submit" disabled={isLoading || localLoading || !name.trim()}>
-          {(isLoading || localLoading) ? "Сохраняем..." : "Сохранить"}
+        <button type="submit" disabled={isLoading || !name.trim()}>
+          {isLoading ? "Сохраняем..." : "Сохранить"}
         </button>
       </form>
     </div>

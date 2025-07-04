@@ -24,7 +24,10 @@ export default function GroupDashboard() {
       {selectedGroupId && (
         <div>
           <h3>Участники группы</h3>
-          <GroupMembers groupId={selectedGroupId} />
+          <GroupMembers
+            groupId={selectedGroupId}
+            onLeaveGroup={() => setSelectedGroupId(null)}
+          />
           <h3>Цели группы</h3>
           <GroupGoals groupId={selectedGroupId} />
         </div>
