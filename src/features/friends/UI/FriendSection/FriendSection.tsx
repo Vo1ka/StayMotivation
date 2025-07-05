@@ -37,29 +37,27 @@ export function FriendsSection() {
         ) : friends.length === 0 ? (
           <li className="dashboard__friends-status">Нет друзей</li>
         ) : (
-          friends.map(friendship => {
-            const friendUser = getFriendUser(friendship, user.id);
-            if (!friendUser) return null;
-            return (
-              <li key={friendship.id}>
-                <FriendCard
-                  user={{
-                    ...friendUser,
-                    avatarUrl: getFullUrl(friendUser.avatarUrl),
-                  }}
-                  onProfile={() => navigate(`/profile/${friendUser.id}`)}
-                  actionButton={
-                    <button
-                      onClick={() => removeFriend({ friendshipId: friendship.id })}
-                      disabled={isRemoving}
-                    >
-                      Удалить
-                    </button>
-                  }
-                />
-              </li>
-            );
-          })
+        friends
+        .filter(friend => friend.id !== user.id) // не показываем себя
+        .map(friend => (
+          <li key={friend.id}>
+            <FriendCard
+              user={{
+                ...friend,
+                avatarUrl: getFullUrl(friend.avatarUrl)
+              }}
+              onProfile={() => navigate(`/profile/${friend.id}`)}
+              actionButton={
+                <button
+                  onClick={() => removeFriend({ friendshipId: friend.id })}
+                  disabled={isRemoving}
+                >
+                  Удалить
+                </button>
+              }
+            />
+          </li>
+          ))
         )}
       </ul>
       <h3 className="dashboard__section-subtitle">Ожидающие заявки</h3>

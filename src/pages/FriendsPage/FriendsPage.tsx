@@ -1,7 +1,8 @@
 import './FriendsPage.css';
 import { FriendSearch } from '../../features/friends/UI/FriendSearch/FriendSearch';
-import { FriendRequestsSection } from '../../features/friends/UI/FriendRequest/FriendsRequestSection';
+
 import FriendsList from '../../features/friends/UI/FriendsList/FriendsList';
+import FriendRequestsSection from '../../features/friends/UI/FriendRequest/FriendsRequestSection';
 
 export default function FriendsPage() {
   return (

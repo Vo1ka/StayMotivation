@@ -1,9 +1,10 @@
 import { api } from '../../shared/api/baseApi';
 import type { Friendship } from '../../entities/friends/types';
+import type { User } from '../../entities/user/types';
 
 export const friendsApi = api.injectEndpoints({
   endpoints: (builder) => ({
-    getFriends: builder.query<Friendship[], void>({
+    getFriends: builder.query<User[], void>({
       query: () => '/friends',
       providesTags: [{ type: 'Friends', id: 'LIST' }],
     }),

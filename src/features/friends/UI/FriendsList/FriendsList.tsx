@@ -1,15 +1,9 @@
-import { useGetFriendsQuery, useRemoveFriendMutation } from '../../friendsApi';
-import { useNavigate } from 'react-router-dom';
-import { getFullUrl } from '../../../../shared/utils/getFullUrl';
-import type { RootState } from '../../../../app/store';
-import { useSelector } from 'react-redux';
-import type { Friendship } from '../../../../entities/friends/types';
-import type { User } from '../../../../entities/user/types';
-
-function getFriendUser(friendship: Friendship, myUserId: number): User | null {
-  if (!friendship || !friendship.requester || !friendship.addressee) return null;
-  return friendship.requester.id === myUserId ? friendship.addressee : friendship.requester;
-}
+import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import type { RootState } from "../../../../app/store";
+import { getFullUrl } from "../../../../shared/utils/getFullUrl";
+import { useGetFriendsQuery, useRemoveFriendMutation } from "../../friendsApi";
+import './FriendList.css'
 
 export default function FriendsList() {
   const myUser = useSelector((state: RootState) => state.auth.user);
@@ -23,30 +17,36 @@ export default function FriendsList() {
   if (!myUser) return <p>Пользователь не найден</p>;
 
   return (
-   <ul className="friend-list">
-      {friends.map(friendship => {
-        const friendUser = getFriendUser(friendship, myUser.id);
-        if (!friendUser) return null;
-        return (
-          <li key={friendship.id} className="friend-list__item">
+    <ul className="friend-list">
+      {friends
+        .filter(friend => friend.id !== myUser.id) // не показываем себя
+        .map(friend => (
+          <li key={friend.id} className="friend-list__item">
             <img
-              src={getFullUrl(friendUser.avatarUrl) || "/default-avatar.png"}
-              alt={friendUser.name || 'Друг'}
+              src={getFullUrl(friend.avatarUrl) || "/default-avatar.png"}
+              alt={friend.name || "Друг"}
               width={40}
               height={40}
             />
             <span
-              onClick={() => navigate(`/profile/${friendUser.id}`)}
-              style={{ cursor: 'pointer' }}
+              onClick={() => navigate(`/profile/${friend.id}`)}
+              style={{ cursor: "pointer", color: "#1d4ed8", fontWeight: 600 }}
+              aria-label={`Открыть профиль ${friend.name}`}
+              tabIndex={0}
             >
-              {friendUser.name}
+              {friend.name}
             </span>
-            <button onClick={() => removeFriend({ friendshipId: friendship.id })} disabled={isRemoving}>
+            <button
+              onClick={() => removeFriend({ friendshipId: friend.id })}
+              disabled={isRemoving}
+              className="friend-list__remove-btn"
+              aria-label={`Удалить друга ${friend.name}`}
+            >
               Удалить
             </button>
           </li>
-        );
-      })}
+        ))}
     </ul>
   );
 }
+

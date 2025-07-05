@@ -1,0 +1,33 @@
+.friends-page {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1rem 2rem;
+  box-sizing: border-box;
+  color: #c9d1d9;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 1.3rem;
+  user-select: none;
+}
+
+.friends-page__title {
+  font-size: 2.6rem;
+  font-weight: 900;
+  color: #12ef93;
+  margin-bottom: 1.5rem;
+  user-select: none;
+  text-align: center;
+}
+
+.friends-page__section {
+  margin-top: 2.5rem;
+}
+
+.friends-page__section h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #2d7af0;
+  margin-bottom: 1rem;
+  user-select: none;
+  border-bottom: 2px solid #12ef93;
+  padding-bottom: 0.3rem;
+}

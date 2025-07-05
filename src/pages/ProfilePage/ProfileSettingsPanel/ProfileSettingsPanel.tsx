@@ -23,6 +23,7 @@ const ProfileSettingsPanel: React.FC<ProfileSettingsPanelProps> = ({
   close,
   isLoading,
 }) => {
+  if(!user) return <div> Ошибка...</div>
   const [name, setName] = useState(user.name || "");
   const [bio, setBio] = useState(user.bio || "");
   const [privacy, setPrivacy] = useState<PrivacyType>(user.privacy || "public");
