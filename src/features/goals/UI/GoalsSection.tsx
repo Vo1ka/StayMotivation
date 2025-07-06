@@ -32,7 +32,7 @@ export default function GoalsSection({ activeSphere }: GoalsSectionProps) {
     isUpdating,
     isDeleting,
     isAddingStep,
-  } = useGoalActions(user?.id);
+  } = useGoalActions();
 
   const [editingGoal, setEditingGoal] = useState<Goal | null>(null);
   const [deleteConfirmId, setDeleteConfirmId] = useState<number | null>(null);

@@ -5,7 +5,7 @@ export default function ContactsPage() {
     <section className="contactpage">
       <div className="contactpage__hero">
         <h1 className="contactpage__title">
-          Связаться с&nbsp;командой Motivate <span className="contactpage__emoji">🫱🏻‍🫲🏽</span>
+          Связаться с&nbsp;командой LevelUp <span className="contactpage__emoji">🫱🏻‍🫲🏽</span>
         </h1>
         <p className="contactpage__subtitle">
           Будем рады услышать ваше мнение, предложения, идеи, отзывы или даже просто “привет”!
@@ -25,16 +25,8 @@ export default function ContactsPage() {
           <span className="contactpage__card-emoji">💬</span>
           <div>
             <b>Telegram чат:</b>
-            <a href="https://t.me/motivate_app" target="_blank" rel="noopener">t.me/motivate_app</a>
+            <a href="https://t.me/levelupLevi" target="_blank" rel="noopener">t.me/levelupLevi</a>
             <p>Для быстрой связи, вопросов и комьюнити.</p>
-          </div>
-        </div>
-        <div className="contactpage__card contactpage__card--discord">
-          <span className="contactpage__card-emoji">🌐</span>
-          <div>
-            <b>Discord:</b>
-            <a href="https://discord.gg/your-invite" target="_blank" rel="noopener">discord.gg/your-invite</a>
-            <p>Обсуждение идей, новые фичи и совместные челленджи.</p>
           </div>
         </div>
       </div>
@@ -50,8 +42,7 @@ export default function ContactsPage() {
       <div className="contactpage__socials">
         <h3>Мы в социальных сетях</h3>
         <div>
-          <a href="https://t.me/motivate_app" target="_blank" rel="noopener noreferrer">Telegram</a> &nbsp;|&nbsp;
-          <a href="https://discord.gg/your-invite" target="_blank" rel="noopener noreferrer">Discord</a> &nbsp;|&nbsp;
+          <a href="https://t.me/levelupLevi" target="_blank" rel="noopener noreferrer">Telegram</a> &nbsp;|&nbsp;
           <a href="mailto:support@motivate.dev" >Email</a>
         </div>
       </div>

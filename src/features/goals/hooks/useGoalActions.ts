@@ -1,9 +1,9 @@
-import { useCreateGoalMutation, useAddStepMutation, useUpdateGoalMutation, useDeleteGoalMutation } from '../api/goalsApi';
-import { PROGRESS_TEMPLATES } from '../../../entities/goal/progressTemplate';;
-import { formValuesToGoal } from '../helpers/goalFormMapping';
+import { useCreateGoalMutation, useAddStepMutation, useUpdateGoalMutation, useDeleteGoalMutation, type CreateGoalPayload } from '../api/goalsApi';
+import { PROGRESS_TEMPLATES } from '../../../entities/goal/progressTemplate';
+import { formValuesToCreateGoalPayload, formValuesToGoal } from '../helpers/goalFormMapping';
 import type { GoalFormValues } from '../UI/GoalForm';
 
-export function useGoalActions(userId: number | undefined) {
+export function useGoalActions() {
   const [createGoal, { isLoading: isCreating }] = useCreateGoalMutation();
   const [addStep, { isLoading: isAddingStep }] = useAddStepMutation();
   const [updateGoal, { isLoading: isUpdating }] = useUpdateGoalMutation();
@@ -12,24 +12,13 @@ export function useGoalActions(userId: number | undefined) {
   const handleCreateGoal = async (formData: GoalFormValues) => {
     const template = PROGRESS_TEMPLATES.find(t => t.id === formData.progressTemplateId);
     if (!template) {
-      alert('Нужно выбрать корректный шаблон');
+      alert('Некорректный шаблон прогресса');
       return;
     }
-    if (!userId) {
-      alert('Пользователь не авторизован');
-      return;
-    }
-    try {
-      const goalData = {
-        ...formValuesToGoal(formData),
-        userId,
-        progressType: template.type,
-      };
-      await createGoal(goalData).unwrap();
-    } catch (e) {
-      alert('Ошибка при создании цели');
-    }
+    const goalData: CreateGoalPayload = formValuesToCreateGoalPayload(formData, template);
+    await createGoal(goalData).unwrap();
   };
+
 
   const handleUpdateGoal = async (goalId: number, values: GoalFormValues) => {
     try {

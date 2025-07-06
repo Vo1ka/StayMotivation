@@ -1,4 +1,5 @@
 import type { Goal } from "../../../entities/goal/types";
+import type { CreateGoalPayload } from "../api/goalsApi";
 import type { GoalFormValues } from "../UI/GoalForm";
 
 // При необходимости, можно искать progressTemplateId по progressType
@@ -18,13 +19,28 @@ export function goalToFormValues(goal: Goal): GoalFormValues {
 
 export function formValuesToGoal(values: GoalFormValues): Partial<Goal> {
   return {
-    sphere: values.sphere, // если поле есть в Goal
+    sphere: values.sphere , // если в Goal sphere: string
     title: values.title,
     description: values.description || null,
     privacy: values.privacy,
     targetValue: values.targetValue,
-    // progressType: вычисли из шаблона по progressTemplateId (если нужно)
-    // unit не нужен (только для формы/отображения)
+    // остальное добавляй по необходимости
   };
 }
 
+export function formValuesToCreateGoalPayload(
+  values: GoalFormValues,
+  template: { type: string }
+): CreateGoalPayload {
+  return {
+    sphere: values.sphere,
+    title: values.title,
+    description: values.description,
+    progressTemplateId: values.progressTemplateId,
+    unit: values.unit,
+    targetValue: values.targetValue,
+    privacy: values.privacy,
+    subtasks: values.subtasks?.map(sub => ({ title: sub.title })),
+    progressType: template.type,
+  };
+}

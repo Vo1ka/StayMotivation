@@ -1,12 +1,11 @@
 import { useForm, Controller } from "react-hook-form";
 import { useEffect, useState } from "react";
 import type { ProgressTemplate } from "../../../entities/goal/types";
-import type { Sphere } from "../../../entities/spheres/types";
+import { SPHERES, type Sphere } from "../../../entities/spheres/types";
 import { PROGRESS_TEMPLATES } from "../../../entities/goal/progressTemplate";
 import './GoalsForm.css';
 
 export interface GoalFormValues {
-  
   sphere: Sphere;
   title: string;
   description?: string;
@@ -15,7 +14,6 @@ export interface GoalFormValues {
   targetValue: number;
   privacy: "public" | "private" | "friends-only";
   subtasks?: { title: string }[];
-  
 }
 
 interface GoalFormProps {
@@ -23,9 +21,16 @@ interface GoalFormProps {
   isLoading?: boolean;
   initialValues?: Partial<GoalFormValues>;
   submitLabel?: string;
+  disableSphereSelect?: boolean;
 }
 
-export default function GoalForm({ onCreate, isLoading , initialValues, submitLabel}: GoalFormProps) {
+export default function GoalForm({
+  onCreate,
+  isLoading,
+  initialValues,
+  submitLabel,
+  disableSphereSelect,
+}: GoalFormProps) {
   const [template, setTemplate] = useState<ProgressTemplate | null>(null);
 
   const {
@@ -40,47 +45,83 @@ export default function GoalForm({ onCreate, isLoading , initialValues, submitLa
     defaultValues: {
       privacy: "public",
       subtasks: [],
-      ...initialValues
+      ...initialValues,
     },
   });
-  //Сброс формы при смене цели
-   useEffect(() => {
+
+  // Сброс формы при смене initialValues
+  useEffect(() => {
     reset({
       privacy: "public",
       subtasks: [],
       ...initialValues,
     });
   }, [initialValues, reset]);
+
   // Watch для динамики шаблона
   const selectedTemplateId = watch("progressTemplateId");
-  useEffect(() => {
-    const t = PROGRESS_TEMPLATES.find(t => t.id === selectedTemplateId) || null;
-    setTemplate(t);
-    if (t) setValue("unit", t.defaultUnit);
-  }, [selectedTemplateId, setValue]);
+    useEffect(() => {
+      const t = PROGRESS_TEMPLATES.find((t) => t.id === selectedTemplateId) || null;
+      setTemplate(t);
+      if (t) setValue("unit", t.defaultUnit);
+    }, [selectedTemplateId, setValue]);
+    useEffect(() => {
+      if (disableSphereSelect && initialValues?.sphere) {
+        setValue("sphere", initialValues.sphere, { shouldValidate: true });
+      }
+    }, [disableSphereSelect, initialValues?.sphere, setValue]);
+    // Сабмит
+    const onSubmit = (data: GoalFormValues) => {
+      if (!data.sphere) {
+        alert('Сфера не определена!');
+        return;
+      }
+      const cleanedSubtasks = data.subtasks?.filter(sub => sub.title.trim().length > 0) || [];
+      onCreate({ ...data, subtasks: cleanedSubtasks, sphere: data.sphere });
+      reset({
+        ...data,
+        title: "",
+        description: "",
+        targetValue: 0,
+        // главное, чтобы sphere не затёрлась!
+        sphere: data.sphere,
+      });
+    };
 
-  // Сабмит
-  const onSubmit = (data: GoalFormValues) => {
-    // subtasks можно привести к нормальному виду (убрать пустые)
-    const cleanedSubtasks = data.subtasks?.filter(sub => sub.title.trim().length > 0) || [];
-    onCreate({ ...data, subtasks: cleanedSubtasks });
-    reset();
-  };
 
   return (
     <form className="goal-form dark" onSubmit={handleSubmit(onSubmit)} noValidate>
       <label htmlFor="sphere">Сфера</label>
-      <select
-        id="sphere"
-        {...register("sphere", { required: "Выберите сферу" })}
-        className={errors.sphere ? "input--error" : ""}
-        autoFocus
-      >
-        <option value="">Выбери...</option>
-        <option value="education">Образование</option>
-        <option value="hobby">Хобби</option>
-        <option value="work">Работа</option>
-      </select>
+      {disableSphereSelect ? (
+        <>
+          <input
+            type="hidden"
+            {...register("sphere")}
+            // value не нужен, setValue всё запишет!
+            readOnly
+          />
+          <div className="goal-form__fixed-field">
+            <span className="goal-form__fixed-sphere">
+              {initialValues?.sphere
+                ? SPHERES.find((s) => s.id === initialValues.sphere)?.name
+                : ""}
+            </span>
+          </div>
+        </>
+      ) : (
+        <select
+          id="sphere"
+          {...register("sphere", { required: "Выберите сферу" })}
+          className={errors.sphere ? "input--error" : ""}
+          autoFocus
+        >
+          <option value="">Выбери...</option>
+          {SPHERES.map(s => (
+            <option value={s.id} key={s.id}>{s.name}</option>
+          ))}
+        </select>
+      )}
+
       {errors.sphere && <span className="form-error">{errors.sphere.message}</span>}
 
       <label htmlFor="progressTemplateId">Тип прогресса</label>
@@ -100,7 +141,9 @@ export default function GoalForm({ onCreate, isLoading , initialValues, submitLa
         <>
           <label htmlFor="unit">Единица</label>
           <select id="unit" {...register("unit", { required: true })}>
-            {template.units.map(unit => <option key={unit} value={unit}>{unit}</option>)}
+            {template.units.map(unit => (
+              <option key={unit} value={unit}>{unit}</option>
+            ))}
           </select>
 
           <label htmlFor="title">Название</label>
@@ -196,7 +239,5 @@ export default function GoalForm({ onCreate, isLoading , initialValues, submitLa
         {isLoading ? "Создание..." : (submitLabel || 'Создать цель')}
       </button>
     </form>
-
-
   );
 }

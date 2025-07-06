@@ -7,7 +7,7 @@ import {
   useGetGroupMembersQuery,
 } from "../../groupsApi";
 import type { RootState } from "../../../../app/store";
-
+import './groupmembers.css'
 
 interface GroupMembersProps {
   groupId: number;

@@ -2,12 +2,29 @@ import type { Step } from "../../../entities/goal/step/types";
 import type { Goal } from "../../../entities/goal/types";
 import { api } from "../../../shared/api/baseApi";
 
+// Тип для создания цели (только нужные поля для запроса)
+export type CreateGoalPayload = {
+  sphere: string;
+  title: string;
+  description?: string;
+  progressTemplateId: string;
+  progressType: string,
+  unit: string;
+  targetValue: number;
+  privacy: "public" | "private" | "friends-only";
+  subtasks?: { title: string }[];
+};
 
-// Типизируем tags (Goal) — теперь ошибок быть не должно!
 export const goalsApi = api.injectEndpoints({
   endpoints: (builder) => ({
-    getGoals: builder.query<Goal[], void>({
-      query: () => '/goals',
+    // Получить список целей (всех или только по сфере)
+    getGoals: builder.query<Goal[], { sphere?: string } | void>({
+      query: (params) => {
+        if (params && params.sphere) {
+          return `/goals?sphere=${params.sphere}`;
+        }
+        return '/goals';
+      },
       providesTags: (result) =>
         result
           ? [
@@ -17,7 +34,8 @@ export const goalsApi = api.injectEndpoints({
           : [{ type: 'Goal' as const, id: 'LIST' }],
     }),
 
-    createGoal: builder.mutation<Goal, Partial<Goal>>({
+    // Создать новую цель
+    createGoal: builder.mutation<Goal, CreateGoalPayload>({
       query: (body) => ({
         url: '/goals',
         method: 'POST',
@@ -26,6 +44,7 @@ export const goalsApi = api.injectEndpoints({
       invalidatesTags: [{ type: 'Goal' as const, id: 'LIST' }],
     }),
 
+    // Добавить шаг к цели
     addStep: builder.mutation<Step, { goalId: number; value: number; note?: string }>({
       query: ({ goalId, value, note }) => ({
         url: `/goals/${goalId}/steps`,
@@ -34,6 +53,8 @@ export const goalsApi = api.injectEndpoints({
       }),
       invalidatesTags: (_result, _error, { goalId }) => [{ type: 'Goal' as const, id: goalId }],
     }),
+
+    // Обновить цель
     updateGoal: builder.mutation<Goal, { goalId: number; updates: Partial<Goal> }>({
       query: ({ goalId, updates }) => ({
         url: `/goals/${goalId}`,
@@ -41,16 +62,18 @@ export const goalsApi = api.injectEndpoints({
         body: updates,
       }),
       invalidatesTags: (_result, _error, { goalId }) => [{ type: "Goal" as const, id: goalId }],
+    }),
+
+    // Удалить цель
+    deleteGoal: builder.mutation<{ success: boolean }, number>({
+      query: (goalId) => ({
+        url: `/goals/${goalId}`,
+        method: "DELETE",
       }),
-      deleteGoal: builder.mutation<{ success: boolean }, number>({
-        query: (goalId) => ({
-          url: `/goals/${goalId}`,
-          method: "DELETE",
-        }),
-        invalidatesTags: [{ type: "Goal" as const, id: "LIST" }],
-      }),
+      invalidatesTags: [{ type: "Goal" as const, id: "LIST" }],
+    }),
   }),
-  
+
   overrideExisting: false,
 });
 

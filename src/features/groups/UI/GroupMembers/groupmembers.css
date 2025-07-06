@@ -1,8 +1,8 @@
 .group-members-list {
   list-style: none;
   padding-left: 0;
-  margin: 0;
-  max-height: 280px;
+  margin: 0 0 2rem 0;
+  max-height: 320px;
   overflow-y: auto;
   border-radius: 1.2rem;
   background: rgba(18, 19, 23, 0.95);
@@ -20,6 +20,7 @@
   font-weight: 600;
   color: #c9d1d9;
   font-size: 1rem;
+  user-select: text;
 }
 
 .group-members-list__item:last-child {
@@ -29,6 +30,7 @@
 /* Имя и роль */
 .group-members-list__item > span {
   user-select: text;
+  color: #c9d1d9;
 }
 
 .group-members-list__item > span span {
@@ -38,7 +40,7 @@
   font-size: 0.9rem;
 }
 
-/* Кнопки управления */
+/* Кнопки */
 .group-members-list__item button {
   background: linear-gradient(90deg, #2d7af0, #12ef93);
   color: #121317;
@@ -61,5 +63,16 @@
 
 .group-members-list__item button:hover:not(:disabled) {
   background: linear-gradient(90deg, #12ef93, #2d7af0);
+  color: #fff;
+}
+
+/* Для кнопки “Выйти из группы” можно чуть другой оттенок */
+.group-members-list__item button:last-child {
+  background: #ef5350;
+  box-shadow: 0 6px 20px rgba(239, 83, 80, 0.7);
+}
+
+.group-members-list__item button:last-child:hover:not(:disabled) {
+  background: #d32f2f;
   color: #fff;
 }
