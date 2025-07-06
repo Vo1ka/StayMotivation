@@ -1,9 +1,7 @@
 import { useState, useMemo } from 'react';
-import { useSelector } from 'react-redux';
 import { useGetGoalsQuery } from '../api/goalsApi';
 import GoalForm from './GoalForm';
 import { Modal } from '../../../shared/components/Modal/Modal';
-import type { RootState } from '../../../app/store';
 import type { Sphere } from '../../../entities/spheres/types';
 import type { Goal } from '../../../entities/goal/types';
 import { goalToFormValues } from '../helpers/goalFormMapping';
@@ -17,7 +15,6 @@ interface GoalsSectionProps {
 };
 
 export default function GoalsSection({ activeSphere }: GoalsSectionProps) {
-  const user = useSelector((state: RootState) => state.auth.user);
   const {
     data: goals = [],
     
