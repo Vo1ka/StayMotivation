@@ -99,6 +99,8 @@ export default function ProfilePage() {
           .filter(tab => isMyProfile || !tab.onlyMine)
           .map(tab => (
             <button
+              type="button"
+              tabIndex={0}
               key={tab.id}
               onClick={() => setActiveTab(tab.id as WidgetKey)}
               className={tab.id === activeTab ? "active" : ""}

@@ -6,20 +6,34 @@
   padding: 24px;
   border-radius: 18px;
   box-shadow: 0 4px 32px #0006;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
 }
 
 .widget-wrapper {
+  width: 100%;
   padding: 12px;
   background: #232a2f;
   border-radius: 12px;
   box-shadow: 0 2px 10px #0004;
-  min-width: 240px;
+  min-width: 0;
 }
 
 .widget-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.7em;
   font-weight: 600;
   margin-bottom: 8px;
+}
+
+@media (max-width: 700px) {
+  .widgets-container{
+    padding: 11px 4px;
+    min-height: 200px;
+    border-radius: 11px;
+  }
+  
 }

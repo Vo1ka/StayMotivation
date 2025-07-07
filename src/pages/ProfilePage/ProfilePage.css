@@ -77,7 +77,6 @@
 }
 
 /* Навигация вкладок */
-
 .profile-tabs {
   display: flex;
   gap: 1.2rem;
@@ -85,6 +84,10 @@
   border-bottom: 2px solid #2d7af0;
   padding-left: 16px;
   padding-right: 16px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #2d7af0 #181c1f;
 }
 
 .profile-tabs button {
@@ -95,7 +98,7 @@
   font-size: 1.1rem;
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 1rem;
   padding: 0.7rem 1.6rem 0.6rem 1.6rem;
   cursor: pointer;
   border-bottom: 3px solid transparent;
@@ -104,6 +107,7 @@
   border-radius: 0.9em 0.9em 0 0;
   letter-spacing: 0.02em;
   user-select: none;
+  min-width: 0;
 }
 
 .profile-tabs button.active {
@@ -114,33 +118,29 @@
   z-index: 1;
 }
 
-.profile-tabs button.active svg {
-  stroke: #12ef93;
-}
-
 .profile-tabs button:not(.active):hover,
 .profile-tabs button:not(.active):focus-visible {
   color: #12ef93;
   background: #182533;
 }
-.profile-tabs button:not(.active):hover svg,
-.profile-tabs button:not(.active):focus-visible svg {
-  stroke: #12ef93;
-}
 
-.profile-tabs button svg {
-  stroke: #a0aec0;
-  transition: stroke 0.3s;
-}
-
-/* Для accessibility */
 .profile-tabs button:focus-visible {
   box-shadow: 0 0 0 2px #12ef93aa;
 }
 
-
-/* Контент вкладок */
-.profile-page__tab-content {
-  min-height: 400px; /* подберите под контент */
-  user-select: text;
+@media (max-width: 700px) {
+  .profile-tabs {
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1.1rem;
+    padding-left: 5px;
+    padding-right: 5px;
+    font-size: 0.97rem;
+    overflow-x: auto;
+  }
+  .profile-tabs button {
+    font-size: 0.96rem;
+    padding: 0.53rem 1rem 0.53rem 1rem;
+    min-width: 90px;
+  }
 }

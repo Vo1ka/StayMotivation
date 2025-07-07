@@ -1,13 +1,15 @@
 .popup-overlay {
   position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100vh;
   background: rgba(18, 20, 33, 0.84);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1111;
   animation: popupFadeIn 0.3s;
-  /* fade-in for overlay */
+  overflow: auto;
 }
 @keyframes popupFadeIn {
   from { opacity: 0; }
@@ -18,7 +20,7 @@
   background: #181c1f;
   border-radius: 18px;
   box-shadow: 0 10px 48px #12ef9380, 0 2px 30px #000b;
-  padding: 2.1rem 2.7rem 2.1rem 2.7rem;
+  padding: 2.1rem 2.7rem;
   min-width: 320px;
   max-width: 95vw;
   color: #eaeaea;
@@ -27,43 +29,37 @@
   flex-direction: column;
   align-items: flex-start;
   animation: popupContentIn 0.23s;
+  margin: 2vh 0;
 }
 @keyframes popupContentIn {
   from { transform: scale(0.95); opacity: 0; }
   to   { transform: scale(1); opacity: 1; }
 }
-
-.popup-content h3 {
-  font-size: 1.35rem;
-  margin-bottom: 1.4rem;
-  color: #12ef93;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+@media (max-width: 600px) {
+  .popup-content {
+    min-width: 90vw;
+    padding: 1.1rem 0.7rem;
+    border-radius: 11px;
+  }
 }
 
-.popup-content button {
-  background: #12ef93;
-  color: #181c1f;
-  font-weight: 600;
+.popup-content .close-btn,
+.popup-overlay .close-btn {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  font-size: 2.1rem;
+  color: #aaa;
+  background: none;
   border: none;
-  border-radius: 1em;
-  padding: 0.65rem 2.1rem;
   cursor: pointer;
-  margin-right: 0.8rem;
-  margin-top: 0.7rem;
-  font-size: 1.03rem;
-  transition: background 0.2s, color 0.2s;
+  padding: 0 8px;
+  outline: none;
+  z-index: 10;
 }
-
-.popup-content button:last-child {
-  background: #232a2f;
-  color: #fff;
-}
-
-.popup-content button:hover,
-.popup-content button:focus-visible {
-  background: #0bb66f;
-  color: #fff;
+.popup-content .close-btn:hover,
+.popup-overlay .close-btn:focus-visible {
+  color: #12ef93;
 }
 
 /* Кнопка закрытия (иконка или "×") */
