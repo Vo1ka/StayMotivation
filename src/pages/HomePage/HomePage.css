@@ -289,6 +289,8 @@ h1, h2, h3, .sidebar__title, .some-other-title {
   overflow-x: auto; /* если мало места, появится горизонтальный скролл */
   padding-bottom: 0.5rem;
   scrollbar-width: thin; /* тонкий скролл Firefox */
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
 }
 /* Для Webkit браузеров */
 .homepage__howitworks-steps::-webkit-scrollbar {
@@ -323,6 +325,27 @@ h1, h2, h3, .sidebar__title, .some-other-title {
 
 .homepage__howitworks-icon {
   color: #12ef93;
+}
+
+@media (max-width: 700px) {
+  .homepage__howitworks-steps {
+    gap: 1.1rem;
+    padding-bottom: 0.3rem;
+  }
+  .homepage__howitworks-step {
+    padding: 1.1rem 0.8rem;
+    width: 170px;
+    min-width: 120px;
+    font-size: 0.97rem;
+  }
+}
+
+@media (max-width: 550px) {
+  .homepage__howitworks-steps {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    justify-content: center;
+  }
 }
 
 /* ACHIEVEMENTS SHOWOFF */
