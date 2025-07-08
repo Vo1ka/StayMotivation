@@ -29,7 +29,7 @@ export const register = createAsyncThunk<
   { rejectValue: string }
 >("auth/register", async (form, { rejectWithValue }) => {
   try {
-    const res = await fetch("http://localhost:3000/auth/register", {
+    const res = await fetch("https://trackerbackend-so26.onrender.com/auth/register", {
       method: "POST",
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(form)
@@ -50,7 +50,7 @@ export const login = createAsyncThunk<
   { rejectValue: string }
 >("auth/login", async (form, { rejectWithValue }) => {
   try {
-    const res = await fetch("http://localhost:3000/auth/login", {
+    const res = await fetch("https://trackerbackend-so26.onrender.com/auth/login", {
       method: "POST",
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(form)
@@ -71,7 +71,7 @@ export const fetchMe = createAsyncThunk<User, void, { state: RootState, rejectVa
     try {
       const accessToken = getState().auth.accessToken || getToken();
       if (!accessToken) throw new Error("Нет токена");
-      const res = await fetch("http://localhost:3000/profile/me", {
+      const res = await fetch("https://trackerbackend-so26.onrender.com/profile/me", {
         headers: {
           Authorization: `Bearer ${accessToken}`,
         },
