@@ -269,7 +269,7 @@ export default function AboutPage() {
         </motion.h2>
         <motion.p variants={fadeInUp} custom={2}>
           Есть вопросы или хочешь попробовать себя как эдвайзер, амбассадор, комьюнити-менеджер, волонтёр или тестировщик?
-          <br />Пиши: <a href="mailto:support@motivate.dev">support@motivate.dev</a> или <a href="https://t.me/motivate_app" target="_blank" rel="noopener noreferrer">в Telegram</a>
+          <br />Пиши: <a href="mailto:support@motivate.dev">support@motivate.dev</a> или <a href="https://t.me/levelupLevi" target="_blank" rel="noopener noreferrer">в Telegram</a>
         </motion.p>
         <motion.div variants={fadeInUp} custom={3}>
           <b>Instagram:</b> @motivate.dev | <b>Telegram:</b> @motivate_app | <b>Discord:</b> motivate_app

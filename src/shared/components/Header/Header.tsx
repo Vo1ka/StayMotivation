@@ -2,15 +2,12 @@ import React, { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { IconTarget, IconLogin, IconLogout, IconUser, IconAward, IconUsers, IconUsersGroup } from "@tabler/icons-react";
-import { motion } from "framer-motion";
 import "./Header.css";
 import Logo from './../../../assets/Logo.png'
 import { logout } from "../../../features/auth/model/authSlice";
 import type { RootState } from "../../../app/store";
 import { getFullUrl } from "../../utils/getFullUrl";
 import { IconMenu2 } from "@tabler/icons-react";
-
-const MotionLink = motion(Link);
 
 const Header: React.FC = () => {
   const location = useLocation();
@@ -40,7 +37,6 @@ const Header: React.FC = () => {
     navigate("/login");
   };
 
-  const handleNavClick = () => setMenuOpen(false)
   const navLinks = user ? authNavLinks : guestNavLinks
   return (
     <header className="header">
