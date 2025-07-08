@@ -26,12 +26,16 @@
   gap: 1rem;
   margin-bottom: 0.5rem;
   position: relative;
+  width: 100%;
+  min-width: 0;
 }
 .goal-card__title {
   font-size: 1.3rem;
   font-weight: 700;
   color: #2d7af0;
   margin: 0;
+  min-width: 0;
+  white-space: normal;
   user-select: none;
   letter-spacing: 0.01em;
   flex: 1 1 auto;
@@ -365,4 +369,11 @@
   user-select: none;
   pointer-events: none;
   z-index: 20;
+}
+
+@media (max-width: 700px){
+  .goal-card.dark{
+    padding: 1.2rem 0.7rem;
+    gap: 0.7rem;
+  }
 }
