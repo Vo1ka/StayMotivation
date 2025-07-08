@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { IconTrophy } from "@tabler/icons-react";
-import './AchievementCard.css';
+import './achievementCard.css';
 import { getFullUrl } from "../../../../shared/utils/getFullUrl";
 
 interface AchievementCardProps {
