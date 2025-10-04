@@ -1,25 +1,25 @@
 import { useState, useMemo } from 'react';
 import { useGetGoalsQuery } from '../api/goalsApi';
-import GoalForm from './GoalForm';
+import { useGoalActions } from '../hooks/useGoalActions';
+import { goalToFormValues } from '../helpers/goalFormMapping';
+import { GoalList } from './GoalsList/GoalList';
 import { Modal } from '../../../shared/components/Modal/Modal';
 import type { Sphere } from '../../../entities/spheres/types';
 import type { Goal } from '../../../entities/goal/types';
-import { goalToFormValues } from '../helpers/goalFormMapping';
-import { useGoalActions } from '../hooks/useGoalActions';
-import { GoalList } from './GoalsList/GoalList';
-import './GoalsSection.css'
+import './GoalsSection.css';
+import GoalForm from './GoalForm';
+
 type GoalFilter = 'all' | 'active' | 'completed';
 
 interface GoalsSectionProps {
   activeSphere: Sphere | null;
-};
+}
 
 export default function GoalsSection({ activeSphere }: GoalsSectionProps) {
-  const {
-    data: goals = [],
-    
-  } = useGetGoalsQuery();
-
+  // Data
+  const { data: goals = [] } = useGetGoalsQuery();
+  
+  // Actions
   const {
     handleCreateGoal,
     handleUpdateGoal,
@@ -31,82 +31,169 @@ export default function GoalsSection({ activeSphere }: GoalsSectionProps) {
     isAddingStep,
   } = useGoalActions();
 
+  // Local state
+  const [goalFilter, setGoalFilter] = useState<GoalFilter>('all');
   const [editingGoal, setEditingGoal] = useState<Goal | null>(null);
   const [deleteConfirmId, setDeleteConfirmId] = useState<number | null>(null);
-  const [goalFilter, setGoalFilter] = useState<GoalFilter>('all');
+  const [showCreateForm, setShowCreateForm] = useState(false);
 
+  // Filtered goals
   const filteredGoals = useMemo(() => {
     let result = goals;
-    if (activeSphere) result = result.filter(goal => goal.sphere === activeSphere);
-    return result.filter(goal => {
-      const current = (goal.steps ?? []).reduce((sum, s) => sum + Number(s.value ?? 0), 0);
-      if (goalFilter === 'active') return current < (goal.targetValue ?? Infinity);
-      if (goalFilter === 'completed') return current >= (goal.targetValue ?? Infinity);
-      return true;
-    });
+
+    // Filter by sphere
+    if (activeSphere) {
+      result = result.filter(goal => goal.sphere === activeSphere);
+    }
+
+    // Filter by status
+    if (goalFilter !== 'all') {
+      result = result.filter(goal => {
+        const current = (goal.steps ?? []).reduce(
+          (sum, step) => sum + Number(step.value ?? 0), 
+          0
+        );
+        const isCompleted = current >= (goal.targetValue ?? Infinity);
+        
+        return goalFilter === 'completed' ? isCompleted : !isCompleted;
+      });
+    }
+
+    return result;
   }, [goals, activeSphere, goalFilter]);
 
+  // Handlers
+  const handleEdit = (goal: Goal) => {
+    setEditingGoal(goal);
+  };
+
+  const handleCloseEdit = () => {
+    setEditingGoal(null);
+  };
+
+  const handleConfirmEdit = async (values: any) => {
+    if (!editingGoal) return;
+    await handleUpdateGoal(editingGoal.id, values);
+    setEditingGoal(null);
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!deleteConfirmId) return;
+    await handleDeleteGoal(deleteConfirmId);
+    setDeleteConfirmId(null);
+  };
+
+  const handleCancelDelete = () => {
+    setDeleteConfirmId(null);
+  };
+
   return (
-    <section className="dashboard__section dashboard__goals dark">
-      
-      <GoalForm onCreate={handleCreateGoal} isLoading={isCreating} />
-        <div className="goals__filters" role="group" aria-label="Фильтр целей">
-        {(["all", "active", "completed"] as const).map((filterKey) => {
-          const label =
-            filterKey === "all"
-              ? "Все"
-              : filterKey === "active"
-              ? "Активные"
-              : "Завершённые";
-          return (
-            <button
-              key={filterKey}
-              className={`goals__filter-button ${
-                goalFilter === filterKey ? "active" : ""
-              }`}
-              onClick={() => setGoalFilter(filterKey)}
-              aria-pressed={goalFilter === filterKey}
-              type="button"
-            >
-              {label}
-            </button>
-          );
-        })}
+    <section className="goals-section">
+      {/* Header */}
+      <div className="goals-section__header">
+        <h2 className="goals-section__title">🎯 Мои цели</h2>
+        <button
+          className="goals-section__create-btn"
+          onClick={() => setShowCreateForm(!showCreateForm)}
+          aria-expanded={showCreateForm}
+        >
+          {showCreateForm ? '✕ Закрыть' : '+ Создать цель'}
+        </button>
       </div>
+
+      {/* Create Form (collapsible) */}
+      {showCreateForm && (
+        <div className="goals-section__create-form">
+          <GoalForm
+            onCreate={(values) => {
+              handleCreateGoal(values);
+              setShowCreateForm(false);
+            }}
+            isLoading={isCreating}
+          />
+        </div>
+      )}
+
+      {/* Filters */}
+      <div className="goals-section__filters" role="group" aria-label="Фильтр целей">
+        {(['all', 'active', 'completed'] as const).map((filter) => (
+          <button
+            key={filter}
+            className={`goals-section__filter-btn ${
+              goalFilter === filter ? 'goals-section__filter-btn--active' : ''
+            }`}
+            onClick={() => setGoalFilter(filter)}
+            aria-pressed={goalFilter === filter}
+            type="button"
+          >
+            {filter === 'all' ? 'Все' : filter === 'active' ? 'Активные' : 'Завершённые'}
+          </button>
+        ))}
+      </div>
+
+      {/* Goals List */}
       <GoalList
         goals={filteredGoals}
         onAddStep={handleAddStep}
-        onEditGoal={setEditingGoal}
+        onEditGoal={handleEdit}
         onDeleteGoal={setDeleteConfirmId}
         isAddingStep={isAddingStep}
       />
+
+      {/* Empty state */}
+      {filteredGoals.length === 0 && (
+        <div className="goals-section__empty">
+          <span className="goals-section__empty-icon">🎯</span>
+          <p className="goals-section__empty-text">
+            {activeSphere 
+              ? `Нет целей в сфере "${activeSphere}"`
+              : 'Пока нет целей'
+            }
+          </p>
+          <button
+            className="goals-section__empty-btn"
+            onClick={() => setShowCreateForm(true)}
+          >
+            Создать первую цель
+          </button>
+        </div>
+      )}
+
+      {/* Edit Modal */}
       {editingGoal && (
-        <Modal onClose={() => setEditingGoal(null)} title="Редактировать цель">
+        <Modal onClose={handleCloseEdit} title="Редактировать цель">
           <GoalForm
-            onCreate={async (values) => {
-              await handleUpdateGoal(editingGoal.id, values);
-              setEditingGoal(null);
-            }}
+            onCreate={handleConfirmEdit}
             isLoading={isUpdating}
             initialValues={goalToFormValues(editingGoal)}
-            submitLabel='Внести изменения'
+            submitLabel="Сохранить изменения"
           />
         </Modal>
       )}
+
+      {/* Delete Confirmation Modal */}
       {deleteConfirmId && (
-        <Modal onClose={() => setDeleteConfirmId(null)}>
-          <div className="delete-goal-modal">
-            <h3>Удалить цель?</h3>
-            <button
-              onClick={async () => {
-                await handleDeleteGoal(deleteConfirmId);
-                setDeleteConfirmId(null);
-              }}
-              disabled={isDeleting}
-            >
-              Удалить
-            </button>
-            <button onClick={() => setDeleteConfirmId(null)}>Отмена</button>
+        <Modal onClose={handleCancelDelete} title="Удалить цель?">
+          <div className="goals-section__delete-modal">
+            <p className="goals-section__delete-text">
+              Это действие нельзя будет отменить. Все шаги и прогресс будут удалены.
+            </p>
+            <div className="goals-section__delete-actions">
+              <button
+                className="goals-section__delete-confirm"
+                onClick={handleConfirmDelete}
+                disabled={isDeleting}
+              >
+                {isDeleting ? 'Удаление...' : 'Удалить'}
+              </button>
+              <button
+                className="goals-section__delete-cancel"
+                onClick={handleCancelDelete}
+                disabled={isDeleting}
+              >
+                Отмена
+              </button>
+            </div>
           </div>
         </Modal>
       )}

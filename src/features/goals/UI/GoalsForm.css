@@ -1,182 +1,214 @@
 .goal-form.dark {
-  background: #121317;
-  border-radius: 1.2rem;
-  box-shadow: 0 8px 24px rgba(15, 20, 30, 0.9);
-  padding: 2rem 2.2rem;
-  margin-bottom: 1.6rem;
+  background: rgba(35, 42, 47, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(18, 239, 147, 0.15);
+  border-radius: 1rem;
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1.3rem;
+  gap: 1rem;
   color: #c9d1d9;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  transition: border-color 0.3s ease;
 }
 
+.goal-form.dark:focus-within {
+  border-color: rgba(18, 239, 147, 0.3);
+}
+
+/* Labels */
 .goal-form.dark label {
   font-weight: 600;
-  color: #2d7af0;
-  font-size: 1.1rem;
-  margin-bottom: 0.3em;
-  user-select: none;
+  color: #12ef93;
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+  display: block;
 }
+
+/* Inputs, Selects, Textarea */
 .goal-form.dark input,
 .goal-form.dark select,
-.goal-form.dark input[type="text"],
-.goal-form.dark input[type="number"],
 .goal-form.dark textarea {
   background: #1e222a;
-  border: 1.6px solid #2d7af0;
-  border-radius: 2em;
-  padding: 0.7em 1.3em;
-  font-size: 1rem;
-  color: #c9d1d9;
-  outline-offset: 2px;
-  outline-color: transparent;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  border: 1.5px solid rgba(45, 122, 240, 0.3);
+  border-radius: 0.6rem;
+  padding: 0.7rem 1rem;
+  font-size: 0.95rem;
+  color: #e2e8f0;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
   width: 100%;
   box-sizing: border-box;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: inherit;
 }
 
-.goal-form.dark select::placeholder,
 .goal-form.dark input::placeholder,
+.goal-form.dark select::placeholder,
 .goal-form.dark textarea::placeholder {
-  color: #7a8099;
+  color: #6b7280;
 }
 
-.goal-form.dark select:focus,
 .goal-form.dark input:focus,
+.goal-form.dark select:focus,
 .goal-form.dark textarea:focus {
   border-color: #12ef93;
-  box-shadow: 0 0 10px #12ef93aa;
-  color: #fff;
+  box-shadow: 0 0 0 3px rgba(18, 239, 147, 0.1);
 }
 
+/* Error state */
 .input--error {
-  border-color: #ef5350 !important;
-  box-shadow: 0 0 12px #ef5350aa !important;
-  color: #f44336 !important;
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
 }
 
 .form-error {
-  color: #ef5350;
-  font-size: 0.9rem;
-  margin-top: -0.6em;
-  margin-bottom: 0.4em;
-  user-select: none;
+  color: #ef4444;
+  font-size: 0.85rem;
+  margin-top: 0.3rem;
+  display: block;
+  animation: shake 0.3s ease;
 }
 
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+/* Textarea */
 .goal-form.dark textarea {
-  border-radius: 1.2em;
   resize: vertical;
-  min-height: 2.6em;
-  max-height: 7em;
-  font-size: 1rem;
+  min-height: 80px;
+  max-height: 150px;
+  font-family: inherit;
 }
 
+/* Dynamic fields animation */
+.goal-form.dark > div {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Subtasks */
 .goal-form__subtasks {
-  margin-top: 0.7em;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.8rem;
+  margin-top: 0.5rem;
 }
 
 .goal-form__subtask-row {
   display: flex;
   gap: 0.8rem;
   align-items: center;
+  animation: fadeInUp 0.3s ease-out;
 }
 
-.goal-form__subtask-row input[type="text"] {
-  flex: 1 1 auto;
-  padding: 0.65em 1.1em;
-  border-radius: 2em;
-  border: 1.6px solid #2d7af0;
-  background: #1e222a;
-  color: #c9d1d9;
-  font-size: 1rem;
-  transition: border-color 0.25s ease;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-}
-
-.goal-form__subtask-row input[type="text"]:focus {
-  border-color: #12ef93;
-  box-shadow: 0 0 10px #12ef93aa;
-  color: #fff;
+.goal-form__subtask-row input {
+  flex: 1;
 }
 
 .goal-form__subtask-row button {
-  background: #ef5350;
-  color: #fff;
-  border: none;
-  border-radius: 2em;
-  padding: 0.4em 1.1em;
-  font-size: 0.95rem;
-  font-weight: 700;
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s ease;
-  user-select: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .goal-form__subtask-row button:hover {
-  background: #2d7af0;
+  background: rgba(239, 68, 68, 0.3);
+  border-color: #ef4444;
 }
 
 .goal-form__add-subtask-btn {
-  background: linear-gradient(90deg, #2d7af0, #12ef93);
-  color: #121317;
-  border: none;
-  border-radius: 2em;
-  padding: 0.55em 1.6em;
-  font-size: 1rem;
-  font-weight: 700;
+  background: rgba(45, 122, 240, 0.15);
+  color: #2d7af0;
+  border: 1px dashed rgba(45, 122, 240, 0.4);
+  border-radius: 0.6rem;
+  padding: 0.7rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
   cursor: pointer;
-  margin-top: 0.4em;
-  transition: background 0.25s ease, color 0.25s ease;
-  user-select: none;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.goal-form__add-subtask-btn::before {
+  content: '+';
+  font-size: 1.2rem;
 }
 
 .goal-form__add-subtask-btn:hover {
-  background: linear-gradient(90deg, #12ef93, #2d7af0);
-  color: #fff;
+  background: rgba(45, 122, 240, 0.25);
+  border-color: #2d7af0;
 }
 
+/* Submit button */
 .goal-form__submit-btn {
-  background: linear-gradient(90deg, #2d7af0, #12ef93);
-  color: #121317;
+  background: linear-gradient(135deg, #2d7af0, #12ef93);
+  color: white;
   font-weight: 700;
   border: none;
-  border-radius: 2em;
-  padding: 1em 0;
-  font-size: 1.15rem;
+  border-radius: 0.7rem;
+  padding: 0.9rem 1.5rem;
+  font-size: 1rem;
   cursor: pointer;
-  margin-top: 1rem;
-  box-shadow: 0 8px 24px rgba(18, 239, 147, 0.85);
-  user-select: none;
-  transition: background 0.3s ease, color 0.3s ease, opacity 0.2s ease;
+  margin-top: 0.5rem;
+  box-shadow: 0 4px 12px rgba(18, 239, 147, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   width: 100%;
-  max-width: 360px;
-  align-self: center;
-}
-
-.goal-form__submit-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
 }
 
 .goal-form__submit-btn:hover:not(:disabled) {
-  background: linear-gradient(90deg, #12ef93, #2d7af0);
-  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(18, 239, 147, 0.3);
 }
 
-/* Адаптивность */
-@media (max-width: 700px) {
+.goal-form__submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Fixed sphere (for single-sphere mode) */
+.goal-form__fixed-field {
+  background: rgba(45, 122, 240, 0.1);
+  border: 1px solid rgba(45, 122, 240, 0.3);
+  border-radius: 0.6rem;
+  padding: 0.7rem 1rem;
+}
+
+.goal-form__fixed-sphere {
+  color: #2d7af0;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
   .goal-form.dark {
-    padding: 1.2rem 1rem;
-    gap: 1rem;
+    padding: 1.2rem;
+    gap: 0.9rem;
   }
+
   .goal-form__submit-btn {
-    max-width: 100%;
-    font-size: 1.05rem;
-    padding: 0.85em 0;
+    font-size: 0.95rem;
+    padding: 0.8rem 1.2rem;
   }
 }

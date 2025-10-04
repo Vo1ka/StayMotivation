@@ -1,0 +1,400 @@
+.goal-details-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.goal-details-modal {
+  background: #1a1f26;
+  border-radius: 1.2rem;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(18, 239, 147, 0.2);
+}
+
+/* Header */
+.goal-details-modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(18, 239, 147, 0.1);
+  position: sticky;
+  top: 0;
+  background: #1a1f26;
+  z-index: 10;
+}
+
+.goal-details-modal__title-block {
+  flex: 1;
+}
+
+.goal-details-modal__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #e2e8f0;
+  margin: 0 0 0.3rem 0;
+}
+
+.goal-details-modal__description {
+  font-size: 0.9rem;
+  color: #a0aec0;
+  margin: 0;
+}
+
+.goal-details-modal__header-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.goal-details-modal__action-btn {
+  background: rgba(45, 122, 240, 0.1);
+  border: 1px solid rgba(45, 122, 240, 0.3);
+  color: #2d7af0;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.goal-details-modal__action-btn:hover {
+  background: rgba(45, 122, 240, 0.2);
+  transform: translateY(-2px);
+}
+
+.goal-details-modal__action-btn--danger {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+}
+
+.goal-details-modal__action-btn--danger:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+.goal-details-modal__close-btn {
+  background: none;
+  border: none;
+  color: #a0aec0;
+  cursor: pointer;
+  padding: 0.3rem;
+  display: flex;
+  transition: color 0.2s ease;
+}
+
+.goal-details-modal__close-btn:hover {
+  color: #e2e8f0;
+}
+
+/* Meta */
+.goal-details-modal__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid rgba(18, 239, 147, 0.1);
+}
+
+.goal-details-modal__meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: #a0aec0;
+}
+
+.goal-details-modal__sphere-badge {
+  padding: 0.3rem 0.8rem;
+  background: rgba(18, 239, 147, 0.15);
+  border-radius: 1rem;
+  color: #12ef93;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* Progress Switcher */
+.goal-details-modal__progress-switcher {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  justify-content: center;
+}
+
+.goal-details-modal__progress-switcher button {
+  background: #232a2f;
+  border: 1px solid rgba(18, 239, 147, 0.2);
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.goal-details-modal__progress-switcher button.active {
+  background: rgba(18, 239, 147, 0.15);
+  border-color: #12ef93;
+  transform: scale(1.05);
+}
+
+.goal-details-modal__progress-switcher button:hover {
+  border-color: #12ef93;
+}
+
+/* Progress Visual */
+.goal-details-modal__progress-visual {
+  padding: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.goal-details-modal__circular-wrapper {
+  width: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.goal-details-modal__progress-label {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #12ef93;
+}
+
+.goal-details-modal__linear-progress {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.goal-details-modal__linear-bar {
+  height: 24px;
+  background: #232a2f;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.goal-details-modal__linear-fill {
+  height: 100%;
+  border-radius: 12px;
+}
+
+.goal-details-modal__linear-label {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #12ef93;
+}
+
+.goal-details-modal__steps-visual {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.goal-details-modal__step-chip {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #232a2f;
+  border: 2px solid #3a4149;
+  transition: all 0.3s ease;
+}
+
+.goal-details-modal__step-chip.active {
+  background: #12ef93;
+  border-color: #12ef93;
+  box-shadow: 0 0 8px rgba(18, 239, 147, 0.5);
+}
+
+.goal-details-modal__steps-label {
+  width: 100%;
+  text-align: center;
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #12ef93;
+}
+
+/* Form */
+.goal-details-modal__form {
+  padding: 1.5rem;
+  border-top: 1px solid rgba(18, 239, 147, 0.1);
+  border-bottom: 1px solid rgba(18, 239, 147, 0.1);
+}
+
+.goal-details-modal__form-inputs {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.goal-details-modal__input {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  background: #232a2f;
+  border: 1px solid rgba(18, 239, 147, 0.2);
+  border-radius: 0.6rem;
+  color: #e2e8f0;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease;
+}
+
+.goal-details-modal__input:focus {
+  outline: none;
+  border-color: #12ef93;
+}
+
+.goal-details-modal__input.error {
+  border-color: #ef4444;
+}
+
+.goal-details-modal__submit-btn {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background: linear-gradient(135deg, #2d7af0, #12ef93);
+  border: none;
+  border-radius: 0.6rem;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.goal-details-modal__submit-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(18, 239, 147, 0.3);
+}
+
+.goal-details-modal__submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.goal-details-modal__error {
+  color: #ef4444;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  display: block;
+}
+
+.goal-details-modal__completed-banner {
+  padding: 1.5rem;
+  background: linear-gradient(135deg, rgba(18, 239, 147, 0.15), rgba(45, 122, 240, 0.15));
+  border-top: 1px solid rgba(18, 239, 147, 0.3);
+  border-bottom: 1px solid rgba(18, 239, 147, 0.3);
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #12ef93;
+}
+
+/* Steps List */
+.goal-details-modal__steps {
+  padding: 1.5rem;
+}
+
+.goal-details-modal__steps-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #12ef93;
+  margin: 0 0 1rem 0;
+}
+
+.goal-details-modal__no-steps {
+  text-align: center;
+  padding: 2rem;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+.goal-details-modal__steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.goal-details-modal__step {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1rem;
+  background: #232a2f;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(18, 239, 147, 0.1);
+}
+
+.goal-details-modal__step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+}
+
+.goal-details-modal__step-date {
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.goal-details-modal__step-value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #12ef93;
+}
+
+.goal-details-modal__step-note {
+  font-size: 0.9rem;
+  color: #a0aec0;
+}
+
+.goal-details-modal__step-delete {
+  background: none;
+  border: none;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 0.3rem;
+  border-radius: 0.3rem;
+  transition: all 0.2s ease;
+}
+
+.goal-details-modal__step-delete:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+/* Scrollbar */
+.goal-details-modal::-webkit-scrollbar,
+.goal-details-modal__steps-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.goal-details-modal::-webkit-scrollbar-thumb,
+.goal-details-modal__steps-list::-webkit-scrollbar-thumb {
+  background: rgba(18, 239, 147, 0.3);
+  border-radius: 3px;
+}

@@ -138,48 +138,45 @@ export default function GoalForm({
       {errors.progressTemplateId && <span className="form-error">{errors.progressTemplateId.message}</span>}
 
       {template && (
-        <>
-          <label htmlFor="unit">Единица</label>
-          <select id="unit" {...register("unit", { required: true })}>
-            {template.units.map(unit => (
-              <option key={unit} value={unit}>{unit}</option>
-            ))}
-          </select>
+  <div style={{ animation: 'fadeInUp 0.3s ease-out' }}>
+    {/* Title */}
+    <label htmlFor="title">Название цели</label>
+    <input
+      id="title"
+      {...register("title", { required: "Введите название цели" })}
+      placeholder={`Например: ${template.name}`}
+      className={errors.title ? "input--error" : ""}
+    />
+    {errors.title && <span className="form-error">{errors.title.message}</span>}
 
-          <label htmlFor="title">Название</label>
-          <input
-            id="title"
-            {...register("title", { required: "Введите название цели" })}
-            placeholder="Название"
-            className={`input ${errors.title ? "input--error" : ""}`}
-          />
-          {errors.title && <span className="form-error">{errors.title.message}</span>}
+    {/* Target Value */}
+    <label htmlFor="targetValue">Целевое значение</label>
+    <input
+      id="targetValue"
+      {...register("targetValue", {
+        required: "Укажите целевое значение",
+        min: { value: template.minValue ?? 1, message: `Минимум ${template.minValue ?? 1}` },
+        max: template.maxValue
+          ? { value: template.maxValue, message: `Максимум ${template.maxValue}` }
+          : undefined,
+        valueAsNumber: true,
+      })}
+      type="number"
+      placeholder={`Сколько ${watch("unit") || 'нужно'}?`}
+      className={errors.targetValue ? "input--error" : ""}
+    />
+    {errors.targetValue && <span className="form-error">{errors.targetValue.message}</span>}
 
-          <label htmlFor="targetValue">Целевое значение</label>
-          <input
-            id="targetValue"
-            {...register("targetValue", {
-              required: "Укажите целевое значение",
-              min: { value: template.minValue ?? 1, message: `Минимум ${template.minValue ?? 1}` },
-              max: template.maxValue
-                ? { value: template.maxValue, message: `Максимум ${template.maxValue}` }
-                : undefined,
-              valueAsNumber: true,
-            })}
-            type="number"
-            placeholder="Сколько нужно?"
-            className={errors.targetValue ? "input--error" : ""}
-          />
-          {errors.targetValue && <span className="form-error">{errors.targetValue.message}</span>}
+    {/* Description */}
+    <label htmlFor="description">Описание (необязательно)</label>
+    <textarea
+      id="description"
+      {...register("description")}
+      placeholder="Добавьте детали или мотивацию..."
+      rows={3}
+      maxLength={180}
+    />
 
-          <label htmlFor="description">Описание (необязательно)</label>
-          <textarea
-            id="description"
-            {...register("description")}
-            placeholder={template.description}
-            rows={3}
-            maxLength={180}
-          />
 
           {template.allowSubtasks && (
             <Controller
@@ -232,7 +229,7 @@ export default function GoalForm({
             <option value="friends-only">Доступна друзьям</option>
             <option value="private">Приватная</option>
           </select>
-        </>
+        </div>
       )}
 
       <button type="submit" disabled={!template || isLoading} className="goal-form__submit-btn">

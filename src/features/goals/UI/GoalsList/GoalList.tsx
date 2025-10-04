@@ -17,7 +17,7 @@ export function GoalList({ goals, onAddStep, onEditGoal, onDeleteGoal, isAddingS
         <li key={goal.id} className="dashboard__goals-item">
           <GoalCard
             goal={goal}
-            onAddStep={(value, note) => onAddStep(goal.id, value, note)}
+            onAddStep={(value, note) => onAddStep(goal.id, value)}
             onEditGoal={() => onEditGoal(goal)}
             onDeleteGoal={() => onDeleteGoal(goal.id)}
             isAddingStep={isAddingStep}

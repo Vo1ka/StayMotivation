@@ -6,6 +6,19 @@ interface SphereDistribution {
   weight: number;
 }
 
+export interface CalendarDay {
+  date: string;
+  count: number;
+  level: number;
+}
+
+export interface CalendarInsight {
+  days: CalendarDay[];
+  totalDays: number;
+  activeDays: number;
+  totalEvents: number;
+}
+
 export interface BalanceInsight {
   balanceScore: number;
   perSphere: SphereDistribution[];
@@ -22,7 +35,11 @@ export const insightsApi = api.injectEndpoints({
       query: ({ window = 14 }) => `/insights/balance?window=${window}`,
       providesTags: ['Insights'], 
     }),
+     getCalendar: builder.query<CalendarInsight, { days?: number }>({
+      query: ({ days = 90 }) => `/insights/calendar?days=${days}`,
+      providesTags: ['Insights'],
+    }),
   }),
 });
 
-export const { useGetBalanceQuery } = insightsApi;
+export const { useGetBalanceQuery, useGetCalendarQuery } = insightsApi;
