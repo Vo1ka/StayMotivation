@@ -24,7 +24,7 @@ const baseQueryWithAuth: typeof baseQuery = async (args, api, extraOptions) => {
 export const api = createApi({
   reducerPath: 'api',
   baseQuery: baseQueryWithAuth,
-  tagTypes: ['Goal', 'Friends', 'Feed', 'Achievements', 'Groups', 'User'],
+  tagTypes: ['Goal', 'Friends', 'Feed', 'Achievements', 'Groups', 'User', 'Insights'],
   endpoints: () => ({}),
 });
 

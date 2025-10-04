@@ -1,0 +1,11 @@
+.gauge {
+  width: 100%;
+  max-width: 200px;
+  aspect-ratio: 2 / 1.2;
+}
+
+.gauge__svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}

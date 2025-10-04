@@ -16,6 +16,9 @@ export function useGoalActions() {
       return;
     }
     const goalData: CreateGoalPayload = formValuesToCreateGoalPayload(formData, template);
+     console.log('🔍 goalData перед отправкой:', goalData); // << ДОБАВЬ
+    console.log('🔍 sphere:', goalData.sphere); // << ДОБАВЬ
+
     await createGoal(goalData).unwrap();
   };
 
@@ -31,6 +34,7 @@ export function useGoalActions() {
   const handleDeleteGoal = async (goalId: number) => {
     try {
       await deleteGoal(goalId).unwrap();
+
     } catch (e) {
       alert('Ошибка при удалении цели');
     }

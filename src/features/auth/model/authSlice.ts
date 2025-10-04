@@ -2,7 +2,6 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import type { RootState } from "../../../app/store";
 import type { User } from "../../../entities/user/types";
 
-// Чтение/сохранение токена (можно сделать файлом-утилитой)
 const TOKEN_KEY = "motivate_jwt";
 
 const saveToken = (token: string) => localStorage.setItem(TOKEN_KEY, token);
@@ -24,10 +23,10 @@ const initialState: AuthState = {
 };
 
 export const register = createAsyncThunk<
-  { access_token: string }, // response
+  { access_token: string; user: User }, // << теперь Backend возвращает и то, и то
   { email: string; password: string; name: string },
-  { rejectValue: string }
->("auth/register", async (form, { rejectWithValue }) => {
+  { rejectValue: string; dispatch: any }
+>("auth/register", async (form, { rejectWithValue, dispatch }) => {
   try {
     const res = await fetch("http://localhost:3000/auth/register", {
       method: "POST",
@@ -38,17 +37,27 @@ export const register = createAsyncThunk<
       const err = await res.json();
       throw new Error(err.message || "Ошибка регистрации");
     }
-    return await res.json();
+    const data = await res.json();
+    
+    console.log('📦 Register response:', data); // DEBUG
+    
+    // Сохраняем токен
+    saveToken(data.access_token);
+    
+    // Загружаем профиль с токеном
+    await dispatch(fetchMe(data.access_token));
+    
+    return data;
   } catch (e: any) {
     return rejectWithValue(e.message || "Ошибка регистрации");
   }
 });
 
 export const login = createAsyncThunk<
-  { access_token: string }, // backend возвращает access_token
+  { access_token: string },
   { email: string; password: string },
-  { rejectValue: string }
->("auth/login", async (form, { rejectWithValue }) => {
+  { rejectValue: string; dispatch: any }
+>("auth/login", async (form, { rejectWithValue, dispatch }) => {
   try {
     const res = await fetch("http://localhost:3000/auth/login", {
       method: "POST",
@@ -59,28 +68,55 @@ export const login = createAsyncThunk<
       const err = await res.json();
       throw new Error(err.message || "Ошибка авторизации");
     }
-    return await res.json();
+    const data = await res.json();
+    
+    // Сохраняем токен ОДИН РАЗ здесь
+    saveToken(data.access_token);
+    
+    // Загружаем профиль с токеном
+    await dispatch(fetchMe(data.access_token));
+    
+    return data;
   } catch (e: any) {
     return rejectWithValue(e.message || "Ошибка авторизации");
   }
 });
 
-export const fetchMe = createAsyncThunk<User, void, { state: RootState, rejectValue: string }>(
+export const fetchMe = createAsyncThunk<
+  User, 
+  string | void,
+  { state: RootState, rejectValue: string }
+>(
   "auth/fetchMe",
-  async (_, { getState, rejectWithValue }) => {
+  async (token, { getState, rejectWithValue }) => {
     try {
-      const accessToken = getState().auth.accessToken || getToken();
+      // Приоритет: переданный токен → state → localStorage
+      const accessToken = token || getState().auth.accessToken || getToken();
+      
+      console.log('🔍 fetchMe accessToken:', accessToken?.substring(0, 20) + '...'); // DEBUG
+      
       if (!accessToken) throw new Error("Нет токена");
+      
       const res = await fetch("http://localhost:3000/profile/me", {
         headers: {
           Authorization: `Bearer ${accessToken}`,
         },
       });
+      
+      console.log('📡 fetchMe status:', res.status); // DEBUG
+      
       if (!res.ok) {
-        throw new Error("Ошибка авторизации");
+        const errorData = await res.json();
+        console.error('❌ fetchMe error:', errorData); // DEBUG
+        throw new Error(errorData.message || "Ошибка авторизации");
       }
-      return await res.json();
+      
+      const userData = await res.json();
+      console.log('✅ fetchMe success:', userData); // DEBUG
+      
+      return userData;
     } catch (e: any) {
+      console.error('❌ fetchMe catch:', e); // DEBUG
       return rejectWithValue(e.message || "Ошибка получения профиля");
     }
   }
@@ -98,29 +134,36 @@ const authSlice = createSlice({
   },
   extraReducers: builder => {
     builder
-      .addCase(register.pending, (state) => { state.isLoading = true; state.error = null; })
+      .addCase(register.pending, (state) => { 
+        state.isLoading = true; 
+        state.error = null; 
+      })
       .addCase(register.fulfilled, (state, action) => {
         state.isLoading = false;
         state.accessToken = action.payload.access_token;
-        saveToken(action.payload.access_token);
       })
       .addCase(register.rejected, (state, action) => {
         state.isLoading = false;
         state.error = action.payload || "Ошибка регистрации";
       })
 
-      .addCase(login.pending, (state) => { state.isLoading = true; state.error = null; })
+      .addCase(login.pending, (state) => { 
+        state.isLoading = true; 
+        state.error = null; 
+      })
       .addCase(login.fulfilled, (state, action) => {
         state.isLoading = false;
         state.accessToken = action.payload.access_token;
-        saveToken(action.payload.access_token);
       })
       .addCase(login.rejected, (state, action) => {
         state.isLoading = false;
         state.error = action.payload || "Ошибка входа";
       })
 
-      .addCase(fetchMe.pending, (state) => { state.isLoading = true; state.error = null; })
+      .addCase(fetchMe.pending, (state) => { 
+        state.isLoading = true; 
+        state.error = null; 
+      })
       .addCase(fetchMe.fulfilled, (state, action) => {
         state.isLoading = false;
         state.user = action.payload;

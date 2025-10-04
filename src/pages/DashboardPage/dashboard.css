@@ -8,49 +8,66 @@
 }
 
 .dashboard__main {
-  max-width: 1280px;
+  max-width: 1400px;
   margin: 2rem auto 0 auto;
   padding: 0 2rem 3rem 2rem;
   display: grid;
-  grid-template-columns: 280px 1fr 340px;
-  grid-template-rows: auto 1fr auto;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: auto auto auto auto;
   grid-template-areas:
-    "spheres goals achievements"
-    "spheres goals friends"
-    "feed feed feed";
-  gap: 2.5rem 2rem;
+    "welcome welcome welcome"
+    "balance balance calendar"
+    "spheres goals goals"
+    "achievements recommendations recommendations";
+  gap: 1.5rem;
 }
 
 .dashboard__block {
   background: #232a2f;
-  border-radius: 1.1rem;
-  box-shadow: 0 4px 24px #12ef9340;
+  border-radius: 1.2rem;
+  box-shadow: 0 4px 20px rgba(18, 239, 147, 0.08);
   padding: 1.5rem 2rem;
   min-width: 0;
-  min-height: 160px;
   display: flex;
   flex-direction: column;
-  margin-bottom: 0.7rem;
-  transition: box-shadow 0.18s;
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.dashboard__block:hover {
+  box-shadow: 0 6px 30px rgba(18, 239, 147, 0.15);
+  transform: translateY(-2px);
 }
 
 .dashboard__block-title {
   color: #12ef93;
-  font-size: 1.19rem;
-  font-weight: 850;
+  font-size: 1.2rem;
+  font-weight: 700;
   margin-bottom: 1.2rem;
-  letter-spacing: .01em;
+  letter-spacing: 0.01em;
   user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 /* Grid area mapping */
-.dashboard__spheres   { grid-area: spheres; }
-.dashboard__goals     { grid-area: goals; }
-.dashboard__achievements { grid-area: achievements; }
-.dashboard__friends   { grid-area: friends; }
-.dashboard__feed      { grid-area: feed; }
+.dashboard__welcome         { grid-area: welcome; }
+.dashboard__balance         { grid-area: balance; }
+.dashboard__calendar        { grid-area: calendar; }
+.dashboard__spheres         { grid-area: spheres; }
+.dashboard__goals           { grid-area: goals; }
+.dashboard__achievements    { grid-area: achievements; }
+.dashboard__recommendations { grid-area: recommendations; }
 
-/* Списки внутри блоков */
+/* Приветственный блок */
+.dashboard__welcome {
+  background: linear-gradient(135deg, #2d7af0 0%, #12ef93 100%);
+  color: white;
+  padding: 2rem 2.5rem;
+  box-shadow: 0 8px 32px rgba(45, 122, 240, 0.3);
+}
+
+/* Списки */
 .dashboard__block ul,
 .dashboard__block-list {
   list-style: none;
@@ -58,19 +75,11 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 1.2rem;
+  gap: 1rem;
   min-width: 0;
 }
 
-/* Cards/листы: scroll только по вертикали, ширина 100% */
-.dashboard__friends-list,
-.dashboard__achievements-list,
-.dashboard__feed-list {
-  width: 100%;
-  min-width: 0;
-  overflow-x: hidden;
-}
-
+/* Inputs */
 .dashboard__block input[type="search"],
 .dashboard__block input[type="text"] {
   width: 100%;
@@ -79,80 +88,96 @@
   border: 1.5px solid #2d7af0;
   background: #1e222a;
   color: #eee;
-  font-size: 1.07rem;
+  font-size: 1rem;
   margin-bottom: 1rem;
+  transition: border-color 0.2s ease;
 }
 
-.dashboard__block input[type="search"]::placeholder,
-.dashboard__block input[type="text"]::placeholder {
+.dashboard__block input:focus {
+  outline: none;
+  border-color: #12ef93;
+}
+
+.dashboard__block input::placeholder {
   color: #a0aec0;
   opacity: 1;
 }
 
-.dashboard__block p, .dashboard__block li {
+/* Text */
+.dashboard__block p, 
+.dashboard__block li {
   color: #c9d1d9;
   font-size: 1rem;
   margin: 0;
 }
 
-.dashboard__block h3 {
-  margin-top: 0;
-}
-
-/* Скроллбар */
+/* Scrollbar */
 .dashboard__block,
 .dashboard__block-list {
   scrollbar-width: thin;
-  scrollbar-color: #12ef9340 #222;
+  scrollbar-color: rgba(18, 239, 147, 0.3) #222;
 }
+
 .dashboard__block::-webkit-scrollbar,
 .dashboard__block-list::-webkit-scrollbar {
   width: 7px;
 }
+
 .dashboard__block::-webkit-scrollbar-thumb,
 .dashboard__block-list::-webkit-scrollbar-thumb {
-  background: rgba(18,239,147,0.13);
+  background: rgba(18, 239, 147, 0.2);
   border-radius: 6px;
+}
+
+.dashboard__block::-webkit-scrollbar-thumb:hover {
+  background: rgba(18, 239, 147, 0.4);
 }
 
 /* Адаптивность */
 @media (max-width: 1200px) {
   .dashboard__main {
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto auto auto;
     grid-template-areas:
+      "welcome welcome"
+      "balance calendar"
       "spheres goals"
-      "achievements friends"
-      "feed feed";
-    gap: 2rem;
-    padding: 0 1rem 2rem 1rem;
+      "achievements recommendations";
+    gap: 1.5rem;
   }
 }
+
 @media (max-width: 900px) {
   .dashboard__main {
     grid-template-columns: 1fr;
     grid-template-areas:
+      "welcome"
+      "balance"
+      "calendar"
       "spheres"
       "goals"
       "achievements"
-      "friends"
-      "feed";
-    gap: 1.8rem;
+      "recommendations";
+    gap: 1.2rem;
+    padding: 0 1rem 2rem 1rem;
   }
+  
   .dashboard__block {
-    padding: 1.1rem 0.8rem;
-    min-height: 120px;
+    padding: 1.2rem 1.5rem;
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 600px) {
   .dashboard__main {
-    padding: 0 0.2rem !important;
-    gap: 1.1rem !important;
+    padding: 0 0.5rem 1.5rem 0.5rem;
+    gap: 1rem;
   }
+  
   .dashboard__block {
-    padding: 0.8rem 0.3rem;
-    min-width: 0;
-    max-width: 100vw;
+    padding: 1rem;
+    border-radius: 1rem;
+  }
+  
+  .dashboard__block-title {
+    font-size: 1.1rem;
   }
 }
