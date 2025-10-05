@@ -6,6 +6,7 @@ import { ActivityCalendar } from '../../widgets/ActivityCalendar/ActivityCalenda
 import { Sidebar } from '../../widgets/Sidebar/Sidebar';
 import GoalsSection from '../../features/goals/UI/GoalsSection';
 import type { Sphere } from '../../entities/spheres/types';
+import { AchievementsSection } from '../../features/achievements/UI/AchievementSection/AchievementSection';
 
 export default function DashboardPage() {
   const [activeSphere, setActiveSphere] = useState<Sphere | null>(null);
@@ -37,7 +38,7 @@ export default function DashboardPage() {
 
           {/* Achievement Mini */}
           <section className="dashboard__block dashboard__achievement-mini">
-            {/* <AchievementMini /> */}
+           <AchievementsSection />
           </section>
         </div>
 

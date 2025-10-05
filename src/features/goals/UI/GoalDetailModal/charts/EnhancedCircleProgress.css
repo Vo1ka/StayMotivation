@@ -1,0 +1,108 @@
+.enhanced-circle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.5rem;
+}
+
+/* ✅ FIX: Новый контейнер для SVG и контента */
+.enhanced-circle__chart-container {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.enhanced-circle__svg {
+  filter: drop-shadow(0 4px 20px rgba(18, 239, 147, 0.2));
+}
+
+/* ✅ FIX: Контент теперь центрируется относительно chart-container */
+.enhanced-circle__content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: 180px; /* ✅ Ограничиваем ширину для переноса текста */
+}
+
+.enhanced-circle__percent {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 0 20px currentColor;
+}
+
+.enhanced-circle__values {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.enhanced-circle__eta {
+  margin-top: 0.75rem;
+  font-size: 0.75rem; /* ✅ Уменьшили размер */
+  color: #6366f1;
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  background: rgba(99, 102, 241, 0.1);
+  border-radius: 12px;
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  white-space: nowrap; /* ✅ Не переносим текст */
+}
+
+.enhanced-circle__completed {
+  margin-top: 0.75rem;
+  font-size: 1rem; /* ✅ Уменьшили размер */
+  font-weight: 700;
+  color: #12ef93;
+}
+
+.enhanced-circle__stats {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+  max-width: 400px;
+}
+
+.stat-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(18, 239, 147, 0.3);
+  transform: translateY(-2px);
+}
+
+.stat-card__icon {
+  font-size: 1.5rem;
+}
+
+.stat-card__value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #12ef93;
+}
+
+.stat-card__label {
+  font-size: 0.7rem; /* ✅ Уменьшили размер */
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}

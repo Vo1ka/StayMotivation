@@ -14,6 +14,11 @@ import type { Goal } from '../../../../entities/goal/types';
 import { CircularProgressbar, buildStyles } from 'react-circular-progressbar';
 import 'react-circular-progressbar/dist/styles.css';
 import './GoalDetailModal.css';
+import { TimelineChart } from './charts/TimeLineChart';
+import { VelocityChart } from './charts/VelocityChart';
+import { EnhancedCircleProgress } from './charts/EnhancedCircleProgress';
+import { EnhancedLineProgress } from './charts/EnhancedLineProgress';
+import { EnhancedStepsProgress } from './charts/EnhancedStepsProgress';
 
 interface GoalDetailsModalProps {
   goal: Goal;
@@ -25,7 +30,7 @@ interface GoalDetailsModalProps {
   isAddingStep?: boolean;
 }
 
-type ProgressView = 'circle' | 'line' | 'steps';
+type ProgressView = 'circle' | 'line' | 'steps' | 'timeline' | 'velocity';
 
 export function GoalDetailsModal({
   goal,
@@ -130,85 +135,54 @@ export function GoalDetailsModal({
 
         {/* Progress Switcher */}
         <div className="goal-details-modal__progress-switcher">
-          <button
+        <button
             className={progressView === 'circle' ? 'active' : ''}
             onClick={() => setProgressView('circle')}
             title="Круг"
-          >
+        >
             🟢
-          </button>
-          <button
+        </button>
+        <button
             className={progressView === 'line' ? 'active' : ''}
             onClick={() => setProgressView('line')}
             title="Линейка"
-          >
+        >
             ▬
-          </button>
-          <button
+        </button>
+        <button
             className={progressView === 'steps' ? 'active' : ''}
             onClick={() => setProgressView('steps')}
             title="Шаги"
-          >
+        >
             ⬤
-          </button>
+        </button>
+        <button
+            className={progressView === 'timeline' ? 'active' : ''}
+            onClick={() => setProgressView('timeline')}
+            title="График динамики"
+        >
+            📈
+        </button>
+        <button
+            className={progressView === 'velocity' ? 'active' : ''}
+            onClick={() => setProgressView('velocity')}
+            title="Скорость прогресса"
+        >
+            ⚡
+        </button>
         </div>
+
 
         {/* Progress Visual */}
         <div className="goal-details-modal__progress-visual">
-          {progressView === 'circle' && (
-            <div className="goal-details-modal__circular-wrapper">
-              <CircularProgressbar
-                value={percent}
-                text={`${percent}%`}
-                strokeWidth={8}
-                styles={buildStyles({
-                  pathColor: percent < 30 ? '#ef4444' : percent < 70 ? '#f59e0b' : '#12ef93',
-                  trailColor: '#2a3139',
-                  textColor: '#e2e8f0',
-                  textSize: '24px',
-                  pathTransitionDuration: 0.6,
-                  strokeLinecap: 'round',
-                })}
-              />
-              <div className="goal-details-modal__progress-label">
-                {current} / {targetValue}
-              </div>
-            </div>
-          )}
+          {progressView === 'circle' && <EnhancedCircleProgress goal={goal} />}
+            {progressView === 'line' && <EnhancedLineProgress goal={goal} />}
+            {progressView === 'steps' && <EnhancedStepsProgress goal={goal} />}
+            {progressView === 'timeline' && <TimelineChart goal={goal} />}
+            {progressView === 'velocity' && <VelocityChart goal={goal} />}
 
-          {progressView === 'line' && (
-            <div className="goal-details-modal__linear-progress">
-              <div className="goal-details-modal__linear-bar">
-                <motion.div
-                  className="goal-details-modal__linear-fill"
-                  initial={{ width: 0 }}
-                  animate={{ width: `${percent}%` }}
-                  transition={{ duration: 0.6 }}
-                  style={{
-                    background: percent < 30 ? '#ef4444' : percent < 70 ? '#f59e0b' : '#12ef93',
-                  }}
-                />
-              </div>
-              <div className="goal-details-modal__linear-label">
-                {current} / {targetValue} • {percent}%
-              </div>
-            </div>
-          )}
-
-          {progressView === 'steps' && (
-            <div className="goal-details-modal__steps-visual">
-              {Array.from({ length: targetValue }).map((_, idx) => (
-                <span
-                  key={idx}
-                  className={`goal-details-modal__step-chip ${idx < current ? 'active' : ''}`}
-                />
-              ))}
-              <div className="goal-details-modal__steps-label">
-                {current} / {targetValue}
-              </div>
-            </div>
-          )}
         </div>
+        
 
         {/* Add Step Form */}
         {!isCompleted && (

@@ -382,6 +382,46 @@
   transition: all 0.2s ease;
 }
 
+/* GoalDetailsModal.css */
+
+.goal-details-modal__chart-container {
+  height: 300px;
+  width: 100%;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+  margin-top: 1rem;
+}
+
+.goal-details-modal__velocity-stats {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  background: rgba(18, 239, 147, 0.05);
+  border-radius: 8px;
+  border: 1px solid rgba(18, 239, 147, 0.1);
+}
+
+.goal-details-modal__velocity-stats .stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.goal-details-modal__velocity-stats .label {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.goal-details-modal__velocity-stats .value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #12ef93;
+}
+
 .goal-details-modal__step-delete:hover {
   background: rgba(239, 68, 68, 0.1);
   color: #ef4444;
