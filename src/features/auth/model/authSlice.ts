@@ -3,6 +3,7 @@ import type { RootState } from "../../../app/store";
 import type { User } from "../../../entities/user/types";
 
 const TOKEN_KEY = "motivate_jwt";
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
 
 const saveToken = (token: string) => localStorage.setItem(TOKEN_KEY, token);
 const getToken = () => localStorage.getItem(TOKEN_KEY);
@@ -28,7 +29,7 @@ export const register = createAsyncThunk<
   { rejectValue: string; dispatch: any }
 >("auth/register", async (form, { rejectWithValue, dispatch }) => {
   try {
-    const res = await fetch("http://localhost:3000/auth/register", {
+    const res = await fetch(`${API_BASE_URL}/auth/register`, {
       method: "POST",
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(form)
@@ -59,7 +60,7 @@ export const login = createAsyncThunk<
   { rejectValue: string; dispatch: any }
 >("auth/login", async (form, { rejectWithValue, dispatch }) => {
   try {
-    const res = await fetch("http://localhost:3000/auth/login", {
+    const res = await fetch(`${API_BASE_URL}/auth/login`, {
       method: "POST",
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(form)
@@ -97,7 +98,7 @@ export const fetchMe = createAsyncThunk<
       
       if (!accessToken) throw new Error("Нет токена");
       
-      const res = await fetch("http://localhost:3000/profile/me", {
+      const res = await fetch(`${API_BASE_URL}/profile/me`, {
         headers: {
           Authorization: `Bearer ${accessToken}`,
         },

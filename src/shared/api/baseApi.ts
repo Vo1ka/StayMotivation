@@ -1,9 +1,8 @@
-// src/shared/api/baseApi.ts
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { logout } from '../../features/auth/model/authSlice';
 
 const baseQuery = fetchBaseQuery({
-  baseUrl: 'http://localhost:3000',
+  baseUrl: 'http://localhost:3000/api',
   prepareHeaders: (headers, { getState }) => {
     const state = getState() as { auth?: { accessToken?: string } };
     const token = state?.auth?.accessToken;

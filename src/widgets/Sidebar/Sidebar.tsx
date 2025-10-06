@@ -1,7 +1,7 @@
 import { SpheresSection } from '../../features/spheres/UI/SpheresSection';
 import type { Sphere } from '../../entities/spheres/types';
 import './Sidebar.css';
-import { AIHintCollapsible } from '../AIHintCollapsible/AIHintCollapsible';
+import { AIAssistant } from '../AIAssistant/AIAssistant';
 
 interface SidebarProps {
   activeSphere: Sphere | null;
@@ -19,7 +19,7 @@ export function Sidebar({ activeSphere, onSetSphere }: SidebarProps) {
 
       {/* AI-подсказки (сворачиваемые) */}
       <section className="sidebar__block">
-        <AIHintCollapsible />
+        <AIAssistant />
       </section>
     </aside>
   );
