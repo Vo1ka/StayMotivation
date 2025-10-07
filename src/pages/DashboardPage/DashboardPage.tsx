@@ -7,19 +7,25 @@ import { Sidebar } from '../../widgets/Sidebar/Sidebar';
 import GoalsSection from '../../features/goals/UI/GoalsSection';
 import type { Sphere } from '../../entities/spheres/types';
 import { AchievementsSection } from '../../features/achievements/UI/AchievementSection/AchievementSection';
+import { AIInsightsHero } from '../../widgets/AIAssistant/AIInsightsHero';
 
 export default function DashboardPage() {
   const [activeSphere, setActiveSphere] = useState<Sphere | null>(null);
 
   return (
     <div className="dashboard dark">
-      <main className="dashboard__main">
-        {/* Sidebar */}
+    <main className="dashboard__main">
+      {/* Sidebar */}
+      <aside className="dashboard__sidebar">
         <Sidebar activeSphere={activeSphere} onSetSphere={setActiveSphere} />
+      </aside>
 
+      {/* Content */}
+      <div className="dashboard__content">
         {/* Welcome Banner */}
         <section className="dashboard__welcome">
           <WelcomeBanner />
+          <AIInsightsHero />
         </section>
 
         {/* Analytics Grid */}
@@ -38,7 +44,7 @@ export default function DashboardPage() {
 
           {/* Achievement Mini */}
           <section className="dashboard__block dashboard__achievement-mini">
-           <AchievementsSection />
+            <AchievementsSection />
           </section>
         </div>
 
@@ -46,7 +52,9 @@ export default function DashboardPage() {
         <section className="dashboard__goals">
           <GoalsSection activeSphere={activeSphere} />
         </section>
-      </main>
-    </div>
+      </div>
+    </main>
+  </div>
+
   );
 }

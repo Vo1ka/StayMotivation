@@ -1,28 +1,47 @@
-export type AchievementType = string;
-
-export interface AchievementCondition {
-  type: 'completed_goals_count' | 'streak' | 'progress_type_completed' | string;
-  amount?: number;
-  days?: number;
-  progressType?: string;
-  [key: string]: any;
-}
-
-export interface AchievementDef {
+export interface Achievement {
   id: number;
   code: string;
   title: string;
   description: string;
   iconUrl?: string | null;
-  type: AchievementType;
-  requirement?: AchievementCondition | null;
+  type: string;
+  requirement?: any;
 }
 
-export interface UserAchievement extends AchievementDef{
+// Достижение пользователя (связь User ↔ Achievement)
+export interface UserAchievement {
   id: number;
   userId: number;
   achievementId: number;
-  achievedAt: string; // ISO
+  achievedAt: string;
   progress?: number | null;
-  achievement?: AchievementDef;
+  achievement: Achievement;
+}
+
+// Для отображения (унифицированный тип)
+export interface AchievementDisplay {
+  id: number;
+  code: string;
+  title: string;
+  description: string;
+  iconUrl?: string | null;
+  status: 'locked' | 'unlocked' | 'new';
+  achievedAt?: string; // ISO date для unlocked
+  progress?: number; // 0-100
+  requirement?: string; // текст требования для locked
+  isNew?: boolean; // достигнуто недавно
+}
+
+// Для модального окна
+export interface AchievementDef {
+  code: string;
+  title: string;
+  description: string;
+  iconUrl?: string | null;
+}
+
+// Ответ от API со всеми достижениями
+export interface AllAchievementsResponse {
+  unlocked: UserAchievement[];
+  locked: Achievement[];
 }

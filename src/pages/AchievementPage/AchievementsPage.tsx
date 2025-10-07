@@ -1,89 +1,163 @@
-import { useSelector } from "react-redux";
-import type { RootState } from "../../app/store";
-import { getFullUrl } from "../../shared/utils/getFullUrl";
-import {
-  useGetAllAchievementsQuery,
-  useGetUserAchievementsQuery,
-} from "../../features/achievements/achievementApi";
-import './../../pages/DashboardPage/dashboard.css'
+// pages/AchievementsPage.tsx
 
+import { useMemo } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { useGetAllAchievementsQuery, useGetUserAchievementsQuery } from '../../features/achievements/achievementApi';
+import { mapToAchievementDisplay } from '../../features/achievements/achievementApi';
+import dayjs from 'dayjs';
+import './AchievementsPage.css';
+import { AchievementCard } from '../../features/achievements/UI/AchievementCard/AchievementCard';
 
 export default function AchievementsPage() {
-  const token = useSelector((state: RootState) => state.auth.accessToken);
+  const { data: allAchievementsData, isLoading: isLoadingAll, error: errorAll } = useGetAllAchievementsQuery();
+  const { data: userAchievements = [], isLoading: isLoadingUser, error: errorUser } = useGetUserAchievementsQuery();
 
-  // Получить каталог всех достижений
-  const {
-    data: allAchievements = [],
-    isLoading: isLoadingAll,
-    error: errorAll,
-  } = useGetAllAchievementsQuery(undefined, {
-    skip: !token,
-  });
+  // Преобразуем данные
+  const achievements = useMemo(() => {
+    if (!allAchievementsData) return [];
 
-  // Получить ачивки текущего пользователя
-  const {
-    data: userAchievements = [],
-    isLoading: isLoadingUser,
-    error: errorUser,
-  } = useGetUserAchievementsQuery(undefined, {
-    skip: !token,
-  });
+    // Проверяем структуру ответа
+    const allAchievements = Array.isArray(allAchievementsData)
+      ? allAchievementsData
+      : allAchievementsData.locked || [];
 
-  if (isLoadingAll || isLoadingUser) {
-    return <div className="achievements__loading">Загрузка достижений...</div>;
-  }
+    return mapToAchievementDisplay(userAchievements, allAchievements);
+  }, [allAchievementsData, userAchievements]);
 
-  if (errorAll || errorUser) {
+  // Группируем по статусу
+  const { unlocked, locked } = useMemo(() => {
+    return {
+      unlocked: achievements.filter(a => a.status === 'unlocked' || a.status === 'new'),
+      locked: achievements.filter(a => a.status === 'locked'),
+    };
+  }, [achievements]);
+
+  const isLoading = isLoadingAll || isLoadingUser;
+  const error = errorAll || errorUser;
+
+  // Loading state
+  if (isLoading) {
     return (
-      <div className="achievements__error">
-        Ошибка: {(errorAll || errorUser)?.toString() || "Неизвестная ошибка"}
+      <div className="achievements-page">
+        <header className="achievements-page__header">
+          <h1 className="achievements-page__title">🏆 Достижения</h1>
+        </header>
+        <div className="achievements-page__loading">
+          <div className="achievements-grid">
+            {[1, 2, 3, 4, 5, 6].map(i => (
+              <div key={i} className="skeleton skeleton--achievement-card" />
+            ))}
+          </div>
+        </div>
       </div>
     );
   }
-  const sortedAchievements = [...allAchievements].sort((a, b) => {
-    const aReceived = userAchievements.some(ua => ua.achievementId === a.id) ? 0 : 1;
-    const bReceived = userAchievements.some(ua => ua.achievementId === b.id) ? 0 : 1;
-    return aReceived - bReceived;
-  });
+
+  // Error state
+  if (error) {
+    return (
+      <div className="achievements-page">
+        <header className="achievements-page__header">
+          <h1 className="achievements-page__title">🏆 Достижения</h1>
+        </header>
+        <div className="achievements-page__error">
+          <span className="achievements-page__error-icon">⚠️</span>
+          <p>Не удалось загрузить достижения</p>
+          <p className="achievements-page__error-detail">
+            {error.toString()}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  // Empty state
+  if (achievements.length === 0) {
+    return (
+      <div className="achievements-page">
+        <header className="achievements-page__header">
+          <h1 className="achievements-page__title">🏆 Достижения</h1>
+        </header>
+        <div className="achievements-page__empty">
+          <span className="achievements-page__empty-icon">🏅</span>
+          <p className="achievements-page__empty-text">
+            Достижения ещё не добавлены
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <section className="dashboard__section dashboard__achievements">
-      <h2 className="dashboard__section-title">Достижения</h2>
-      <ul className="dashboard__achievements-list" role="list">
-        {allAchievements.length === 0 ? (
-          <li className="dashboard__achievements-item achievement-card">
-            Достижения ещё не добавлены.
-          </li>
-        ) : (
-          sortedAchievements.map(ach => {
-            const isReceived = userAchievements.some(ua => ua.achievementId === ach.id);
-            return (
-              <li
-                key={ach.id}
-                className={`dashboard__achievements-item achievement-card${isReceived ? " achievement-card--achieved" : " achievement-card--locked"}`}
-                aria-disabled={!isReceived}
-                tabIndex={0}
-              >
-                <span className="achievement-card__icon" aria-label={ach.title}>
-                  {ach.iconUrl ? (
-                    <img src={getFullUrl(ach.iconUrl)} alt={ach.title} />
-                  ) : (
-                    "🏆"
-                  )}
-                </span>
-                <div className="achievement-card__text">
-                  <span className="achievement-card__name">{ach.title}</span>
-                  <p className="achievement-card__desc">{ach.description}</p>
-                  {isReceived ? (
-                    <span className="achievement-card__status" aria-live="polite">Получено!</span>
-                  ) : (
-                    <span className="achievement-card__locked">Недоступно</span>
-                  )}
-                </div>
-              </li>
-            );
-          })
-        )}
-      </ul>
-    </section>
+    <div className="achievements-page">
+      <header className="achievements-page__header">
+        <h1 className="achievements-page__title">
+          🏆 Достижения
+          <span className="achievements-page__count">
+            {unlocked.length} / {achievements.length}
+          </span>
+        </h1>
+        <p className="achievements-page__subtitle">
+          Отслеживайте свой прогресс и открывайте новые награды
+        </p>
+      </header>
+
+      {/* Unlocked achievements */}
+      {unlocked.length > 0 && (
+        <section className="achievements-page__section">
+          <h2 className="achievements-page__section-title">
+            ✅ Получено ({unlocked.length})
+          </h2>
+          <AnimatePresence mode="popLayout">
+            <div className="achievements-grid">
+              {unlocked.map((achievement) => (
+                <motion.div
+                  key={achievement.id}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  layout
+                >
+                  <AchievementCard
+                    iconUrl={achievement.iconUrl}
+                    title={achievement.title}
+                    description={achievement.description}
+                    date={
+                      achievement.achievedAt
+                        ? dayjs(achievement.achievedAt).format('DD.MM.YY')
+                        : undefined
+                    }
+                    status={achievement.status}
+                    isNew={achievement.isNew}
+                  />
+                </motion.div>
+              ))}
+            </div>
+          </AnimatePresence>
+        </section>
+      )}
+
+      {/* Locked achievements */}
+      {locked.length > 0 && (
+        <section className="achievements-page__section">
+          <h2 className="achievements-page__section-title">
+            🔒 Недоступные ({locked.length})
+          </h2>
+          <div className="achievements-grid">
+            {locked.map((achievement) => (
+              <AchievementCard
+                key={achievement.id}
+                iconUrl={achievement.iconUrl}
+                title={achievement.title}
+                description={achievement.description}
+                status={achievement.status}
+                progress={achievement.progress}
+                requirement={achievement.requirement}
+              />
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
   );
 }

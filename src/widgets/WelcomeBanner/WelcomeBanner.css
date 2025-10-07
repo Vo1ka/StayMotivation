@@ -1,5 +1,6 @@
+/* WelcomeBanner.css */
+
 .welcome-banner {
-  /* Приглушённый градиент */
   background: linear-gradient(135deg, 
     rgba(45, 122, 240, 0.15) 0%, 
     rgba(18, 239, 147, 0.15) 100%
@@ -12,17 +13,23 @@
   justify-content: space-between;
   align-items: center;
   gap: 2rem;
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .welcome-banner__content {
   flex: 1;
+  min-width: 0;
 }
 
 .welcome-banner__title {
   font-size: 1.5rem;
   font-weight: 700;
   margin: 0 0 0.3rem 0;
-  color: #e2e8f0; /* Более мягкий белый */
+  color: #e2e8f0;
+  word-wrap: break-word;
 }
 
 .welcome-banner__subtitle {
@@ -35,6 +42,7 @@
 .welcome-banner__stats {
   display: flex;
   gap: 1.5rem;
+  flex-shrink: 0;
 }
 
 .welcome-banner__stat {
@@ -66,4 +74,93 @@
   color: #a0aec0;
   font-weight: 500;
   text-align: center;
+  white-space: nowrap;
+}
+
+/* Адаптивность */
+@media (max-width: 900px) {
+  .welcome-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .welcome-banner__stats {
+    width: 100%;
+    justify-content: space-around;
+  }
+}
+
+@media (max-width: 768px) {
+  .welcome-banner {
+    padding: 1rem 1.25rem;
+  }
+
+  .welcome-banner__title {
+    font-size: 1.25rem;
+  }
+
+  .welcome-banner__subtitle {
+    font-size: 0.875rem;
+  }
+
+  .welcome-banner__stats {
+    gap: 1rem;
+  }
+
+  .welcome-banner__stat {
+    padding: 0.625rem 0.875rem;
+    min-width: 70px;
+  }
+
+  .welcome-banner__stat-value {
+    font-size: 1.25rem;
+  }
+
+  .welcome-banner__stat-label {
+    font-size: 0.6875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome-banner {
+    padding: 0.875rem 1rem;
+    gap: 1rem;
+  }
+
+  .welcome-banner__title {
+    font-size: 1.125rem;
+  }
+
+  .welcome-banner__subtitle {
+    font-size: 0.8125rem;
+  }
+
+  .welcome-banner__stats {
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .welcome-banner__stat {
+    padding: 0.5rem 0.75rem;
+    min-width: 65px;
+  }
+
+  .welcome-banner__stat-value {
+    font-size: 1.125rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .welcome-banner__stats {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .welcome-banner__stat {
+    min-width: auto;
+  }
 }

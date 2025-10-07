@@ -1,12 +1,12 @@
 import { useForm, Controller } from "react-hook-form";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { ProgressTemplate } from "../../../entities/goal/types";
-import { SPHERES, type Sphere } from "../../../entities/spheres/types";
-import { PROGRESS_TEMPLATES } from "../../../entities/goal/progressTemplate";
+import { getSphereById, SPHERES, type PersonalSphere, type Sphere } from "../../../entities/spheres/types";
+import { getTemplatesBySphere, PROGRESS_TEMPLATES } from "../../../entities/goal/progressTemplate";
 import './GoalsForm.css';
-
+import { AnimatePresence, motion } from "framer-motion";
 export interface GoalFormValues {
-  sphere: Sphere;
+  sphere: PersonalSphere;
   title: string;
   description?: string;
   progressTemplateId: string;
@@ -28,8 +28,8 @@ export default function GoalForm({
   onCreate,
   isLoading,
   initialValues,
-  submitLabel,
-  disableSphereSelect,
+  submitLabel = 'Создать цель',
+  disableSphereSelect = false,
 }: GoalFormProps) {
   const [template, setTemplate] = useState<ProgressTemplate | null>(null);
 
@@ -43,197 +43,338 @@ export default function GoalForm({
     formState: { errors },
   } = useForm<GoalFormValues>({
     defaultValues: {
-      privacy: "public",
+      privacy: "private", // По умолчанию приватная
       subtasks: [],
       ...initialValues,
     },
   });
 
-  // Сброс формы при смене initialValues
+  const selectedSphere = watch("sphere");
+  const selectedTemplateId = watch("progressTemplateId");
+
+  // Фильтруем шаблоны по выбранной сфере
+  const availableTemplates = useMemo(() => {
+    if (!selectedSphere) return [];
+    return getTemplatesBySphere(selectedSphere);
+  }, [selectedSphere]);
+
+  // Получаем данные о сфере
+  const sphereData = useMemo(() => {
+    if (!selectedSphere) return null;
+    return getSphereById(selectedSphere);
+  }, [selectedSphere]);
+
+  // Обновляем шаблон при изменении выбора
+  useEffect(() => {
+    const t = PROGRESS_TEMPLATES.find((t) => t.id === selectedTemplateId) || null;
+    setTemplate(t);
+    if (t) {
+      setValue("unit", t.defaultUnit);
+    }
+  }, [selectedTemplateId, setValue]);
+
+  // Устанавливаем дефолтную приватность при выборе сферы
+  useEffect(() => {
+    if (sphereData) {
+      setValue("privacy", sphereData.defaultPrivacy);
+    }
+  }, [sphereData, setValue]);
+
+  // Сброс шаблона при смене сферы
+  useEffect(() => {
+    if (selectedSphere) {
+      setValue("progressTemplateId", "");
+      setTemplate(null);
+    }
+  }, [selectedSphere, setValue]);
+
+  // Инициализация при disableSphereSelect
+  useEffect(() => {
+    if (disableSphereSelect && initialValues?.sphere) {
+      setValue("sphere", initialValues.sphere, { shouldValidate: true });
+    }
+  }, [disableSphereSelect, initialValues?.sphere, setValue]);
+
+  // Сброс формы при изменении initialValues
   useEffect(() => {
     reset({
-      privacy: "public",
+      privacy: "private",
       subtasks: [],
       ...initialValues,
     });
   }, [initialValues, reset]);
 
-  // Watch для динамики шаблона
-  const selectedTemplateId = watch("progressTemplateId");
-    useEffect(() => {
-      const t = PROGRESS_TEMPLATES.find((t) => t.id === selectedTemplateId) || null;
-      setTemplate(t);
-      if (t) setValue("unit", t.defaultUnit);
-    }, [selectedTemplateId, setValue]);
-    useEffect(() => {
-      if (disableSphereSelect && initialValues?.sphere) {
-        setValue("sphere", initialValues.sphere, { shouldValidate: true });
-      }
-    }, [disableSphereSelect, initialValues?.sphere, setValue]);
-    // Сабмит
-    const onSubmit = (data: GoalFormValues) => {
-      if (!data.sphere) {
-        alert('Сфера не определена!');
-        return;
-      }
-      const cleanedSubtasks = data.subtasks?.filter(sub => sub.title.trim().length > 0) || [];
-      onCreate({ ...data, subtasks: cleanedSubtasks, sphere: data.sphere });
-      reset({
-        ...data,
-        title: "",
-        description: "",
-        targetValue: 0,
-        // главное, чтобы sphere не затёрлась!
-        sphere: data.sphere,
-      });
-    };
+  const onSubmit = (data: GoalFormValues) => {
+    if (!data.sphere) {
+      alert('Выберите сферу!');
+      return;
+    }
 
+    const cleanedSubtasks = data.subtasks?.filter(sub => sub.title.trim().length > 0) || [];
+    onCreate({ ...data, subtasks: cleanedSubtasks });
+    
+    // Сброс формы с сохранением сферы
+    reset({
+      sphere: data.sphere,
+      privacy: sphereData?.defaultPrivacy || 'private',
+      subtasks: [],
+      title: "",
+      description: "",
+      progressTemplateId: "",
+      targetValue: 0,
+      unit: "",
+    });
+    setTemplate(null);
+  };
 
   return (
     <form className="goal-form dark" onSubmit={handleSubmit(onSubmit)} noValidate>
-      <label htmlFor="sphere">Сфера</label>
-      {disableSphereSelect ? (
-        <>
-          <input
-            type="hidden"
-            {...register("sphere")}
-            // value не нужен, setValue всё запишет!
-            readOnly
-          />
-          <div className="goal-form__fixed-field">
-            <span className="goal-form__fixed-sphere">
-              {initialValues?.sphere
-                ? SPHERES.find((s) => s.id === initialValues.sphere)?.name
-                : ""}
-            </span>
-          </div>
-        </>
-      ) : (
-        <select
-          id="sphere"
-          {...register("sphere", { required: "Выберите сферу" })}
-          className={errors.sphere ? "input--error" : ""}
-          autoFocus
-        >
-          <option value="">Выбери...</option>
-          {SPHERES.map(s => (
-            <option value={s.id} key={s.id}>{s.name}</option>
-          ))}
-        </select>
-      )}
-
-      {errors.sphere && <span className="form-error">{errors.sphere.message}</span>}
-
-      <label htmlFor="progressTemplateId">Тип прогресса</label>
-      <select
-        id="progressTemplateId"
-        {...register("progressTemplateId", { required: "Выберите тип прогресса" })}
-        className={errors.progressTemplateId ? "input--error" : ""}
-      >
-        <option value="">Выбери...</option>
-        {PROGRESS_TEMPLATES.map(t => (
-          <option value={t.id} key={t.id}>{t.name}</option>
-        ))}
-      </select>
-      {errors.progressTemplateId && <span className="form-error">{errors.progressTemplateId.message}</span>}
-
-      {template && (
-  <div style={{ animation: 'fadeInUp 0.3s ease-out' }}>
-    {/* Title */}
-    <label htmlFor="title">Название цели</label>
-    <input
-      id="title"
-      {...register("title", { required: "Введите название цели" })}
-      placeholder={`Например: ${template.name}`}
-      className={errors.title ? "input--error" : ""}
-    />
-    {errors.title && <span className="form-error">{errors.title.message}</span>}
-
-    {/* Target Value */}
-    <label htmlFor="targetValue">Целевое значение</label>
-    <input
-      id="targetValue"
-      {...register("targetValue", {
-        required: "Укажите целевое значение",
-        min: { value: template.minValue ?? 1, message: `Минимум ${template.minValue ?? 1}` },
-        max: template.maxValue
-          ? { value: template.maxValue, message: `Максимум ${template.maxValue}` }
-          : undefined,
-        valueAsNumber: true,
-      })}
-      type="number"
-      placeholder={`Сколько ${watch("unit") || 'нужно'}?`}
-      className={errors.targetValue ? "input--error" : ""}
-    />
-    {errors.targetValue && <span className="form-error">{errors.targetValue.message}</span>}
-
-    {/* Description */}
-    <label htmlFor="description">Описание (необязательно)</label>
-    <textarea
-      id="description"
-      {...register("description")}
-      placeholder="Добавьте детали или мотивацию..."
-      rows={3}
-      maxLength={180}
-    />
-
-
-          {template.allowSubtasks && (
-            <Controller
-              control={control}
-              name="subtasks"
-              render={({ field }) => (
-                <div className="goal-form__subtasks">
-                  <label>Список подцелей</label>
-                  {(field.value ?? []).map((sub, i) => (
-                    <div key={i} className="goal-form__subtask-row">
-                      <input
-                        type="text"
-                        value={sub.title}
-                        onChange={e =>
-                          field.onChange([
-                            ...(field.value ?? []).slice(0, i),
-                            { title: e.target.value },
-                            ...(field.value ?? []).slice(i + 1),
-                          ])
-                        }
-                        placeholder={`Подцель #${i + 1}`}
-                      />
-                      <button
-                        type="button"
-                        aria-label={`Удалить подцель #${i + 1}`}
-                        onClick={() =>
-                          field.onChange((field.value ?? []).filter((_, idx) => idx !== i))
-                        }
-                      >
-                        Удалить
-                      </button>
-                    </div>
-                  ))}
-                  <button
-                    type="button"
-                    className="goal-form__add-subtask-btn"
-                    aria-label="Добавить подцель"
-                    onClick={() => field.onChange([...(field.value ?? []), { title: "" }])}
-                  >
-                    Добавить подцель
-                  </button>
-                </div>
-              )}
-            />
-          )}
-
-          <label htmlFor="privacy">Приватность</label>
-          <select id="privacy" {...register("privacy", { required: true })}>
-            <option value="public">Публичная</option>
-            <option value="friends-only">Доступна друзьям</option>
-            <option value="private">Приватная</option>
+      {/* Сфера */}
+      <div className="goal-form__field">
+        <label htmlFor="sphere">Сфера жизни</label>
+        {disableSphereSelect ? (
+          <>
+            <input type="hidden" {...register("sphere")} />
+            <div className="goal-form__fixed-field">
+              <span className="goal-form__sphere-badge" style={{ 
+                borderColor: sphereData?.color,
+                color: sphereData?.color 
+              }}>
+                {sphereData?.icon} {sphereData?.name}
+              </span>
+            </div>
+          </>
+        ) : (
+          <select
+            id="sphere"
+            {...register("sphere", { required: "Выберите сферу" })}
+            className={errors.sphere ? "input--error" : ""}
+          >
+            <option value="">Выберите сферу...</option>
+            {SPHERES.map(s => (
+              <option value={s.id} key={s.id}>
+                {s.icon} {s.name}
+              </option>
+            ))}
           </select>
-        </div>
-      )}
+        )}
+        {errors.sphere && <span className="form-error">{errors.sphere.message}</span>}
+        
+        {/* Описание сферы */}
+        {sphereData && (
+          <motion.p
+            className="goal-form__sphere-description"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+          >
+            {sphereData.description}
+            {!sphereData.isPublicAllowed && (
+              <span className="goal-form__privacy-notice">
+                🔒 Цели в этой сфере всегда приватные
+              </span>
+            )}
+          </motion.p>
+        )}
+      </div>
 
-      <button type="submit" disabled={!template || isLoading} className="goal-form__submit-btn">
-        {isLoading ? "Создание..." : (submitLabel || 'Создать цель')}
+      {/* Тип прогресса */}
+      <AnimatePresence>
+        {selectedSphere && availableTemplates.length > 0 && (
+          <motion.div
+            className="goal-form__field"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+          >
+            <label htmlFor="progressTemplateId">Тип прогресса</label>
+            <select
+              id="progressTemplateId"
+              {...register("progressTemplateId", { required: "Выберите тип прогресса" })}
+              className={errors.progressTemplateId ? "input--error" : ""}
+            >
+              <option value="">Выберите тип...</option>
+              {availableTemplates.map(t => (
+                <option value={t.id} key={t.id}>
+                  {t.icon} {t.name}
+                </option>
+              ))}
+            </select>
+            {errors.progressTemplateId && (
+              <span className="form-error">{errors.progressTemplateId.message}</span>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Детали цели */}
+      <AnimatePresence>
+        {template && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.3 }}
+          >
+            {/* Описание шаблона */}
+            <div className="goal-form__template-info">
+              <span className="template-icon">{template.icon}</span>
+              <p className="template-description">{template.description}</p>
+            </div>
+
+            {/* Название цели */}
+            <div className="goal-form__field">
+              <label htmlFor="title">Название цели</label>
+              <input
+                id="title"
+                {...register("title", { required: "Введите название цели" })}
+                placeholder={`Например: ${template.name}`}
+                className={errors.title ? "input--error" : ""}
+                maxLength={100}
+              />
+              {errors.title && <span className="form-error">{errors.title.message}</span>}
+            </div>
+
+            {/* Целевое значение */}
+            <div className="goal-form__field">
+              <label htmlFor="targetValue">Целевое значение</label>
+              <div className="goal-form__input-group">
+                <input
+                  id="targetValue"
+                  {...register("targetValue", {
+                    required: "Укажите целевое значение",
+                    min: { value: template.minValue ?? 1, message: `Минимум ${template.minValue ?? 1}` },
+                    max: template.maxValue
+                      ? { value: template.maxValue, message: `Максимум ${template.maxValue}` }
+                      : undefined,
+                    valueAsNumber: true,
+                  })}
+                  type="number"
+                  placeholder="Сколько?"
+                  className={errors.targetValue ? "input--error" : ""}
+                />
+                <span className="goal-form__unit">{watch("unit") || template.defaultUnit}</span>
+              </div>
+              {errors.targetValue && <span className="form-error">{errors.targetValue.message}</span>}
+            </div>
+
+            {/* Единица измерения (если есть выбор) */}
+            {template.units.length > 1 && (
+              <div className="goal-form__field">
+                <label htmlFor="unit">Единица измерения</label>
+                <select id="unit" {...register("unit")}>
+                  {template.units.map(unit => (
+                    <option value={unit} key={unit}>{unit}</option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            {/* Описание */}
+            <div className="goal-form__field">
+              <label htmlFor="description">Описание (необязательно)</label>
+              <textarea
+                id="description"
+                {...register("description")}
+                placeholder="Добавьте детали или мотивацию..."
+                rows={3}
+                maxLength={500}
+              />
+              <span className="goal-form__char-count">
+                {watch("description")?.length || 0}/500
+              </span>
+            </div>
+
+            {/* Подзадачи */}
+            {template.allowSubtasks && (
+              <Controller
+                control={control}
+                name="subtasks"
+                render={({ field }) => (
+                  <div className="goal-form__subtasks">
+                    <label>Список подзадач</label>
+                    <AnimatePresence>
+                      {(field.value ?? []).map((sub, i) => (
+                        <motion.div
+                          key={i}
+                          className="goal-form__subtask-row"
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={{ opacity: 0, x: 10 }}
+                        >
+                          <input
+                            type="text"
+                            value={sub.title}
+                            onChange={e =>
+                              field.onChange([
+                                ...(field.value ?? []).slice(0, i),
+                                { title: e.target.value },
+                                ...(field.value ?? []).slice(i + 1),
+                              ])
+                            }
+                            placeholder={`Подзадача #${i + 1}`}
+                            maxLength={100}
+                          />
+                          <button
+                            type="button"
+                            className="goal-form__remove-btn"
+                            onClick={() =>
+                              field.onChange((field.value ?? []).filter((_, idx) => idx !== i))
+                            }
+                            aria-label={`Удалить подзадачу #${i + 1}`}
+                          >
+                            ✕
+                          </button>
+                        </motion.div>
+                      ))}
+                    </AnimatePresence>
+                    <button
+                      type="button"
+                      className="goal-form__add-subtask-btn"
+                      onClick={() => field.onChange([...(field.value ?? []), { title: "" }])}
+                    >
+                      ➕ Добавить подзадачу
+                    </button>
+                  </div>
+                )}
+              />
+            )}
+
+            {/* Приватность */}
+            <div className="goal-form__field">
+              <label htmlFor="privacy">Приватность</label>
+              <select
+                id="privacy"
+                {...register("privacy", { required: true })}
+                disabled={!sphereData?.isPublicAllowed}
+              >
+                {sphereData?.isPublicAllowed ? (
+                  <>
+                    <option value="public">🌍 Публичная (видна всем)</option>
+                    <option value="friends-only">👥 Для друзей</option>
+                    <option value="private">🔒 Приватная (только мне)</option>
+                  </>
+                ) : (
+                  <option value="private">🔒 Приватная (только мне)</option>
+                )}
+              </select>
+              {!sphereData?.isPublicAllowed && (
+                <span className="goal-form__privacy-hint">
+                  Цели в сфере "{sphereData?.name}" всегда приватные
+                </span>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Кнопка отправки */}
+      <button
+        type="submit"
+        disabled={!template || isLoading}
+        className="goal-form__submit-btn"
+      >
+        {isLoading ? "Создание..." : submitLabel}
       </button>
     </form>
   );

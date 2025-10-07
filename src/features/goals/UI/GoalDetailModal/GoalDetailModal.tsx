@@ -11,14 +11,13 @@ import {
 } from '@tabler/icons-react';
 import dayjs from 'dayjs';
 import type { Goal } from '../../../../entities/goal/types';
-import { CircularProgressbar, buildStyles } from 'react-circular-progressbar';
 import 'react-circular-progressbar/dist/styles.css';
 import './GoalDetailModal.css';
-import { TimelineChart } from './charts/TimeLineChart';
 import { VelocityChart } from './charts/VelocityChart';
 import { EnhancedCircleProgress } from './charts/EnhancedCircleProgress';
 import { EnhancedLineProgress } from './charts/EnhancedLineProgress';
 import { EnhancedStepsProgress } from './charts/EnhancedStepsProgress';
+import { TimelineChart } from './charts/TimelineChart';
 
 interface GoalDetailsModalProps {
   goal: Goal;

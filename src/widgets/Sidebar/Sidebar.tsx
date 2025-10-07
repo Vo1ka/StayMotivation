@@ -18,9 +18,9 @@ export function Sidebar({ activeSphere, onSetSphere }: SidebarProps) {
       </section>
 
       {/* AI-подсказки (сворачиваемые) */}
-      <section className="sidebar__block">
+      {/* <section className="sidebar__block">
         <AIAssistant />
-      </section>
+      </section> */}
     </aside>
   );
 }

@@ -1,24 +1,53 @@
 html, body, #root {
-  height: 100%;
+  height: auto; 
   min-height: 100vh;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
 }
 
 .app-layout {
-  height: 100vh; /* !!! */
   min-height: 100vh;
+  width: 100%;
+  max-width: 100vw; 
   display: flex;
   flex-direction: column;
+  overflow-x: hidden; 
 }
 
-/* Это главное! */
 .main-content {
   flex: 1 0 auto;
   width: 100%;
+  max-width: 100%; 
   background: linear-gradient(135deg, #0f1318 0%, #1a1f26 100%);
-  min-height: calc(100vh - var(--header-height) - var(--footer-height)); /* подстроить под высоты Header и Footer */
+  min-height: calc(100vh - var(--header-height, 64px) - var(--footer-height, 60px));
   padding: 2rem 1.5rem 3rem 1.5rem;
   box-sizing: border-box;
   color: #c9d1d9;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  overflow-x: hidden;
+  overflow-x: hidden; 
+}
+
+@media (max-width: 1024px) {
+  .main-content {
+    padding: 1.5rem 1rem 2rem 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 56px;
+    --footer-height: 50px;
+  }
+
+  .main-content {
+    padding: 1rem 0.75rem 1.5rem 0.75rem;
+    min-height: calc(100vh - var(--header-height) - var(--footer-height));
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding: 0.75rem 0.5rem 1rem 0.5rem;
+  }
 }

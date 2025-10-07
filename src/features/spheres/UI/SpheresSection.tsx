@@ -1,10 +1,10 @@
 import { useNavigate } from 'react-router-dom';
-import { SPHERES, type Sphere, type SphereDef } from '../../../entities/spheres/types';
+import { SPHERES, type PersonalSphere, type SphereDef } from '../../../entities/spheres/types';
 import './SpheresSection.css'
 
 interface SpheresSectionProps {
-  activeSphere: Sphere | null;
-  onSetSphere: (s: Sphere) => void;
+  activeSphere: PersonalSphere | null;
+  onSetSphere: (s: PersonalSphere) => void;
 }
 
 export function SpheresSection({ activeSphere, onSetSphere }:SpheresSectionProps) {

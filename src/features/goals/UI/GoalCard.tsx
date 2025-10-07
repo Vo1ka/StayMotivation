@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { IconDotsVertical, IconPlus, IconChevronRight } from '@tabler/icons-react';
 import type { Goal } from '../../../entities/goal/types';
-
+import { getSphereById } from '../../../entities/spheres/types';
 import dayjs from 'dayjs';
 import './GoalCard.css';
 import { GoalDetailsModal } from './GoalDetailModal/GoalDetailModal';
@@ -35,6 +35,9 @@ export function GoalCard({
   const maxLeft = targetValue > 0 ? Math.max(0, targetValue - current) : 0;
   const isCompleted = targetValue > 0 && current >= targetValue;
   const lastStep = steps.length > 0 ? steps[steps.length - 1] : null;
+
+  // Получаем данные о сфере
+  const sphereData = goal.sphere ? getSphereById(goal.sphere) : null;
 
   const handleQuickAdd = (e: React.FormEvent) => {
     e.preventDefault();
@@ -80,10 +83,29 @@ export function GoalCard({
         whileHover={{ y: -2, boxShadow: '0 6px 24px rgba(18, 239, 147, 0.15)' }}
         onClick={handleCardClick}
         layout
+        style={{
+          borderLeftColor: sphereData?.color,
+          borderLeftWidth: '4px',
+          borderLeftStyle: 'solid',
+        }}
       >
         {/* Header */}
         <header className="goal-card__header">
-          <h3 className="goal-card__title">{goal.title}</h3>
+          <div className="goal-card__title-row">
+            {sphereData && (
+              <span
+                className="goal-card__sphere-badge"
+                style={{ 
+                  backgroundColor: `${sphereData.color}20`,
+                  color: sphereData.color 
+                }}
+                title={sphereData.name}
+              >
+                {sphereData.icon}
+              </span>
+            )}
+            <h3 className="goal-card__title">{goal.title}</h3>
+          </div>
           
           <button
             className="goal-card__menu-btn"
@@ -127,7 +149,7 @@ export function GoalCard({
                 background: 
                   percent < 30 ? '#ef4444' : 
                   percent < 70 ? '#f59e0b' : 
-                  '#12ef93',
+                  sphereData?.color || '#12ef93',
               }}
             />
           </div>
@@ -184,6 +206,15 @@ export function GoalCard({
             <IconChevronRight size={18} />
           </button>
         </footer>
+
+        {/* Privacy Badge */}
+        {goal.privacy && goal.privacy !== 'public' && (
+          <span className="goal-card__privacy-badge" title={
+            goal.privacy === 'private' ? 'Приватная цель' : 'Видна друзьям'
+          }>
+            {goal.privacy === 'private' ? '🔒' : '👥'}
+          </span>
+        )}
 
         {/* Completed Animation */}
         <AnimatePresence>

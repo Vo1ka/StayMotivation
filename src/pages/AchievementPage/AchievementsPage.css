@@ -1,0 +1,335 @@
+/* pages/AchievementsPage/AchievementsPage.css */
+
+.achievements-page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  min-height: 100vh;
+}
+
+/* Header */
+.achievements-page__header {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  padding: 2rem;
+  background: linear-gradient(135deg, rgba(18, 239, 147, 0.1) 0%, rgba(18, 239, 147, 0.02) 100%);
+  border: 1px solid rgba(18, 239, 147, 0.2);
+  border-radius: 20px;
+}
+
+.achievements-page__title-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.achievements-page__title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary, #fff);
+  margin: 0;
+}
+
+.achievements-page__subtitle {
+  font-size: 1rem;
+  color: var(--text-secondary, #a0a0a0);
+  margin: 0;
+}
+
+/* Stats */
+.achievements-page__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(18, 239, 147, 0.3);
+  box-shadow: 0 4px 20px rgba(18, 239, 147, 0.1);
+}
+
+.stat-card--highlight {
+  background: linear-gradient(135deg, rgba(18, 239, 147, 0.15) 0%, rgba(18, 239, 147, 0.05) 100%);
+  border-color: rgba(18, 239, 147, 0.3);
+}
+
+.stat-card__value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #12ef93;
+  line-height: 1;
+}
+
+.stat-card__label {
+  font-size: 0.875rem;
+  color: var(--text-secondary, #a0a0a0);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Progress bar */
+.achievements-page__progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  animation: shimmer 2s infinite;
+}
+
+.progress-bar__fill {
+  height: 100%;
+  background: linear-gradient(90deg, #12ef93 0%, #0fb376 100%);
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar__fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: progress-shine 1.5s ease-in-out infinite;
+}
+
+.progress-bar__text {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary, #a0a0a0);
+  text-align: center;
+}
+
+/* Section */
+.achievements-page__section {
+  margin-bottom: 3rem;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary, #fff);
+  margin: 0 0 1.5rem 0;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid rgba(18, 239, 147, 0.2);
+}
+
+.section-title svg {
+  color: #12ef93;
+}
+
+.section-title--locked {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.section-title--locked svg {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Grid */
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Empty state */
+.achievements-page__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  min-height: 60vh;
+  text-align: center;
+  color: var(--text-secondary, #a0a0a0);
+}
+
+.achievements-page__empty h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary, #fff);
+  margin: 0;
+}
+
+.achievements-page__empty p {
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* Error state */
+.achievements-page__error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  min-height: 60vh;
+  text-align: center;
+  padding: 2rem;
+}
+
+.error-icon {
+  font-size: 4rem;
+  opacity: 0.5;
+}
+
+.achievements-page__error h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ef4444;
+  margin: 0;
+}
+
+.achievements-page__error p {
+  font-size: 1rem;
+  color: var(--text-secondary, #a0a0a0);
+  margin: 0;
+}
+
+/* Loading skeletons */
+.skeleton {
+  background: linear-gradient(90deg, #2a3139 25%, #3a4149 50%, #2a3139 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+  border-radius: 12px;
+}
+
+.skeleton--title {
+  width: 300px;
+  height: 40px;
+  margin-bottom: 1rem;
+}
+
+.skeleton--stats {
+  width: 100%;
+  height: 100px;
+  margin-bottom: 2rem;
+}
+
+.skeleton--card {
+  width: 100%;
+  height: 280px;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes progress-shine {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .achievements-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .achievements-page {
+    padding: 1rem;
+  }
+
+  .achievements-page__header {
+    padding: 1.5rem;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .achievements-page__title {
+    font-size: 1.5rem;
+  }
+
+  .achievements-page__stats {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+
+  .stat-card {
+    padding: 1rem;
+  }
+
+  .stat-card__value {
+    font-size: 1.5rem;
+  }
+
+  .stat-card__label {
+    font-size: 0.75rem;
+  }
+
+  .section-title {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+  }
+
+  .achievements-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .achievements-page__stats {
+    grid-template-columns: 1fr;
+  }
+
+  .achievements-grid {
+    grid-template-columns: 1fr;
+  }
+}
