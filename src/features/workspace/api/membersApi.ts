@@ -6,7 +6,7 @@ export const membersApi = api.injectEndpoints({
     // Список участников
     getMembers: builder.query<WorkspaceMember[], number>({
       query: (workspaceId) => `/workspaces/${workspaceId}/members`,
-      providesTags: (result, error, workspaceId) => [
+      providesTags: (_result, _error, workspaceId) => [
         { type: 'Members', id: workspaceId },
       ],
     }),
@@ -21,7 +21,7 @@ export const membersApi = api.injectEndpoints({
         method: 'POST',
         body: data,
       }),
-      invalidatesTags: (result, error, { workspaceId }) => [
+      invalidatesTags: (_result, _error, { workspaceId }) => [
         { type: 'Members', id: workspaceId },
       ],
     }),

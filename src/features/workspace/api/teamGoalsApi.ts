@@ -17,7 +17,7 @@ export const teamGoalsApi = api.injectEndpoints({
         url: `/workspaces/${workspaceId}/goals`,
         params,
       }),
-      providesTags: (result, error, { workspaceId }) => [
+      providesTags: (_result, _error, { workspaceId }) => [
         { type: 'TeamGoals', id: workspaceId },
       ],
     }),
@@ -28,7 +28,7 @@ export const teamGoalsApi = api.injectEndpoints({
       { workspaceId: number; goalId: number }
     >({
       query: ({ workspaceId, goalId }) => `/workspaces/${workspaceId}/goals/${goalId}`,
-      providesTags: (result, error, { goalId }) => [
+      providesTags: (_result, _error, { goalId }) => [
         { type: 'TeamGoals', id: goalId },
       ],
     }),
@@ -43,7 +43,7 @@ export const teamGoalsApi = api.injectEndpoints({
         method: 'POST',
         body: data,
       }),
-      invalidatesTags: (result, error, { workspaceId }) => [
+      invalidatesTags: (_result, _error, { workspaceId }) => [
         { type: 'TeamGoals', id: workspaceId },
       ],
     }),
@@ -58,7 +58,7 @@ export const teamGoalsApi = api.injectEndpoints({
         method: 'POST',
         body: data,
       }),
-      invalidatesTags: (result, error, { workspaceId, goalId }) => [
+      invalidatesTags: (_result, _error, { workspaceId, goalId }) => [
         { type: 'TeamGoals', id: workspaceId },
         { type: 'TeamGoals', id: goalId },
       ],
@@ -74,7 +74,7 @@ export const teamGoalsApi = api.injectEndpoints({
         method: 'PATCH',
         body: data,
       }),
-      invalidatesTags: (result, error, { workspaceId, goalId }) => [
+      invalidatesTags: (_result, _error, { workspaceId, goalId }) => [
         { type: 'TeamGoals', id: workspaceId },
         { type: 'TeamGoals', id: goalId },
       ],
@@ -89,7 +89,7 @@ export const teamGoalsApi = api.injectEndpoints({
         url: `/workspaces/${workspaceId}/goals/${goalId}`,
         method: 'DELETE',
       }),
-      invalidatesTags: (result, error, { workspaceId }) => [
+      invalidatesTags: (_result, _error, { workspaceId }) => [
         { type: 'TeamGoals', id: workspaceId },
       ],
     }),

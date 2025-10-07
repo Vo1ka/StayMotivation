@@ -13,7 +13,7 @@ export const workspaceApi = api.injectEndpoints({
     // Детали workspace
     getWorkspace: builder.query<Workspace, number>({
       query: (id) => `/workspaces/${id}`,
-      providesTags: (result, error, id) => [{ type: 'Workspaces', id }],
+      providesTags: (_result, _error, id) => [{ type: 'Workspaces', id }],
     }),
 
     // Создать workspace
@@ -36,7 +36,7 @@ export const workspaceApi = api.injectEndpoints({
         method: 'PATCH',
         body: data,
       }),
-      invalidatesTags: (result, error, { id }) => [
+      invalidatesTags: (_result, _error, { id }) => [
         { type: 'Workspaces', id },
         'Workspaces',
       ],

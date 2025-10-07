@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
 import './WorkspaceGoals.css';
 import { IconPlus, IconSearch, IconFilter } from '@tabler/icons-react';
 import { useGetTeamGoalsQuery } from '../../features/workspace/api/teamGoalsApi';

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { IconX, IconTarget, IconAlertCircle } from '@tabler/icons-react';
-
 import './CreateTeamGoalModal.css';
 import { useGetMembersQuery } from '../api/membersApi';
 import { useCreateTeamGoalMutation } from '../api/teamGoalsApi';
@@ -87,134 +86,173 @@ export function CreateTeamGoalModal({ workspaceId, onClose }: CreateTeamGoalModa
 
         {/* Body */}
         <form className="modal-body" onSubmit={handleSubmit}>
-            {/* Goal Title */}
+          {/* Goal Title */}
+          <div className="form-field">
+            <label htmlFor="goal-title">
+              Название цели <span className="required">*</span>
+            </label>
+            <input
+              id="goal-title"
+              type="text"
+              placeholder="Например: Достичь 100 продаж в квартале"
+              value={formData.title}
+              onChange={(e) => setFormData((prev) => ({ ...prev, title: e.target.value }))}
+              maxLength={100}
+              autoFocus
+            />
+            <span className="form-hint">{formData.title.length}/100 символов</span>
+          </div>
+
+          {/* Description */}
+          <div className="form-field">
+            <label htmlFor="goal-description">
+              Описание <span className="optional">(опционально)</span>
+            </label>
+            <textarea
+              id="goal-description"
+              placeholder="Опишите, что представляет собой эта цель..."
+              value={formData.description}
+              onChange={(e) =>
+                setFormData((prev) => ({ ...prev, description: e.target.value }))
+              }
+              maxLength={500}
+              rows={3}
+            />
+            <span className="form-hint">{formData.description.length}/500 символов</span>
+          </div>
+
+          {/* Target Value & Category */}
+          <div className="form-row">
             <div className="form-field">
-                <label htmlFor="goal-title">
-                Название цели <span className="required">*</span>
-                </label>
-                <input
-                id="goal-title"
-                type="text"
-                placeholder="Например: Достичь 100 продаж в квартале"
-                value={formData.title}
-                onChange={(e) => setFormData((prev) => ({ ...prev, title: e.target.value }))}
-                maxLength={100}
-                autoFocus
-                />
-                <span className="form-hint">{formData.title.length}/100 символов</span>
+              <label htmlFor="goal-target">
+                Целевое значение <span className="required">*</span>
+              </label>
+              <input
+                id="goal-target"
+                type="number"
+                placeholder="100"
+                min="1"
+                value={formData.targetValue}
+                onChange={(e) =>
+                  setFormData((prev) => ({ ...prev, targetValue: e.target.value }))
+                }
+              />
+              <span className="form-hint">Цель для достижения</span>
             </div>
 
-            {/* Description */}
             <div className="form-field">
-                <label htmlFor="goal-description">
-                Описание <span className="optional">(опционально)</span>
-                </label>
-                <textarea
-                id="goal-description"
-                placeholder="Опишите, что представляет собой эта цель..."
-                value={formData.description}
-                onChange={(e) => setFormData((prev) => ({ ...prev, description: e.target.value }))}
-                maxLength={500}
-                rows={3}
-                />
-                <span className="form-hint">{formData.description.length}/500 символов</span>
-            </div>
-
-            {/* Target & Category */}
-            <div className="form-row">
-                <div className="form-field">
-                <label htmlFor="goal-target">
-                    Целевое значение <span className="required">*</span>
-                </label>
-                <input
-                    id="goal-target"
-                    type="number"
-                    placeholder="100"
-                    min="1"
-                    value={formData.targetValue}
-                    onChange={(e) => setFormData((prev) => ({ ...prev, targetValue: e.target.value }))}
-                />
-                <span className="form-hint">Цель для достижения</span>
-                </div>
-
-                <div className="form-field">
-                <label htmlFor="goal-category">
-                    Категория <span className="optional">(опционально)</span>
-                </label>
-                <select
-                    id="goal-category"
-                    value={formData.category}
-                    onChange={(e) => setFormData((prev) => ({ ...prev, category: e.target.value }))}
-                >
-                    <option value="">Выберите категорию</option>
-                    {TEAM_CATEGORIES.map((cat) => (
-                    <option key={cat.value} value={cat.value}>
-                        {cat.icon} {cat.label}
-                    </option>
-                    ))}
-                </select>
-                </div>
-            </div>
-
-            {/* Owner */}
-            <div className="form-field">
-                <label htmlFor="goal-owner">
-                Ответственный <span className="optional">(опционально)</span>
-                </label>
-                <select
-                id="goal-owner"
-                value={formData.ownerId}
-                onChange={(e) => setFormData((prev) => ({ ...prev, ownerId: e.target.value }))}
-                >
-                <option value="">Назначить кого-то</option>
-                {members.map((member) => (
-                    <option key={member.userId} value={member.userId}>
-                    {member.name} {member.position && `(${member.position})`}
-                    </option>
+              <label htmlFor="goal-category">
+                Категория <span className="optional">(опционально)</span>
+              </label>
+              <select
+                id="goal-category"
+                value={formData.category}
+                onChange={(e) => setFormData((prev) => ({ ...prev, category: e.target.value }))}
+              >
+                <option value="">Выберите категорию</option>
+                {TEAM_CATEGORIES.map((cat) => (
+                  <option key={cat.value} value={cat.value}>
+                    {cat.icon} {cat.label}
+                  </option>
                 ))}
-                </select>
-                <span className="form-hint">Кто отвечает за эту цель</span>
+              </select>
             </div>
+          </div>
 
-            {/* Visibility */}
-            <div className="form-field">
-                <label>Видимость</label>
-                <div className="visibility-options">
-                <button type="button" className={`visibility-option ${formData.visibility === 'workspace' ? 'active' : ''}`} onClick={() => setFormData((prev) => ({ ...prev, visibility: 'workspace' }))}>
-                    <span className="visibility-option__icon">🌍</span>
-                    <div className="visibility-option__content">
-                    <span className="visibility-option__label">Пространство</span>
-                    <span className="visibility-option__description">Видна всем участникам пространства</span>
-                    </div>
-                </button>
+          {/* Owner */}
+          <div className="form-field">
+            <label htmlFor="goal-owner">
+              Ответственный <span className="optional">(опционально)</span>
+            </label>
+            <select
+              id="goal-owner"
+              value={formData.ownerId}
+              onChange={(e) => setFormData((prev) => ({ ...prev, ownerId: e.target.value }))}
+            >
+              <option value="">Назначить кого-то</option>
+              {members.map((member) => (
+                <option key={member.userId} value={member.userId}>
+                  {member.name} {member.position && `(${member.position})`}
+                </option>
+              ))}
+            </select>
+            <span className="form-hint">Кто отвечает за эту цель</span>
+          </div>
 
-                <button type="button" className={`visibility-option ${formData.visibility === 'team' ? 'active' : ''}`} onClick={() => setFormData((prev) => ({ ...prev, visibility: 'team' }))}>
-                    <span className="visibility-option__icon">👥</span>
-                    <div className="visibility-option__content">
-                    <span className="visibility-option__label">Команда</span>
-                    <span className="visibility-option__description">Видна определённым участникам</span>
-                    </div>
-                </button>
-
-                <button type="button" className={`visibility-option ${formData.visibility === 'private' ? 'active' : ''}`} onClick={() => setFormData((prev) => ({ ...prev, visibility: 'private' }))}>
-                    <span className="visibility-option__icon">🔒</span>
-                    <div className="visibility-option__content">
-                    <span className="visibility-option__label">Приватная</span>
-                    <span className="visibility-option__description">Видна только вам и ответственному</span>
-                    </div>
-                </button>
+          {/* Visibility */}
+          <div className="form-field">
+            <label>Видимость</label>
+            <div className="visibility-options">
+              <button
+                type="button"
+                className={`visibility-option ${formData.visibility === 'workspace' ? 'active' : ''}`}
+                onClick={() => setFormData((prev) => ({ ...prev, visibility: 'workspace' }))}
+              >
+                <span className="visibility-option__icon">🌍</span>
+                <div className="visibility-option__content">
+                  <span className="visibility-option__label">Пространство</span>
+                  <span className="visibility-option__description">
+                    Видна всем участникам пространства
+                  </span>
                 </div>
-            </div>
+              </button>
 
-            {/* Actions */}
-            <div className="modal-actions">
-                <button type="button" className="btn-secondary" onClick={onClose} disabled={isLoading}>
-                Отмена
-                </button>
-                <button type="submit" className="btn-primary" disabled={!isValid || isLoading}>
-                {isLoading ? 'Создание...' : 'Создать цель'}
-                </button>
+              <button
+                type="button"
+                className={`visibility-option ${formData.visibility === 'team' ? 'active' : ''}`}
+                onClick={() => setFormData((prev) => ({ ...prev, visibility: 'team' }))}
+              >
+                <span className="visibility-option__icon">👥</span>
+                <div className="visibility-option__content">
+                  <span className="visibility-option__label">Команда</span>
+                  <span className="visibility-option__description">
+                    Видна определённым участникам
+                  </span>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                className={`visibility-option ${formData.visibility === 'private' ? 'active' : ''}`}
+                onClick={() => setFormData((prev) => ({ ...prev, visibility: 'private' }))}
+              >
+                <span className="visibility-option__icon">🔒</span>
+                <div className="visibility-option__content">
+                  <span className="visibility-option__label">Приватная</span>
+                  <span className="visibility-option__description">
+                    Видна только вам и ответственному
+                  </span>
+                </div>
+              </button>
             </div>
+          </div>
+
+          {/* Error */}
+          {error && (
+            <div className="form-error">
+              <IconAlertCircle size={18} />
+              <span>
+                {'data' in error && error.data
+                  ? (error.data as any).message || 'Не удалось создать цель'
+                  : 'Не удалось создать цель'}
+              </span>
+            </div>
+          )}
+
+          {/* Actions */}
+          <div className="modal-actions">
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={onClose}
+              disabled={isLoading}
+            >
+              Отмена
+            </button>
+            <button type="submit" className="btn-primary" disabled={!isValid || isLoading}>
+              {isLoading ? 'Создание...' : 'Создать цель'}
+            </button>
+          </div>
         </form>
       </motion.div>
     </div>

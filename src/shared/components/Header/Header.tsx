@@ -6,9 +6,9 @@ import './Header.css';
 import { useAppSelector } from '../../../app/hooks';
 import { logout } from '../../../features/auth/model/authSlice';
 import { selectIsWorkspaceMode } from '../../../features/workspace/model/workspaceSlice';
-import { WorkspaceSwitcher } from '../../../features/workspace/ui/WorkspaceSwitcher';
 import { getFullUrl } from '../../utils/getFullUrl';
 import Logo from './../../../assets/Logo.png'
+import { WorkspaceSwitcher } from '../../../features/workspace/ui/WorkspaceSwitcher';
 
 // Навигация для Personal mode
 const personalNavLinks = [

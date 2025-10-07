@@ -5,8 +5,7 @@ import type { RootState } from "../../app/store";
 import ProfileBanner from "./ProfileBanner/ProfileBanner";
 import WidgetsContainer, { type WidgetKey } from "./ProfileWidgetContainer/WidgetsContainer";
 import Popups from "./Popups/Popups";
-import { useGetUserByIdQuery, useGetMyProfileQuery } from "../../features/auth/model/userApi";
-import { useUpdateProfileMutation, useUploadAvatarMutation } from "../../features/groups/profileApi";
+import { useGetUserByIdQuery, useGetMyProfileQuery, useUpdateProfileMutation, useUploadAvatarMutation } from "../../features/auth/model/userApi";
 import './ProfilePage.css';
 import type { PrivacyType } from "../../entities/user/types";
 import { getFullUrl } from "../../shared/utils/getFullUrl";
@@ -57,7 +56,7 @@ export default function ProfilePage() {
   }, [user]);
 
   const [updateProfile] = useUpdateProfileMutation();
-  const [uploadAvatar] = useUploadAvatarMutation();
+  const [uploadAvatar] = useUploadAvatarMutation()
 
   const handleProfileSave = async (data: {name: string; bio?: string; privacy?: PrivacyType; avatarFile?: File}) => {
     let avatarUrl = user?.avatarUrl || "";

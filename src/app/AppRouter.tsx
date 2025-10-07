@@ -1,119 +1,246 @@
+import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
-import ProfilePage from '../pages/ProfilePage/ProfilePage';
-import  { PublicRoute } from '../components/PublicRoute';
-import SpherePage from '../pages/SpherePage/SpherePage';
-import AboutPage from '../pages/AboutPage/AboutPage';
-import ContactsPage from '../pages/ContactPage/ContactsPage';
-import RulesPage from '../pages/RulesPage/RulesPage';
-import DashboardPage from '../pages/DashboardPage/DashboardPage';
+import ProtectedRoute from '../components/ProtectedRoute';
+import { PublicRoute } from '../components/PublicRoute';
+
+// 🔥 КРИТИЧНЫЕ СТРАНИЦЫ (обычный импорт)
+
+import HomePage from '../pages/HomePage/HomePage';
 import LandingPage from '../pages/LandingPage/LandingPage';
 import LoginPage from '../pages/LoginPage/LoginPage';
-import HomePage from '../pages/HomePage/HomePage';
-import PrivacyPage from '../pages/PrivacyPage/PrivacyPage';
-import FAQPage from '../pages/FAQPage/FAQPage';
-import ProtectedRoute from '../components/ProtectedRoute';
-import AchievementsPage from '../pages/AchievementPage/AchievementsPage';
 import RegisterPage from '../pages/RegisterPage/RegisterPage';
-import GroupDashboard from '../features/groups/UI/GroupDashboard/GroupDashboard';
-import GroupDetailsPage from '../pages/GroupDetailsPage/GroupDetailsPage';
-import FriendsPage from '../pages/FriendsPage/FriendsPage';
-import { WorkspaceDashboard } from '../pages/WorkspacePage/WorkspaceDashboard';
-import { WorkspaceGoals } from '../pages/WorkspacePage/WorkspaceGoals';
-import { WorkspaceTeam } from '../pages/WorkspacePage/WorkspaceTeam';
-import { WorkspaceLayout } from '../shared/components/Workspace/WorkspaceLayout';
+
+
+// 🚀 LAZY LOAD: Публичные страницы
+const AboutPage = lazy(() => import('../pages/AboutPage/AboutPage'));
+const ContactsPage = lazy(() => import('../pages/ContactPage/ContactsPage'));
+const RulesPage = lazy(() => import('../pages/RulesPage/RulesPage'));
+const PrivacyPage = lazy(() => import('../pages/PrivacyPage/PrivacyPage'));
+const FAQPage = lazy(() => import('../pages/FAQPage/FAQPage'));
+const AchievementsPage = lazy(() => import('../pages/AchievementPage/AchievementsPage'));
+
+// 🚀 LAZY LOAD: Приватные страницы
+const DashboardPage = lazy(() => import('../pages/DashboardPage/DashboardPage'));
+const ProfilePage = lazy(() => import('../pages/ProfilePage/ProfilePage'));
+const FriendsPage = lazy(() => import('../pages/FriendsPage/FriendsPage'));
+const SpherePage = lazy(() => import('../pages/SpherePage/SpherePage'));
+
+// 🚀 LAZY LOAD: Workspace (отдельный чанк)
+const WorkspaceLayout = lazy(() =>
+  import('../shared/components/Workspace/WorkspaceLayout').then((m) => ({
+    default: m.WorkspaceLayout,
+  }))
+);
+const WorkspaceDashboard = lazy(() =>
+  import('../pages/WorkspacePage/WorkspaceDashboard').then((m) => ({
+    default: m.WorkspaceDashboard,
+  }))
+);
+const WorkspaceGoals = lazy(() =>
+  import('../pages/WorkspacePage/WorkspaceGoals').then((m) => ({
+    default: m.WorkspaceGoals,
+  }))
+);
+const WorkspaceTeam = lazy(() =>
+  import('../pages/WorkspacePage/WorkspaceTeam').then((m) => ({
+    default: m.WorkspaceTeam,
+  }))
+);
+
+// 🎨 LOADING КОМПОНЕНТ
+function PageLoader() {
+  return (
+    <div
+      style={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        minHeight: '100vh',
+        flexDirection: 'column',
+        gap: '1rem',
+        color: '#a0a0a0',
+        background: '#0a0a0a',
+      }}
+    >
+      <div
+        style={{
+          width: '40px',
+          height: '40px',
+          border: '3px solid rgba(18, 239, 147, 0.2)',
+          borderTopColor: '#12ef93',
+          borderRadius: '50%',
+          animation: 'spin 0.8s linear infinite',
+        }}
+      />
+      <p style={{ margin: 0, fontSize: '0.9375rem' }}>Загрузка...</p>
+      <style>
+        {`
+          @keyframes spin {
+            to { transform: rotate(360deg); }
+          }
+        `}
+      </style>
+    </div>
+  );
+}
 
 export function AppRouter() {
-
   return (
     <Routes>
-      {/* Главная — для всех */}
+      {/*  ПУБЛИЧНЫЕ МАРШРУТЫ (без lazy load) */}
       <Route path="/" element={<HomePage />} />
       <Route path="/landing" element={<LandingPage />} />
-      <Route path="/rules" element={<RulesPage />} />
-      <Route path="/contacts" element={<ContactsPage />} />
-      <Route path="/about" element={<AboutPage />} />
-      <Route path="/privacy" element={<PrivacyPage />} />
-      <Route path="/faq" element={<FAQPage />} />
-      {/* Логин — только для гостей */}
-      <Route 
-        path="/login" 
+
+      {/* Логин/Регистрация — только для гостей */}
+      <Route
+        path="/login"
         element={
           <PublicRoute>
             <LoginPage />
           </PublicRoute>
-        } 
+        }
       />
-      <Route 
-        path="/register" 
+      <Route
+        path="/register"
         element={
           <PublicRoute>
             <RegisterPage />
           </PublicRoute>
-        } 
+        }
       />
-      <Route path="/achievements" element={<AchievementsPage />} />
 
-      {/* Приватные маршруты */}
+      {/* ПУБЛИЧНЫЕ СТРАНИЦЫ (с lazy load) */}
+      <Route
+        path="/rules"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <RulesPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/contacts"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <ContactsPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/about"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <AboutPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/privacy"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <PrivacyPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/faq"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <FAQPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/achievements"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <AchievementsPage />
+          </Suspense>
+        }
+      />
+
+      {/*  ПРИВАТНЫЕ МАРШРУТЫ (с lazy load) */}
       <Route
         path="/dashboard"
         element={
           <ProtectedRoute>
-            <DashboardPage />
+            <Suspense fallback={<PageLoader />}>
+              <DashboardPage />
+            </Suspense>
           </ProtectedRoute>
         }
       />
+
       <Route
         path="/friends"
         element={
           <ProtectedRoute>
-            <FriendsPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path={`/groups/:groupId`}
-        element={
-          <ProtectedRoute>
-            <GroupDetailsPage />
-          </ProtectedRoute>
-        }
-      />
-      <Route path="/groups" element={
-        <ProtectedRoute>
-          <GroupDashboard />
-        </ProtectedRoute>
-        } />
-
-      <Route path="/sphere/:sphereId" element={<SpherePage />} />
-      <Route path="/profile/:userId" element={<ProfilePage />} />
-      <Route path="/profile" element={<ProfilePage />} />
-      <Route
-        path="/profile"
-        element={
-          <ProtectedRoute>
-            <ProfilePage />
+            <Suspense fallback={<PageLoader />}>
+              <FriendsPage />
+            </Suspense>
           </ProtectedRoute>
         }
       />
 
-      {/* 🆕 Protected routes - Workspace */}
-       <Route
+      <Route
+        path="/profile/:userId?"
+        element={
+          <ProtectedRoute>
+            <Suspense fallback={<PageLoader />}>
+              <ProfilePage />
+            </Suspense>
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/sphere/:sphereId"
+        element={
+          <Suspense fallback={<PageLoader />}>
+            <SpherePage />
+          </Suspense>
+        }
+      />
+
+      {/* WORKSPACE МАРШРУТЫ (отдельный чанк) */}
+      <Route
         path="/workspace/:workspaceId"
         element={
           <ProtectedRoute>
-            <WorkspaceLayout />
+            <Suspense fallback={<PageLoader />}>
+              <WorkspaceLayout />
+            </Suspense>
           </ProtectedRoute>
         }
       >
-        <Route index element={<WorkspaceDashboard />} />
-        <Route path="goals" element={<WorkspaceGoals />} />
-        <Route path="team" element={<WorkspaceTeam />} />
+        <Route
+          index
+          element={
+            <Suspense fallback={<PageLoader />}>
+              <WorkspaceDashboard />
+            </Suspense>
+          }
+        />
+        <Route
+          path="goals"
+          element={
+            <Suspense fallback={<PageLoader />}>
+              <WorkspaceGoals />
+            </Suspense>
+          }
+        />
+        <Route
+          path="team"
+          element={
+            <Suspense fallback={<PageLoader />}>
+              <WorkspaceTeam />
+            </Suspense>
+          }
+        />
       </Route>
 
-      
-
-      {/* Если 404 — вернёмся на главную */}
-      <Route path="*" element={<Navigate to="/" />} />
+      {/* 404 REDIRECT */}
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

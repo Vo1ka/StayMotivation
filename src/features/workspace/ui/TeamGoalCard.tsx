@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { IconUsers, IconTrendingUp, IconPlus } from '@tabler/icons-react';
+import { IconUsers, IconPlus } from '@tabler/icons-react';
 import './TeamGoalCard.css';
 import type { TeamGoal } from '../../../entities/workspace/types';
 import { AddTeamStepModal } from './AddTeamStepModal';

@@ -26,6 +26,14 @@ export const userApi = api.injectEndpoints({
       }),
       invalidatesTags: [{ type: "User", id: "ME" }],
     }),
+    uploadAvatar: builder.mutation<{ avatarUrl: string }, FormData>({
+      query: (formData) => ({
+        url: "/profile/avatar",
+        method: "POST",
+        body: formData,
+      }),
+      invalidatesTags: [{ type: "User", id: "ME" }],
+    }),
 
     // (Опционально) Удалить профиль
     deleteProfile: builder.mutation<{ success: boolean }, void>({
@@ -45,6 +53,7 @@ export const userApi = api.injectEndpoints({
 export const {
   useGetMyProfileQuery,
   useGetUserByIdQuery,
+  useUploadAvatarMutation,
   useUpdateProfileMutation,
   useDeleteProfileMutation,
   useSearchUsersQuery

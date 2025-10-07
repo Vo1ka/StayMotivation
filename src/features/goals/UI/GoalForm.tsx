@@ -1,7 +1,7 @@
 import { useForm, Controller } from "react-hook-form";
 import { useEffect, useMemo, useState } from "react";
 import type { ProgressTemplate } from "../../../entities/goal/types";
-import { getSphereById, SPHERES, type PersonalSphere, type Sphere } from "../../../entities/spheres/types";
+import { getSphereById, SPHERES, type PersonalSphere } from "../../../entities/spheres/types";
 import { getTemplatesBySphere, PROGRESS_TEMPLATES } from "../../../entities/goal/progressTemplate";
 import './GoalsForm.css';
 import { AnimatePresence, motion } from "framer-motion";

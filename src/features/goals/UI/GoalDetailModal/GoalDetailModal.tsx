@@ -52,7 +52,6 @@ export function GoalDetailsModal({
   const steps = goal.steps ?? [];
   const current = steps.reduce((sum, s) => sum + Number(s.value ?? 0), 0);
   const targetValue = Number(goal.targetValue ?? 0);
-  const percent = targetValue > 0 ? Math.min(100, Math.round((current / targetValue) * 100)) : 0;
   const maxLeft = targetValue > 0 ? Math.max(0, targetValue - current) : 0;
   const isCompleted = targetValue > 0 && current >= targetValue;
 

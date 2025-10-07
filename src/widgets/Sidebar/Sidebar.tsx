@@ -1,7 +1,6 @@
 import { SpheresSection } from '../../features/spheres/UI/SpheresSection';
 import type { Sphere } from '../../entities/spheres/types';
 import './Sidebar.css';
-import { AIAssistant } from '../AIAssistant/AIAssistant';
 
 interface SidebarProps {
   activeSphere: Sphere | null;

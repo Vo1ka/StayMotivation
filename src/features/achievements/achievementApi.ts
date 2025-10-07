@@ -20,7 +20,7 @@ export const achievementsApi = api.injectEndpoints({
 
     getAchievementsByUserId: builder.query<UserAchievement[], number>({
       query: (userId) => `/achievements/user/${userId}`,
-      providesTags: (result, error, userId) => [
+      providesTags: (_result, _error, userId) => [
         { type: 'Achievements', id: userId },
       ],
     }),
