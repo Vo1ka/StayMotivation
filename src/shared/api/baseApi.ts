@@ -1,8 +1,10 @@
+// src/shared/api/baseApi.ts
+
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { logout } from '../../features/auth/model/authSlice';
 
 const baseQuery = fetchBaseQuery({
-  baseUrl: 'http://localhost:3000/api',
+  baseUrl: import.meta.env.VITE_API_URL || 'http://localhost:3000/api',
   prepareHeaders: (headers, { getState }) => {
     const state = getState() as { auth?: { accessToken?: string } };
     const token = state?.auth?.accessToken;
@@ -23,7 +25,25 @@ const baseQueryWithAuth: typeof baseQuery = async (args, api, extraOptions) => {
 export const api = createApi({
   reducerPath: 'api',
   baseQuery: baseQueryWithAuth,
-  tagTypes: ['Goal', 'Friends', 'Feed', 'Achievements', 'Groups', 'User', 'Insights'],
+  tagTypes: [
+    // Существующие
+    'Goal',
+    'Friends',
+    'Feed',
+    'Achievements',
+    'User',
+    'Insights',
+    
+    // 🆕 Workspace теги (убираем Groups, добавляем Workspace)
+    'Workspaces',      // Список workspaces
+    'Members',         // Участники workspace
+    'TeamGoals',       // Командные цели
+    'TeamGoalSteps',   // Шаги командных целей
+    'Invites',         // Приглашения
+    'Analytics',       // Аналитика команды
+  ],
   endpoints: () => ({}),
 });
 
+export const baseApi = api;
+export default api;

@@ -1,0 +1,23 @@
+.form-success {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: rgba(18, 239, 147, 0.1);
+  border: 1px solid rgba(18, 239, 147, 0.3);
+  border-radius: 8px;
+  color: #12ef93;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.role-descriptions {
+  margin-top: 0.5rem;
+}
+
+.role-descriptions p {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--text-secondary, #a0a0a0);
+  font-style: italic;
+}

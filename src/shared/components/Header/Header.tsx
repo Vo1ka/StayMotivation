@@ -1,43 +1,39 @@
-import React, { useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { useSelector, useDispatch } from "react-redux";
-import { IconTarget, IconLogin, IconLogout, IconUser, IconAward, IconUsers, IconUsersGroup, IconX } from "@tabler/icons-react";
-import "./Header.css";
+import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { IconLogout, IconLogin, IconX, IconMenu2 } from '@tabler/icons-react';
+import './Header.css';
+import { useAppSelector } from '../../../app/hooks';
+import { logout } from '../../../features/auth/model/authSlice';
+import { selectIsWorkspaceMode } from '../../../features/workspace/model/workspaceSlice';
+import { WorkspaceSwitcher } from '../../../features/workspace/ui/WorkspaceSwitcher';
+import { getFullUrl } from '../../utils/getFullUrl';
 import Logo from './../../../assets/Logo.png'
-import { logout } from "../../../features/auth/model/authSlice";
-import type { RootState } from "../../../app/store";
-import { getFullUrl } from "../../utils/getFullUrl";
-import { IconMenu2 } from "@tabler/icons-react";
 
-const Header: React.FC = () => {
+// Навигация для Personal mode
+const personalNavLinks = [
+  { to: '/dashboard', label: 'Дашборд', icon: '🏠' },
+  { to: '/achievements', label: 'Достижения', icon: '🏆' },
+  { to: '/friends', label: 'Друзья', icon: '👥' },
+
+];
+
+export const Header = () => {
   const location = useLocation();
-  const navigate = useNavigate();
   const dispatch = useDispatch();
-  const user = useSelector((state: RootState) => state.auth.user);
-  const [menuOpen, setMenuOpen] = useState<boolean>(false)
-  // Ссылки для навигации (по MVP)
-  const authNavLinks = [
-    { to: "/dashboard", label: "Дашборд", icon: <IconTarget size={18} /> },
-    { to: "/friends", label: "Друзья", icon: <IconUsers size={18} /> },
-    { to: "/achievements", label: "Достижения", icon: <IconAward size={18} /> },
-    { to: "/profile", label: "Профиль", icon: <IconUser size={18} /> },
-    { to: "/groups", label: "Группы", icon: <IconUsersGroup size={18} /> }
-  ];
+  const [menuOpen, setMenuOpen] = useState(false);
+  
+  const user = useAppSelector((state) => state.auth.user);
+  const isWorkspaceMode = useAppSelector(selectIsWorkspaceMode);
 
-  const guestNavLinks = [
-    { to: "/", label: "Главная", icon: <IconTarget size={18} /> },
-    { to: "/about", label: "О нас", icon: null },
-    { to: "/rules", label: "Правила", icon: null },
-    
-    // Можно добавить регистрацию, если реализуешь flow
-  ];
+  // В workspace mode не показываем глобальную навигацию
+  const navLinks = isWorkspaceMode ? [] : personalNavLinks;
 
   const handleLogout = () => {
     dispatch(logout());
-    navigate("/login");
+    setMenuOpen(false);
   };
 
-  const navLinks = user ? authNavLinks : guestNavLinks
   return (
     <header className="header">
       <div className="header__container">
@@ -46,12 +42,16 @@ const Header: React.FC = () => {
           <img src={Logo} alt="LevelUp Logo" loading="lazy" />
         </Link>
 
+        {/* 🆕 Workspace Switcher (ТОЛЬКО ОДИН, адаптивный) */}
+        {user && <WorkspaceSwitcher />}
+
         {/* Desktop Navigation */}
         <nav 
           className={`header__nav${menuOpen ? " header__nav--open" : ""}`} 
           aria-label="Основное меню"
           role="navigation"
         >
+          {/* Навигация (только в personal mode) */}
           {navLinks.map(link => (
             <Link
               key={link.to}
@@ -65,6 +65,8 @@ const Header: React.FC = () => {
             </Link>
           ))}
         </nav>
+
+        {/* Auth Section */}
         <div className="header__auth">
           {user ? (
             <div className="header__profile">
@@ -146,7 +148,6 @@ const Header: React.FC = () => {
         />
       )}
     </header>
-
   );
 };
 

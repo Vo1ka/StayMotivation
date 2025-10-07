@@ -17,6 +17,10 @@ import RegisterPage from '../pages/RegisterPage/RegisterPage';
 import GroupDashboard from '../features/groups/UI/GroupDashboard/GroupDashboard';
 import GroupDetailsPage from '../pages/GroupDetailsPage/GroupDetailsPage';
 import FriendsPage from '../pages/FriendsPage/FriendsPage';
+import { WorkspaceDashboard } from '../pages/WorkspacePage/WorkspaceDashboard';
+import { WorkspaceGoals } from '../pages/WorkspacePage/WorkspaceGoals';
+import { WorkspaceTeam } from '../pages/WorkspacePage/WorkspaceTeam';
+import { WorkspaceLayout } from '../shared/components/Workspace/WorkspaceLayout';
 
 export function AppRouter() {
 
@@ -91,6 +95,22 @@ export function AppRouter() {
           </ProtectedRoute>
         }
       />
+
+      {/* 🆕 Protected routes - Workspace */}
+       <Route
+        path="/workspace/:workspaceId"
+        element={
+          <ProtectedRoute>
+            <WorkspaceLayout />
+          </ProtectedRoute>
+        }
+      >
+        <Route index element={<WorkspaceDashboard />} />
+        <Route path="goals" element={<WorkspaceGoals />} />
+        <Route path="team" element={<WorkspaceTeam />} />
+      </Route>
+
+      
 
       {/* Если 404 — вернёмся на главную */}
       <Route path="*" element={<Navigate to="/" />} />

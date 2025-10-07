@@ -1,0 +1,113 @@
+/* src/shared/ui/WorkspaceLayout/WorkspaceLayout.css */
+
+.workspace-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #0a0a0a;
+}
+
+.workspace-layout__header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem 2rem;
+  background: #1a1a1a;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.workspace-layout__header-left {
+  flex-shrink: 0;
+}
+
+.workspace-layout__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.workspace-layout__nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border-radius: 8px;
+  color: var(--text-secondary, #a0a0a0);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.workspace-layout__nav-link:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary, #fff);
+}
+
+.workspace-layout__nav-link.active {
+  background: rgba(18, 239, 147, 0.1);
+  color: #12ef93;
+}
+
+.workspace-layout__header-right {
+  flex-shrink: 0;
+}
+
+.workspace-layout__content {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.workspace-layout__loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 1rem;
+  color: var(--text-secondary, #a0a0a0);
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(18, 239, 147, 0.2);
+  border-top-color: #12ef93;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .workspace-layout__header {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .workspace-layout__nav {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .workspace-layout__nav-link span {
+    display: none;
+  }
+
+  .workspace-layout__content {
+    padding: 1rem;
+  }
+}

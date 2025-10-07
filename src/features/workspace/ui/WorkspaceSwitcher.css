@@ -1,0 +1,158 @@
+/* features/workspace/ui/WorkspaceSwitcher/WorkspaceSwitcher.css */
+
+.workspace-switcher {
+  position: relative;
+  z-index: 200; /* ← Увеличиваем z-index */
+}
+
+.workspace-switcher__trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: var(--text-primary, #fff);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 180px;
+  position: relative; /* ← Важно для z-index */
+  z-index: 201; /* ← Кнопка выше меню */
+}
+
+.workspace-switcher__trigger:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(18, 239, 147, 0.3);
+}
+
+.workspace-switcher__name {
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-switcher__arrow {
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.workspace-switcher__arrow.open {
+  transform: rotate(180deg);
+}
+
+/* Backdrop */
+.workspace-switcher__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 199; /* ← Backdrop ниже триггера, но выше контента */
+  background: transparent; /* Делаем прозрачным или rgba(0,0,0,0.3) */
+}
+
+/* Menu */
+.workspace-switcher__menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  min-width: 260px; /* ← Увеличиваем ширину */
+  max-width: 320px;
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6); /* ← Увеличиваем тень */
+  padding: 0.5rem;
+  z-index: 200; /* ← Меню выше backdrop */
+  max-height: 400px; /* ← Ограничиваем высоту */
+  overflow-y: auto; /* ← Скролл если много workspaces */
+}
+
+.workspace-switcher__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  color: var(--text-primary, #fff);
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.workspace-switcher__item:hover {
+  background: rgba(18, 239, 147, 0.1);
+}
+
+.workspace-switcher__item.active {
+  background: rgba(18, 239, 147, 0.15);
+  color: #12ef93;
+}
+
+.workspace-switcher__item-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  flex: 1;
+  min-width: 0; /* ← Позволяет text-overflow работать */
+}
+
+.workspace-switcher__item-name {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workspace-switcher__item-role {
+  font-size: 0.75rem;
+  color: var(--text-secondary, #a0a0a0);
+  text-transform: capitalize;
+}
+
+.workspace-switcher__item--create {
+  color: #12ef93;
+  font-weight: 600;
+}
+
+.workspace-switcher__divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0.5rem 0;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .workspace-switcher__trigger {
+    min-width: 150px;
+    padding: 0.5rem 0.875rem;
+  }
+
+  .workspace-switcher__menu {
+    min-width: 220px;
+    left: auto; /* ← Убираем привязку к левому краю */
+    right: 0; /* ← Прижимаем к правому краю на мобилке */
+  }
+}
+
+/* Очень маленькие экраны */
+@media (max-width: 480px) {
+  .workspace-switcher__trigger {
+    min-width: auto;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .workspace-switcher__menu {
+    left: 0;
+    right: 0;
+    min-width: auto;
+    width: calc(100vw - 2rem); /* ← На всю ширину экрана с отступами */
+    max-width: 320px;
+  }
+}

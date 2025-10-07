@@ -1,10 +1,13 @@
 import { configureStore } from '@reduxjs/toolkit';
 import authReducer from './../features/auth/model/authSlice'
 import { api } from '../shared/api/baseApi';
+import workspaceReducer from './../features/workspace/model/workspaceSlice';
+
 export const store = configureStore({
   reducer: {
     auth: authReducer,
-    [api.reducerPath]: api.reducer
+    [api.reducerPath]: api.reducer,
+    workspace: workspaceReducer,
 
   },
   middleware: (getDefaultMiddleware) =>

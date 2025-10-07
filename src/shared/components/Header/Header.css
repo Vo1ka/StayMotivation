@@ -1,15 +1,13 @@
-/* Header.css - Улучшенная версия */
-
 .header {
   width: 100%;
-  max-width: 100vw; /* ← Вместо width: 100vw */
+  max-width: 100vw;
   background: #121317;
   border-bottom: 1.5px solid #2d7af0;
   position: sticky;
   top: 0;
   box-sizing: border-box;
-  overflow-x: hidden; /* ← КРИТИЧНО! */
-  z-index: 100;
+  
+  z-index: 500; /* ← Увеличиваем с 100 до 500 */
   box-shadow: 0 2px 12px rgba(45, 122, 240, 0.3);
   user-select: none;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -26,6 +24,7 @@
   gap: 1.5rem;
   box-sizing: border-box;
   position: relative;
+  z-index: 1; /* ← Локальный контекст */
 }
 
 /* ========================================
@@ -370,6 +369,40 @@
 
   .header__login-btn span {
     display: none; /* ← Скрываем текст "Войти" на мобилках */
+  }
+}
+/* 🆕 Workspace Switcher в Header */
+.header__workspace-switcher {
+  margin-left: 1rem;
+  flex-shrink: 0;
+}
+
+/* Адаптация для мобильных */
+@media (max-width: 768px) {
+  .header__container {
+    gap: 0.5rem;
+  }
+
+  .header__workspace-switcher {
+    margin-left: 0.5rem;
+    order: 2; /* Размещаем после лого */
+  }
+
+  /* Скрываем WorkspaceSwitcher в мобильном меню, показываем в шапке */
+  .header__nav--open .header__workspace-switcher {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  /* На маленьких экранах можно скрыть текст в WorkspaceSwitcher */
+  .header__workspace-switcher .workspace-switcher__name {
+    display: none;
+  }
+
+  .header__workspace-switcher .workspace-switcher__trigger {
+    min-width: auto;
+    padding: 0.5rem 0.75rem;
   }
 }
 

@@ -1,0 +1,75 @@
+.goal-info {
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.goal-info__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary, #fff);
+}
+
+.goal-info__progress {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.goal-info__current {
+  color: #12ef93;
+}
+
+.goal-info__separator {
+  color: var(--text-secondary, #a0a0a0);
+  font-weight: 400;
+}
+
+.goal-info__target {
+  color: var(--text-secondary, #a0a0a0);
+}
+
+/* Progress Preview */
+.progress-preview {
+  padding: 1rem;
+  background: rgba(18, 239, 147, 0.05);
+  border: 1px solid rgba(18, 239, 147, 0.2);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.progress-preview__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.875rem;
+}
+
+.progress-preview__label {
+  color: var(--text-secondary, #a0a0a0);
+  font-weight: 600;
+}
+
+.progress-preview__value {
+  color: var(--text-primary, #fff);
+  font-weight: 700;
+}
+
+.progress-preview__complete {
+  padding: 0.75rem;
+  background: rgba(18, 239, 147, 0.15);
+  border-radius: 6px;
+  text-align: center;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #12ef93;
+}
