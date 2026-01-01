@@ -2,7 +2,7 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { logout } from '../../features/auth/model/authSlice';
 
 const baseQuery = fetchBaseQuery({
-  baseUrl: import.meta.env.VITE_API_URL || 'http://localhost:3000/api',
+  baseUrl: import.meta.env.VITE_API_URL || 'https://trackerbackend-so26.onrender.com/api',
   prepareHeaders: (headers, { getState }) => {
     const state = getState() as { auth?: { accessToken?: string } };
     const token = state?.auth?.accessToken;

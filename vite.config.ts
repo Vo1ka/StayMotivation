@@ -12,8 +12,10 @@ export default defineConfig({
   build: {
     // Увеличиваем лимит предупреждения (опционально)
     chunkSizeWarningLimit: 1000,
-    
+    outDir: 'dist',
+    sourcemap: false, // Отключаем sourcemap для production
     rollupOptions: {
+      
       output: {
         manualChunks: {
           // Разделяем vendor библиотеки
@@ -39,4 +41,5 @@ export default defineConfig({
   server: {
     port: 5173,
   },
+  
 });
