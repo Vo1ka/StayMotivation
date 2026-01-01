@@ -3,7 +3,7 @@ import type { RootState } from "../../../app/store";
 import type { User } from "../../../entities/user/types";
 
 const TOKEN_KEY = "motivate_jwt";
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://trackerbackend-so26.onrender.com/api';
 
 const saveToken = (token: string) => {
   console.log('💾 Saving token');
