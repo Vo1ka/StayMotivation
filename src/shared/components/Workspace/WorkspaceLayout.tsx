@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import './WorkspaceLayout.css';
-import { IconLayoutDashboard, IconTarget, IconUsers } from '@tabler/icons-react';
+import { IconChartBar, IconLayoutDashboard, IconTarget, IconUsers } from '@tabler/icons-react';
 import { useParams, useNavigate, NavLink, Outlet } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../../app/hooks';
 import { useGetWorkspaceQuery } from '../../../features/workspace/api/workspaceApi';
@@ -57,21 +57,41 @@ export function WorkspaceLayout() {
         </div>
 
         <nav className="workspace-layout__nav">
-            <NavLink to={`/workspace/${workspaceId}`} end className={({ isActive }) => `workspace-layout__nav-link ${isActive ? 'active' : ''}`}>
-                <IconLayoutDashboard size={20} stroke={1.5} />
-                <span>Обзор</span> {/* Dashboard */}
-            </NavLink>
+          <NavLink 
+            to={`/workspace/${workspaceId}`} 
+            end 
+            className={({ isActive }) => `workspace-layout__nav-link ${isActive ? 'active' : ''}`}
+          >
+            <IconLayoutDashboard size={20} stroke={1.5} />
+            <span>Обзор</span>
+          </NavLink>
 
-            <NavLink to={`/workspace/${workspaceId}/goals`} className={({ isActive }) => `workspace-layout__nav-link ${isActive ? 'active' : ''}`}>
-                <IconTarget size={20} stroke={1.5} />
-                <span>Цели</span> {/* Goals */}
-            </NavLink>
+          <NavLink 
+            to={`/workspace/${workspaceId}/goals`} 
+            className={({ isActive }) => `workspace-layout__nav-link ${isActive ? 'active' : ''}`}
+          >
+            <IconTarget size={20} stroke={1.5} />
+            <span>Цели</span>
+          </NavLink>
 
-            <NavLink to={`/workspace/${workspaceId}/team`} className={({ isActive }) => `workspace-layout__nav-link ${isActive ? 'active' : ''}`}>
-                <IconUsers size={20} stroke={1.5} />
-                <span>Команда</span> {/* Team */}
-            </NavLink>
+          <NavLink 
+            to={`/workspace/${workspaceId}/team`} 
+            className={({ isActive }) => `workspace-layout__nav-link ${isActive ? 'active' : ''}`}
+          >
+            <IconUsers size={20} stroke={1.5} />
+            <span>Команда</span>
+          </NavLink>
+
+          {/* 🆕 НОВАЯ ССЫЛКА */}
+          <NavLink 
+            to={`/workspace/${workspaceId}/analytics`} 
+            className={({ isActive }) => `workspace-layout__nav-link ${isActive ? 'active' : ''}`}
+          >
+            <IconChartBar size={20} stroke={1.5} />
+            <span>Аналитика</span>
+          </NavLink>
         </nav>
+
 
 
         <div className="workspace-layout__header-right">

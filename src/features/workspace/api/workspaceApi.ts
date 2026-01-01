@@ -1,13 +1,25 @@
 import type { Workspace, CreateWorkspaceDto } from "../../../entities/workspace/types";
 import { api } from "../../../shared/api/baseApi";
 
-
 export const workspaceApi = api.injectEndpoints({
   endpoints: (builder) => ({
     // Список workspaces пользователя
     getWorkspaces: builder.query<Workspace[], void>({
       query: () => '/workspaces',
       providesTags: ['Workspaces'],
+      // ✅ ДОБАВЛЕНО: Обработка ошибок
+      transformErrorResponse: (response: any) => {
+        if (response?.status === 401) {
+          console.log('ℹ️ No workspaces access (401), returning empty array');
+          // Возвращаем пустой массив вместо ошибки
+          return { data: [] };
+        }
+        return response;
+      },
+      // ✅ ДОБАВЛЕНО: Если нет данных, возвращаем пустой массив
+      transformResponse: (response: Workspace[] | null | undefined) => {
+        return response || [];
+      },
     }),
 
     // Детали workspace

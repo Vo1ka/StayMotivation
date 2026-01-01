@@ -1,5 +1,3 @@
-// src/entities/workspace/types.ts
-
 export interface Workspace {
   id: number;
   name: string;
@@ -50,6 +48,7 @@ export interface TeamGoal {
   contributorsCount: number;
   createdAt: string;
   completedAt?: string;
+  steps?: TeamGoalStep[]; 
 }
 
 export interface TeamGoalContributor {

@@ -4,12 +4,10 @@ import ProtectedRoute from '../components/ProtectedRoute';
 import { PublicRoute } from '../components/PublicRoute';
 
 // 🔥 КРИТИЧНЫЕ СТРАНИЦЫ (обычный импорт)
-
 import HomePage from '../pages/HomePage/HomePage';
 import LandingPage from '../pages/LandingPage/LandingPage';
 import LoginPage from '../pages/LoginPage/LoginPage';
 import RegisterPage from '../pages/RegisterPage/RegisterPage';
-
 
 // 🚀 LAZY LOAD: Публичные страницы
 const AboutPage = lazy(() => import('../pages/AboutPage/AboutPage'));
@@ -44,6 +42,18 @@ const WorkspaceGoals = lazy(() =>
 const WorkspaceTeam = lazy(() =>
   import('../pages/WorkspacePage/WorkspaceTeam').then((m) => ({
     default: m.WorkspaceTeam,
+  }))
+);
+
+// 🆕 НОВЫЕ СТРАНИЦЫ WORKSPACE
+const TeamGoalDetails = lazy(() =>
+  import('../features/workspace/ui/TeamGoalDetails').then((m) => ({
+    default: m.TeamGoalDetails,
+  }))
+);
+const WorkspaceAnalytics = lazy(() =>
+  import('../features/workspace/ui/WorkspaceAnalytics').then((m) => ({
+    default: m.WorkspaceAnalytics,
   }))
 );
 
@@ -87,7 +97,9 @@ function PageLoader() {
 export function AppRouter() {
   return (
     <Routes>
-      {/*  ПУБЛИЧНЫЕ МАРШРУТЫ (без lazy load) */}
+      {/* ============================================ */}
+      {/* ПУБЛИЧНЫЕ МАРШРУТЫ (без lazy load)          */}
+      {/* ============================================ */}
       <Route path="/" element={<HomePage />} />
       <Route path="/landing" element={<LandingPage />} />
 
@@ -109,7 +121,9 @@ export function AppRouter() {
         }
       />
 
-      {/* ПУБЛИЧНЫЕ СТРАНИЦЫ (с lazy load) */}
+      {/* ============================================ */}
+      {/* ПУБЛИЧНЫЕ СТРАНИЦЫ (с lazy load)            */}
+      {/* ============================================ */}
       <Route
         path="/rules"
         element={
@@ -159,7 +173,9 @@ export function AppRouter() {
         }
       />
 
-      {/*  ПРИВАТНЫЕ МАРШРУТЫ (с lazy load) */}
+      {/* ============================================ */}
+      {/* ПРИВАТНЫЕ МАРШРУТЫ (с lazy load)            */}
+      {/* ============================================ */}
       <Route
         path="/dashboard"
         element={
@@ -202,7 +218,9 @@ export function AppRouter() {
         }
       />
 
-      {/* WORKSPACE МАРШРУТЫ (отдельный чанк) */}
+      {/* ============================================ */}
+      {/* WORKSPACE МАРШРУТЫ (отдельный чанк)         */}
+      {/* ============================================ */}
       <Route
         path="/workspace/:workspaceId"
         element={
@@ -213,6 +231,7 @@ export function AppRouter() {
           </ProtectedRoute>
         }
       >
+        {/* Обзор команды */}
         <Route
           index
           element={
@@ -221,6 +240,8 @@ export function AppRouter() {
             </Suspense>
           }
         />
+
+        {/* Список целей */}
         <Route
           path="goals"
           element={
@@ -229,6 +250,18 @@ export function AppRouter() {
             </Suspense>
           }
         />
+
+        {/* Детали цели */}
+        <Route
+          path="goals/:goalId"
+          element={
+            <Suspense fallback={<PageLoader />}>
+              <TeamGoalDetails />
+            </Suspense>
+          }
+        />
+
+        {/* Команда */}
         <Route
           path="team"
           element={
@@ -237,9 +270,21 @@ export function AppRouter() {
             </Suspense>
           }
         />
+
+        {/* Аналитика */}
+        <Route
+          path="analytics"
+          element={
+            <Suspense fallback={<PageLoader />}>
+              <WorkspaceAnalytics />
+            </Suspense>
+          }
+        />
       </Route>
 
-      {/* 404 REDIRECT */}
+      {/* ============================================ */}
+      {/* 404 REDIRECT                                */}
+      {/* ============================================ */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

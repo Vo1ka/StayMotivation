@@ -7,17 +7,21 @@ import { useGetWorkspacesQuery } from '../api/workspaceApi';
 import { selectCurrentWorkspace, setCurrentWorkspace } from '../model/workspaceSlice';
 import { useAppDispatch, useAppSelector } from '../../../app/hooks';
 import { CreateWorkspaceModal } from './CreateWorkspaceModal';
+import { useSelector } from 'react-redux';
+import type { RootState } from '../../../app/store';
 
 export function WorkspaceSwitcher() {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const currentWorkspace = useAppSelector(selectCurrentWorkspace);
-  
+  const { user } = useSelector((state: RootState) => state.auth);  
+
   const [isOpen, setIsOpen] = useState(false);
   const [showCreateModal, setShowCreateModal] = useState(false);
   
-  const { data: workspaces = [] } = useGetWorkspacesQuery();
-
+    const { data: workspaces = [] } = useGetWorkspacesQuery(undefined, {
+        skip: !user,  
+    });
   const handleSwitch = (workspace: typeof workspaces[0] | null) => {
     dispatch(setCurrentWorkspace(workspace));
     setIsOpen(false);
@@ -28,6 +32,10 @@ export function WorkspaceSwitcher() {
       navigate('/dashboard');
     }
   };
+  // Если нет пользователя, не показываем switcher
+  if (!user) {
+    return null;
+  }
 
   return (
     <>

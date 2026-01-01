@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { IconUsers, IconPlus } from '@tabler/icons-react';
-import './TeamGoalCard.css';
+import { useNavigate, useParams } from 'react-router-dom';
 import type { TeamGoal } from '../../../entities/workspace/types';
+import './TeamGoalCard.css';
 import { AddTeamStepModal } from './AddTeamStepModal';
 
 interface TeamGoalCardProps {
@@ -11,13 +12,26 @@ interface TeamGoalCardProps {
 
 export function TeamGoalCard({ goal }: TeamGoalCardProps) {
   const [showAddStepModal, setShowAddStepModal] = useState(false);
+  const navigate = useNavigate();
+  const { workspaceId } = useParams<{ workspaceId: string }>();
 
-  const progressColor = goal.progress >= 100 ? '#12ef93' : goal.progress >= 50 ? '#fbbf24' : '#6366f1';
+  const progressColor =
+    goal.progress >= 100 ? '#12ef93' : goal.progress >= 50 ? '#fbbf24' : '#6366f1';
+
+  const handleClick = () => {
+    navigate(`/workspace/${workspaceId}/goals/${goal.id}`);
+  };
+
+  const handleAddStep = (e: React.MouseEvent) => {
+    e.stopPropagation(); // Останавливаем всплытие события, чтобы не открывалась детальная страница
+    setShowAddStepModal(true);
+  };
 
   return (
     <>
       <motion.div
         className="team-goal-card"
+        onClick={handleClick} // ← ДОБАВЛЯЕМ onClick
         whileHover={{ y: -4 }}
         transition={{ duration: 0.2 }}
       >
@@ -117,7 +131,7 @@ export function TeamGoalCard({ goal }: TeamGoalCardProps) {
           <div className="team-goal-card__actions">
             <button
               className="btn-primary btn-sm"
-              onClick={() => setShowAddStepModal(true)}
+              onClick={handleAddStep} // ← ИЗМЕНЯЕМ: используем отдельный обработчик с stopPropagation
             >
               <IconPlus size={16} stroke={1.5} />
               <span>Добавить прогресс</span>
@@ -127,18 +141,13 @@ export function TeamGoalCard({ goal }: TeamGoalCardProps) {
 
         {/* Status Badge */}
         {goal.status === 'completed' && (
-          <div className="team-goal-card__status-badge completed">
-            Выполнены
-          </div>
+          <div className="team-goal-card__status-badge completed">Выполнено</div>
         )}
       </motion.div>
 
       {/* Add Step Modal */}
       {showAddStepModal && (
-        <AddTeamStepModal
-          goal={goal}
-          onClose={() => setShowAddStepModal(false)}
-        />
+        <AddTeamStepModal goal={goal} onClose={() => setShowAddStepModal(false)} />
       )}
     </>
   );
