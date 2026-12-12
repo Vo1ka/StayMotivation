@@ -3,7 +3,7 @@ import type { RootState } from "../../../app/store";
 import type { User } from "../../../entities/user/types";
 
 const TOKEN_KEY = "motivate_jwt";
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api';
+import { API_BASE_URL } from '../../../shared/api/config';
 
 const saveToken = (token: string) => localStorage.setItem(TOKEN_KEY, token);
 const getToken = () => localStorage.getItem(TOKEN_KEY);
@@ -39,8 +39,7 @@ export const register = createAsyncThunk<
       throw new Error(err.message || "Ошибка регистрации");
     }
     const data = await res.json();
-    
-    console.log('📦 Register response:', data); // DEBUG
+
     
     // Сохраняем токен
     saveToken(data.access_token);
@@ -93,8 +92,7 @@ export const fetchMe = createAsyncThunk<
     try {
       // Приоритет: переданный токен → state → localStorage
       const accessToken = token || getState().auth.accessToken || getToken();
-      
-      console.log('🔍 fetchMe accessToken:', accessToken?.substring(0, 20) + '...'); // DEBUG
+
       
       if (!accessToken) throw new Error("Нет токена");
       
@@ -103,21 +101,20 @@ export const fetchMe = createAsyncThunk<
           Authorization: `Bearer ${accessToken}`,
         },
       });
-      
-      console.log('📡 fetchMe status:', res.status); // DEBUG
+
       
       if (!res.ok) {
         const errorData = await res.json();
-        console.error('❌ fetchMe error:', errorData); // DEBUG
+
         throw new Error(errorData.message || "Ошибка авторизации");
       }
       
       const userData = await res.json();
-      console.log('✅ fetchMe success:', userData); // DEBUG
+
       
       return userData;
     } catch (e: any) {
-      console.error('❌ fetchMe catch:', e); // DEBUG
+
       return rejectWithValue(e.message || "Ошибка получения профиля");
     }
   }

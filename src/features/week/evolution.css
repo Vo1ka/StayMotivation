@@ -1,0 +1,177 @@
+.weekly .companion-room .evo-modes {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.weekly .evo-modes button {
+  color: var(--sub);
+  font-size: 14px;
+  min-height: 32px;
+}
+.weekly .evo-modes button:before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  background: #091526;
+  border: 1px solid #637385;
+}
+.weekly .evo-modes button[aria-pressed='true'] {
+  color: var(--title);
+}
+.weekly .evo-modes button[aria-pressed='true']:before {
+  background: #eac48b;
+  border-color: #eac48b;
+  box-shadow: inset 0 0 0 2px #17202f;
+}
+.weekly .evo-branches {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+.weekly .evo-branches button {
+  --edge: #46566b;
+  display: grid;
+  place-items: center;
+  gap: 7px;
+  min-height: 58px;
+  padding: 8px 0;
+  background: linear-gradient(148deg, #223145, #101a27);
+  border: 1px solid var(--edge);
+  color: var(--c);
+  box-shadow:
+    inset 0 1px #ffffff12,
+    0 2px #050d16;
+}
+.weekly .evo-branches button[data-locked='true']:not([aria-pressed='true']) {
+  color: #8e9ba8;
+  background: #121c27;
+}
+.weekly .evo-branches button[aria-pressed='true'],
+.weekly .evo-branches button:hover {
+  --edge: var(--c);
+  background: linear-gradient(165deg, color-mix(in srgb, var(--c) 25%, #172535), #0b1725);
+  box-shadow:
+    inset 0 -2px var(--c),
+    0 3px #08121d;
+}
+.weekly .evo-branches button span {
+  display: flex;
+  gap: 2px;
+  justify-content: center;
+}
+.weekly .evo-branches button i {
+  width: clamp(4px, 1vw, 7px);
+  height: 4px;
+  background: #47596a;
+  transform: skewX(-20deg);
+}
+.weekly .evo-branches i[data-on='true'] {
+  background: var(--c);
+}
+.weekly .evo-description {
+  margin-top: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.45;
+  border-left: 3px solid var(--c, #708095);
+  background: linear-gradient(110deg, #142130, #101923);
+  color: var(--text);
+}
+.weekly .evo-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.weekly .evo-caption strong {
+  color: var(--title);
+  font-size: 16px;
+}
+.weekly .evo-caption span,
+.weekly .evo-description small {
+  font-size: 13px;
+  color: var(--sub);
+}
+.weekly .evo-description small {
+  display: block;
+  margin-top: 6px;
+}
+.weekly .evo-stages {
+  display: flex;
+  gap: 5px 12px;
+  flex-wrap: wrap;
+  color: var(--sub);
+  margin: 7px 0;
+  font-size: 13px;
+}
+.weekly .evo-stages span {
+  border-top: 2px solid #455464;
+  padding-top: 4px;
+  flex: auto;
+}
+.weekly .evo-stages span[data-on='true'] {
+  border-color: var(--c);
+  color: var(--value);
+}
+.weekly .evo-description .evo-preview {
+  font-size: 14px;
+  min-height: 32px;
+  margin-top: 3px;
+}
+.weekly .tree-info .tree-levik {
+  width: 100%;
+  margin-top: 16px;
+  min-height: 40px;
+  padding: 5px;
+  font-size: 14px;
+  color: var(--title);
+  background: linear-gradient(125deg, color-mix(in srgb, var(--c) 17%, #111d2a), #101926);
+  border: 1px solid color-mix(in srgb, var(--c) 55%, #2d425a);
+}
+.weekly .tree-levik svg {
+  color: var(--c);
+}
+.weekly .tree-info .tree-levik + .btn {
+  margin-top: 9px;
+}
+@media (max-width: 550px) {
+  .weekly .companion-room .tabs button {
+    font-size: 13px;
+  }
+  .weekly .evo-branches {
+    gap: 3px;
+  }
+  .weekly .evo-branches button {
+    min-height: 49px;
+  }
+  .weekly .evo-stages {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .weekly .evo-caption strong {
+    font-size: 15px;
+  }
+  .weekly .evo-description {
+    padding: 9px 10px;
+  }
+  .weekly .companion-scene .toggle-model {
+    margin-left: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .weekly .levik-vane {
+    transform-origin: 90px 0;
+    animation: levik-glide 3s ease-in-out infinite;
+  }
+  .weekly .levik[data-mood='wave'] .levik-vane {
+    animation-duration: 0.65s;
+  }
+}
+@keyframes levik-glide {
+  50% {
+    transform: rotate(-4deg);
+  }
+}

@@ -1,3 +1,4 @@
+import { sphereColor } from '../../../entities/spheres/types';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { IconDotsVertical, IconPlus, IconChevronRight } from '@tabler/icons-react';
@@ -9,7 +10,7 @@ import { GoalDetailsModal } from './GoalDetailModal/GoalDetailModal';
 
 interface GoalCardProps {
   goal: Goal;
-  onAddStep: (goalId: number, step: number, note?: string) => void;
+  onAddStep: (goalId: number, step: number, note?: string) => Promise<void>;
   onEditGoal?: (goal: Goal) => void;
   onDeleteGoal?: (goalId: number) => void;
   onDeleteStep?: (stepId: number, goalId: number) => void;
@@ -36,14 +37,18 @@ export function GoalCard({
   const isCompleted = targetValue > 0 && current >= targetValue;
   const lastStep = steps.length > 0 ? steps[steps.length - 1] : null;
 
-  const handleQuickAdd = (e: React.FormEvent) => {
+  const handleQuickAdd = async (e: React.FormEvent) => {
     e.preventDefault();
     e.stopPropagation();
     
     const value = Number(quickAddValue);
     if (value > 0 && value <= maxLeft) {
-      onAddStep(goal.id, value);
-      setQuickAddValue('');
+      try {
+        await onAddStep(goal.id, value);
+        setQuickAddValue('');
+      } catch {
+        alert('Шаг не сохранён. Проверь соединение и повтори попытку.');
+      }
     }
   };
 
@@ -85,14 +90,14 @@ export function GoalCard({
         <header className="goal-card__header">
           <h3 className="goal-card__title">{goal.title}</h3>
           
-          <button
+          {(onEditGoal || onDeleteGoal) && <button
             className="goal-card__menu-btn"
             onClick={handleMenuClick}
             aria-label="Меню цели"
             type="button"
           >
             <IconDotsVertical size={18} />
-          </button>
+          </button>}
 
           <AnimatePresence>
             {menuOpen && (
@@ -123,16 +128,11 @@ export function GoalCard({
               initial={{ width: 0 }}
               animate={{ width: `${percent}%` }}
               transition={{ duration: 0.6, ease: 'easeOut' }}
-              style={{
-                background: 
-                  percent < 30 ? '#ef4444' : 
-                  percent < 70 ? '#f59e0b' : 
-                  '#12ef93',
-              }}
+              style={{ background: sphereColor(goal.sphere) }}
             />
           </div>
           <span className="goal-card__progress-text">
-            {current}/{targetValue} • {percent}%
+            {current}/{targetValue} {goal.unit} • {percent}%
           </span>
         </div>
 
@@ -208,6 +208,8 @@ export function GoalCard({
             goal={goal}
             onClose={() => setDetailsOpen(false)}
             onAddStep={(value, note) => onAddStep(goal.id, value, note)}
+            onEditGoal={onEditGoal}
+            onDeleteGoal={onDeleteGoal}
             onDeleteStep={onDeleteStep}
             isAddingStep={isAddingStep}
           />

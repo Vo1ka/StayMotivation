@@ -1,0 +1,345 @@
+.weekly .levik {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.weekly .card.hero > .scene {
+  object-position: 77% 78%;
+}
+.weekly .card.hero > h2 {
+  max-width: min(59%, 13em);
+}
+.weekly .hero .hero-levik,
+.weekly .hero .hero-levik:active {
+  display: block;
+  position: absolute;
+  left: 77%;
+  bottom: 21.5%;
+  width: clamp(124px, 22%, 164px);
+  transform: translateX(-50%);
+  filter: drop-shadow(0 3px 4px #04112877);
+}
+.weekly .hero .hero-levik:focus-visible {
+  outline-offset: 0;
+  border-radius: 4px;
+}
+.weekly .hero-levik .levik-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  white-space: nowrap;
+  font: 600 13px var(--font-body);
+  letter-spacing: 0.015em;
+  background: #081424de;
+  color: #e3edf6;
+  border: 1px solid #78b9d8a1;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 1px #ffffff18,
+    0 2px #0a1627;
+}
+.weekly .hero-levik:hover .levik-tag {
+  border-color: var(--green);
+  color: var(--green);
+}
+.weekly .hero-levik .levik-tag:after {
+  content: '';
+  position: absolute;
+  left: 44%;
+  top: 100%;
+  width: 7px;
+  height: 7px;
+  transform: translateY(-3px) rotate(45deg);
+  background: #101f31;
+  border-right: 1px solid #78b9d8a1;
+  border-bottom: 1px solid #78b9d8a1;
+}
+.weekly .profile-pixel,
+.weekly .showcase-frame > span {
+  overflow: hidden;
+}
+.weekly .profile-pixel .levik,
+.weekly .showcase-frame .levik {
+  height: 100%;
+  background: linear-gradient(145deg, #172657, #304975);
+}
+.weekly .visit-levik {
+  margin-top: 16px;
+}
+.weekly .companion-reaction {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding-bottom: 7px;
+  margin-bottom: 7px;
+  border-bottom: 1px solid #6cbdba40;
+  color: #95cfbf;
+  font-size: 13px;
+}
+.weekly .companion-reaction .levik {
+  width: 29px;
+  flex: none;
+}
+.weekly dialog:has(.companion-room) {
+  width: min(580px, 95vw);
+  background: linear-gradient(140deg, #1d2935, #151d26 65%);
+}
+.weekly .companion-scene {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  margin: 14px 0;
+  padding: 14px 18px;
+  position: relative;
+  border: 1px solid #405977;
+  border-radius: 5px;
+  background:
+    linear-gradient(95deg, #071426fa, #0a192ae0 34%, #0b193520 70%),
+    url('./city.svg') 76% 75% / cover;
+  box-shadow:
+    inset 0 0 16px #0b13294d,
+    0 2px 0 #0005;
+}
+.weekly .companion-scene > .levik {
+  max-width: 183px;
+  justify-self: center;
+  align-self: end;
+  filter: drop-shadow(0 3px 4px #04112877);
+}
+.weekly .companion-scene strong {
+  display: block;
+  font: 700 23px var(--font-heading);
+  color: var(--title);
+  line-height: 1.4;
+}
+.weekly .companion-scene small,
+.weekly .companion-scene span {
+  color: #b6cadd;
+  font-size: 13px;
+}
+.weekly .companion-scene p {
+  color: #e1e9f4;
+  line-height: 1.35;
+  min-height: 2.7em;
+  margin: 8px 0;
+}
+.weekly .companion-scene .mini {
+  background: #102438dc;
+  border-color: #587897;
+  color: #c3dfec;
+}
+.weekly .companion-level {
+  font-variant-numeric: tabular-nums;
+}
+.weekly .companion-level .row {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.weekly .companion-level .xp-line {
+  margin: 8px 0;
+  height: 9px;
+}
+.weekly .companion-room .tabs {
+  margin: 14px 0 10px;
+}
+.weekly .gear-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.weekly .gear-options button {
+  display: grid;
+  grid-template-columns: 45px minmax(0, 1fr) 16px;
+  min-height: 68px;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: linear-gradient(130deg, #202f3f, #1a2530);
+  color: var(--title);
+  font-size: 14px;
+}
+.weekly .gear-options button[data-locked='true'] {
+  color: var(--text);
+  background: #121c27;
+}
+.weekly .gear-options button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: #203b52;
+}
+.weekly .gear-options button:hover {
+  border-color: var(--focus);
+}
+.weekly .gear-options .levik {
+  width: 45px;
+  background: #0d1828;
+  box-shadow: 0 0 0 1px #405267;
+  border-radius: 3px;
+}
+.weekly .gear-options small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.22;
+}
+.weekly .gear-options button > svg:last-child {
+  color: var(--green);
+}
+.weekly .gear-options button[data-locked='true'] > svg:last-child {
+  color: var(--sub);
+}
+.weekly .gear-hint {
+  display: block;
+  margin: 12px 0;
+  line-height: 1.35;
+}
+@media (max-width: 550px) {
+  .weekly dialog:has(.companion-room) {
+    padding: 16px;
+    max-height: 94dvh;
+  }
+  .weekly .companion-scene {
+    padding: 10px 12px;
+  }
+  .weekly .companion-scene strong {
+    font-size: 19px;
+  }
+  .weekly .gear-options button {
+    grid-template-columns: 34px minmax(0, 1fr);
+    padding: 7px;
+    gap: 7px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  .weekly .gear-options button > svg:last-child {
+    display: none;
+  }
+  .weekly .gear-options .levik {
+    width: 34px;
+  }
+  .weekly .gear-options small {
+    font-size: 12px;
+  }
+  .weekly .card.hero .hero-levik {
+    width: clamp(97px, 27vw, 122px);
+    left: 80%;
+    bottom: 25%;
+  }
+  .weekly .hero-levik .levik-tag {
+    font-size: 12px;
+  }
+  .weekly .card.hero > .scene {
+    object-position: 76% 87%;
+  }
+  .weekly .companion-room > .row .txt {
+    font-size: 13px;
+  }
+}
+
+.weekly .companion-scene .toggle-model {
+  margin: 4px 0 0 5px;
+}
+.weekly .companion-scene[data-volume='true'] {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  background: linear-gradient(110deg, #0e2136, #183958 80%, #112031);
+}
+.weekly .model-view {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  text-align: center;
+}
+.weekly .model-view canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  cursor: grab;
+  touch-action: none;
+}
+.weekly .model-view canvas:active {
+  cursor: grabbing;
+}
+.weekly .model-view canvas:focus-visible {
+  outline: 2px solid var(--focus);
+}
+.weekly .model-view .rotation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.weekly .rotation button {
+  font-size: 13px;
+  border: 1px solid #6688ad55;
+  background: #0a1a2e99;
+  min-height: 32px;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+.weekly .rotation button:not(:nth-child(2)) {
+  font-size: 19px;
+  width: 32px;
+}
+.weekly .levik-view > small,
+.weekly .district-view > small {
+  position: absolute;
+  inset: 30% 0 auto;
+  padding: 10px;
+  color: var(--value);
+}
+@media (max-width: 550px) {
+  .weekly .companion-scene[data-volume='true'] {
+    grid-template-columns: 1fr;
+  }
+  .weekly .companion-scene[data-volume='true'] .levik-view {
+    max-width: 245px;
+    margin: auto;
+  }
+  .weekly .companion-scene[data-volume='true'] p {
+    min-height: 0;
+  }
+  .weekly .companion-scene .toggle-model {
+    margin-left: 0;
+  }
+  .weekly .card.hero .hero-levik {
+    left: 81%;
+    width: min(28vw, 120px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .weekly :is(.hero-levik, .companion-scene) .levik-signal {
+    animation: levik-fly 1.8s ease-in-out infinite;
+  }
+  .weekly :is(.hero-levik, .companion-scene) .levik-drone {
+    animation: levik-fly 2.8s ease-in-out infinite;
+  }
+  .weekly
+    :is(.hero-levik, .companion-scene)
+    .levik:is([data-mood='party'], [data-mood='wave'], [data-mood='happy'])
+    .levik-body {
+    animation: levik-hop 0.6s ease-in-out 2;
+  }
+}
+@keyframes levik-fly {
+  50% {
+    transform: translateY(-13px);
+  }
+}
+@keyframes levik-hop {
+  45% {
+    transform: translateY(-28px);
+  }
+  85% {
+    transform: translateY(3px);
+  }
+}

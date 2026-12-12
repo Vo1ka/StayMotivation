@@ -1,0 +1,324 @@
+.weekly .grid + .trials {
+  margin-top: 20px;
+}
+.weekly .card.trials {
+  --trim: #a785dc;
+}
+.weekly .trials > .row,
+.weekly .trial-foot,
+.weekly .tier-filter {
+  flex-wrap: wrap;
+}
+.weekly .trial-period,
+.weekly .trial-grid .trial-result,
+.weekly .trial-foot,
+.weekly .tier-filter,
+.weekly .rarity,
+.weekly .skill-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.weekly .trial-period button {
+  min-height: 34px;
+  min-width: 34px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--text);
+  background: var(--track);
+}
+.weekly .trial-period button:first-child svg {
+  transform: rotate(180deg);
+}
+.weekly .trial-period .trial-date {
+  font-size: 14px;
+  background: none;
+  border-color: transparent;
+  font-weight: 500;
+  min-width: 132px;
+}
+.weekly .trial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+.weekly .trial {
+  background: linear-gradient(130deg, color-mix(in srgb, var(--c) 6%, var(--track)), #131b24 70%);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  min-width: 0;
+  box-shadow: inset 0 1px #ffffff08;
+}
+.weekly .trial .row {
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: start;
+}
+.weekly .trial .row > svg {
+  color: var(--c);
+}
+.weekly .trial .row > span {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--value);
+  font-variant-numeric: tabular-nums;
+}
+.weekly .trial p {
+  font-size: 14px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.weekly .trial .bar {
+  margin-top: auto;
+}
+.weekly .trial-result,
+.weekly .trial .txt {
+  min-height: 32px;
+  align-self: start;
+  font-size: 14px;
+  color: var(--sub);
+}
+.weekly .trial .txt {
+  color: var(--link);
+}
+.weekly .trial[data-done='true'] .trial-result {
+  color: var(--green);
+}
+.weekly .trial-foot {
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--sub);
+}
+.weekly .trial-foot b,
+.weekly .trials details b {
+  color: var(--text);
+}
+.weekly .trials details summary {
+  cursor: pointer;
+  color: var(--link);
+  font-weight: 500;
+  font-size: 14px;
+  margin-top: 8px;
+  padding: 5px 0;
+}
+.weekly .trials details p {
+  font-size: 14px;
+  margin-top: 6px;
+}
+.weekly .trial-empty {
+  margin: 14px 0 0;
+}
+.weekly .trial-empty .txt {
+  margin-top: 8px;
+  min-height: 34px;
+}
+.weekly .rarity {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--rarity);
+}
+.weekly .rarity > span {
+  display: flex;
+  gap: 4px;
+}
+.weekly .rarity i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: currentColor;
+}
+.weekly .tier-filter {
+  margin-top: 16px;
+}
+.weekly .tier-filter button {
+  border: 1px solid var(--line);
+  color: var(--text);
+  background: var(--track);
+  font-size: 14px;
+  font-weight: 500;
+  min-height: 36px;
+  border-radius: 4px;
+  padding: 6px 12px;
+}
+.weekly .tier-filter button[aria-pressed='true'] {
+  color: var(--title);
+  background: #243a50;
+  box-shadow: inset 0 -2px #5586b0;
+}
+.weekly .big .badge.locked,
+.weekly dialog .badge.locked,
+.weekly .big .badge.locked:hover {
+  filter: none;
+  background: var(--track);
+}
+.weekly dialog .badge.locked {
+  padding: 8px;
+}
+.weekly .big .badge.locked svg,
+.weekly dialog .badge.locked svg {
+  filter: grayscale(1);
+}
+.weekly .skill-list {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0;
+}
+.weekly .skills .skill {
+  display: grid;
+  grid-template-columns: minmax(135px, 1fr) 58px minmax(100px, 2fr) 120px minmax(135px, 1fr);
+  width: 100%;
+  gap: 16px;
+  text-align: left;
+  align-items: center;
+  padding: 11px 14px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--track);
+}
+.weekly .skills .skill:hover {
+  border-color: var(--c);
+}
+.weekly .skill-name svg {
+  color: var(--c);
+}
+.weekly .skill-value,
+.weekly .skill-week {
+  color: var(--sub);
+  text-align: right;
+  font-weight: 400;
+}
+.weekly .skill-track {
+  display: block;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #283344;
+}
+.weekly .skill-track span {
+  display: block;
+  height: 100%;
+  background: var(--c);
+  box-shadow: inset 0 1px #ffffff25;
+  transition: width 0.25s;
+}
+.weekly .compact .skill {
+  grid-template-columns: minmax(120px, 1fr) 48px minmax(36px, 1fr) 88px;
+  padding: 8px 6px;
+  gap: 6px;
+  font-size: 13px;
+}
+.weekly .compact .skill-list {
+  gap: 4px;
+  margin: 10px 0;
+}
+.weekly .compact .skill-name {
+  gap: 6px;
+}
+.weekly .skill-stats {
+  font-size: 14px;
+  background: var(--track);
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  margin: 10px 0 14px;
+}
+.weekly .skill-stats .bar {
+  margin: 10px 0;
+}
+.weekly .skill-stats .row {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.weekly .skill-stats small {
+  margin-top: 4px;
+}
+.weekly .map .tabs {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr 1fr;
+}
+.weekly .map .tabs button {
+  font-size: 13px;
+  padding: 9px 3px;
+}
+@media (max-width: 900px) {
+  .weekly .skills:not(.compact) .skill {
+    grid-template-columns: 1fr 60px 1.5fr 96px;
+    gap: 8px;
+  }
+  .weekly .skills:not(.compact) .skill-week {
+    grid-column: 1/-1;
+    text-align: left;
+    font-size: 13px;
+  }
+  .weekly .trial-grid {
+    gap: 8px;
+  }
+  .weekly .trial {
+    padding: 12px;
+  }
+}
+@media (max-width: 780px) {
+  .weekly .trial-grid {
+    grid-template-columns: 1fr;
+  }
+  .weekly .trial .txt,
+  .weekly .trial-grid .trial-result {
+    min-height: 38px;
+  }
+  .weekly .trial {
+    padding: 12px 14px;
+    gap: 7px;
+  }
+}
+@media (max-width: 550px), (min-width: 801px) and (max-width: 950px) {
+  .weekly .skills .skill,
+  .weekly .skills:not(.compact) .skill {
+    grid-template-columns: 1fr auto auto;
+    gap: 7px;
+    padding: 10px;
+  }
+  .weekly .skill-track {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .weekly .skill-week {
+    grid-row: 3;
+  }
+  .weekly .map .tabs {
+    grid-template-columns: 1fr 1fr;
+  }
+  .weekly .skill-name {
+    gap: 5px;
+  }
+  .weekly .tier-filter button {
+    font-size: 13px;
+    padding: 6px 9px;
+  }
+}
+@media (max-width: 380px) {
+  .weekly .skills .skill,
+  .weekly .skills:not(.compact) .skill {
+    font-size: 12px;
+    padding: 8px 4px;
+    gap: 4px;
+  }
+  .weekly .skill-name {
+    gap: 3px;
+  }
+  .weekly .big .rarity {
+    flex-direction: column;
+  }
+  .weekly .trial-period .trial-date {
+    min-width: 115px;
+  }
+}

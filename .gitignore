@@ -22,3 +22,16 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local-only data
+.env
+.env.*
+!.env.example
+.stay-local/
+*.pem
+*.key
+*.pfx
+*.p12
+*.dump
+*.zip
+*.bak

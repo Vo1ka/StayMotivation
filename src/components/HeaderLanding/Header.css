@@ -15,7 +15,7 @@
   justify-content: space-between;
 }
 .landing-header__logo {
-  font-family: 'Montserrat', Arial, sans-serif;
+  font-family: var(--font-body);
   font-weight: 900;
   font-size: 1.7rem;
   color: var(--color-primary);
@@ -45,7 +45,7 @@
   background: var(--color-primary);
   color: var(--color-white);
   font-weight: 700;
-  font-family: 'Montserrat', Arial, sans-serif;
+  font-family: var(--font-body);
   font-size: 1rem;
   box-shadow: var(--shadow);
   cursor: pointer;

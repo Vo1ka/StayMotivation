@@ -28,7 +28,7 @@ export default function LoginForm() {
 
   return (
     <form className="login-form" onSubmit={handleSubmit} noValidate>
-    <h2 className="login-form__title">Вход в LevelUp</h2>
+    <h2 className="login-form__title">Вход в StayMotivation</h2>
 
     <input
       className="login-form__input"
@@ -59,7 +59,6 @@ export default function LoginForm() {
     {error && <div className="login-form__error" role="alert" aria-live="assertive">{error}</div>}
 
     <div className="login-form__footer">
-      <Link to={"/forgot"} className="login-form__link" tabIndex={0}>Забыли пароль?</Link>
       <span className="login-form__divider" aria-hidden="true">·</span>
       <Link to={"/register"} className="login-form__link" tabIndex={0}>Регистрация</Link>
     </div>

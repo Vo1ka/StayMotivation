@@ -3,7 +3,7 @@
 .landing-main {
   background: #121317;
   color: #c9d1d9;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--font-body);
   min-height: 100vh;
   padding: 2rem 1rem;
   box-sizing: border-box;

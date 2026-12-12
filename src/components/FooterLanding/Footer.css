@@ -15,7 +15,7 @@
   gap: 1.5rem;
 }
 .landing-footer__logo {
-  font-family: 'Montserrat', Arial, sans-serif;
+  font-family: var(--font-body);
   font-weight: 900;
   font-size: 1.3rem;
   color: var(--color-primary);

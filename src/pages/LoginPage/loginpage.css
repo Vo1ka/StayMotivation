@@ -17,7 +17,6 @@
   position: fixed;
   inset: 0;
   pointer-events: none;
-  background: url('/path-to-subtle-noise.png'); /* можно отключить, если не нужно */
   opacity: 0.04;
   z-index: 0;
 }

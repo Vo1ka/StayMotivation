@@ -74,7 +74,7 @@ export function BalanceWidget() {
         <Gauge value={data.balanceScore} />
         <div className="balance-widget__gauge-label">
           <span className="balance-widget__gauge-value">{data.balanceScore}</span>
-          <span className="balance-widget__gauge-subtitle">Баланс</span>
+          <span className="balance-widget__gauge-subtitle">Равномерность записей</span>
         </div>
       </div>
 

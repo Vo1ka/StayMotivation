@@ -35,7 +35,7 @@ export const PROGRESS_TEMPLATES: ProgressTemplate[] = [
     description: "Отслеживать сколько времени что-то делать.",
     type: "duration",
     units: ["минут", "часов", "дней"],
-    defaultUnit: "часов",
+    defaultUnit: "минут",
     minValue: 1,
   },
 ];

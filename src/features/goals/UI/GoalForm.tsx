@@ -1,6 +1,4 @@
 import { useForm, Controller } from "react-hook-form";
-import { useEffect, useState } from "react";
-import type { ProgressTemplate } from "../../../entities/goal/types";
 import { SPHERES, type Sphere } from "../../../entities/spheres/types";
 import { PROGRESS_TEMPLATES } from "../../../entities/goal/progressTemplate";
 import './GoalsForm.css';
@@ -17,7 +15,7 @@ export interface GoalFormValues {
 }
 
 interface GoalFormProps {
-  onCreate: (goal: GoalFormValues) => void;
+  onCreate: (goal: GoalFormValues) => Promise<void>;
   isLoading?: boolean;
   initialValues?: Partial<GoalFormValues>;
   submitLabel?: string;
@@ -31,7 +29,7 @@ export default function GoalForm({
   submitLabel,
   disableSphereSelect,
 }: GoalFormProps) {
-  const [template, setTemplate] = useState<ProgressTemplate | null>(null);
+  const editing = Boolean(initialValues?.progressTemplateId);
 
   const {
     register,
@@ -39,65 +37,66 @@ export default function GoalForm({
     handleSubmit,
     reset,
     watch,
+    setError,
     setValue,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<GoalFormValues>({
     defaultValues: {
-      privacy: "public",
+      progressTemplateId: "quantity",
+      privacy: "private",
       subtasks: [],
       ...initialValues,
     },
   });
 
-  // Сброс формы при смене initialValues
-  useEffect(() => {
-    reset({
-      privacy: "public",
-      subtasks: [],
-      ...initialValues,
-    });
-  }, [initialValues, reset]);
-
-  // Watch для динамики шаблона
-  const selectedTemplateId = watch("progressTemplateId");
-    useEffect(() => {
-      const t = PROGRESS_TEMPLATES.find((t) => t.id === selectedTemplateId) || null;
-      setTemplate(t);
-      if (t) setValue("unit", t.defaultUnit);
-    }, [selectedTemplateId, setValue]);
-    useEffect(() => {
-      if (disableSphereSelect && initialValues?.sphere) {
-        setValue("sphere", initialValues.sphere, { shouldValidate: true });
-      }
-    }, [disableSphereSelect, initialValues?.sphere, setValue]);
-    // Сабмит
-    const onSubmit = (data: GoalFormValues) => {
-      if (!data.sphere) {
-        alert('Сфера не определена!');
-        return;
-      }
-      const cleanedSubtasks = data.subtasks?.filter(sub => sub.title.trim().length > 0) || [];
-      onCreate({ ...data, subtasks: cleanedSubtasks, sphere: data.sphere });
-      reset({
-        ...data,
-        title: "",
-        description: "",
-        targetValue: 0,
-        // главное, чтобы sphere не затёрлась!
-        sphere: data.sphere,
-      });
-    };
-
+  const templateId = watch('progressTemplateId');
+  const template = PROGRESS_TEMPLATES.find(item => item.id === templateId);
+  const examples = [
+    { title: 'Тренировки', sphere: 'health', type: 'quantity', target: 3 },
+    { title: 'Практика на гитаре', sphere: 'hobby', type: 'duration', target: 60 },
+    { title: 'Чтение', sphere: 'education', type: 'duration', target: 30 },
+  ] as const;
+  const onSubmit = async (data: GoalFormValues) => {
+    if (!template || !data.sphere) return;
+    const subtasks = template.allowSubtasks
+      ? (data.subtasks ?? []).map(sub => ({ title: sub.title.trim() })).filter(sub => sub.title)
+      : [];
+    try {
+      await onCreate({ ...data, title: data.title.trim(), subtasks,
+        unit: initialValues?.unit || template.defaultUnit });
+      if (!editing) reset({ ...initialValues, title: '', description: '', subtasks: [], privacy: 'private', progressTemplateId: 'quantity' });
+    } catch {
+      setError('root', { message: 'Не удалось сохранить цель. Проверь данные и повтори попытку.' });
+    }
+  };
 
   return (
     <form className="goal-form dark" onSubmit={handleSubmit(onSubmit)} noValidate>
-      <label htmlFor="sphere">Сфера</label>
+      <div className="goal-form__main">
+        <label htmlFor="title">Чего хочешь достичь?</label>
+        <input id="title" autoFocus maxLength={100} placeholder="Например, играть на гитаре"
+          {...register("title", { required: "Введи название цели", validate: value => !!value.trim() || "Введи название цели" })} />
+        {errors.title && <span role="alert" className="form-error">{errors.title.message}</span>}
+        {!editing && !disableSphereSelect && !watch('title') && (
+          <div className="goal-form__examples">
+            {examples.map(example => (
+              <button type="button" key={example.title} onClick={() => {
+                setValue('title', example.title, { shouldValidate: true });
+                setValue('sphere', example.sphere, { shouldValidate: true });
+                setValue('progressTemplateId', example.type, { shouldValidate: true });
+                setValue('targetValue', example.target, { shouldValidate: true });
+              }}>{example.title}</button>
+            ))}
+          </div>
+        )}
+      </div>
+      <label htmlFor="sphere">Сфера жизни</label>
       {disableSphereSelect ? (
         <>
           <input
             type="hidden"
             {...register("sphere")}
-            // value не нужен, setValue всё запишет!
+            // Сфера задана при открытии формы.
             readOnly
           />
           <div className="goal-form__fixed-field">
@@ -113,7 +112,6 @@ export default function GoalForm({
           id="sphere"
           {...register("sphere", { required: "Выберите сферу" })}
           className={errors.sphere ? "input--error" : ""}
-          autoFocus
         >
           <option value="">Выбери...</option>
           {SPHERES.map(s => (
@@ -127,6 +125,7 @@ export default function GoalForm({
       <label htmlFor="progressTemplateId">Тип прогресса</label>
       <select
         id="progressTemplateId"
+        disabled={editing}
         {...register("progressTemplateId", { required: "Выберите тип прогресса" })}
         className={errors.progressTemplateId ? "input--error" : ""}
       >
@@ -139,21 +138,13 @@ export default function GoalForm({
 
       {template && (
   <div style={{ animation: 'fadeInUp 0.3s ease-out' }}>
-    {/* Title */}
-    <label htmlFor="title">Название цели</label>
-    <input
-      id="title"
-      {...register("title", { required: "Введите название цели" })}
-      placeholder={`Например: ${template.name}`}
-      className={errors.title ? "input--error" : ""}
-    />
-    {errors.title && <span className="form-error">{errors.title.message}</span>}
-
     {/* Target Value */}
-    <label htmlFor="targetValue">Целевое значение</label>
+    <label htmlFor="targetValue">Целевое значение ({initialValues?.unit || (editing ? 'единица не указана' : template.defaultUnit)})</label>
     <input
       id="targetValue"
+      inputMode="numeric"
       {...register("targetValue", {
+        validate: value => Number.isInteger(value) || "Введи целое число",
         required: "Укажите целевое значение",
         min: { value: template.minValue ?? 1, message: `Минимум ${template.minValue ?? 1}` },
         max: template.maxValue
@@ -162,13 +153,14 @@ export default function GoalForm({
         valueAsNumber: true,
       })}
       type="number"
-      placeholder={`Сколько ${watch("unit") || 'нужно'}?`}
+      placeholder={`Сколько ${initialValues?.unit || (editing ? 'нужно' : template.defaultUnit)}?`}
       className={errors.targetValue ? "input--error" : ""}
     />
     {errors.targetValue && <span className="form-error">{errors.targetValue.message}</span>}
 
-    {/* Description */}
-    <label htmlFor="description">Описание (необязательно)</label>
+    <details className="goal-form__optional">
+    <summary>Описание цели</summary>
+    <label htmlFor="description">Что поможет дойти до цели?</label>
     <textarea
       id="description"
       {...register("description")}
@@ -176,9 +168,13 @@ export default function GoalForm({
       rows={3}
       maxLength={180}
     />
+    </details>
 
 
-          {template.allowSubtasks && (
+          {template.allowSubtasks && editing && <ul>
+            {initialValues?.subtasks?.map((sub, i) => <li key={i}>{sub.title}</li>)}
+          </ul>}
+          {template.allowSubtasks && !editing && (
             <Controller
               control={control}
               name="subtasks"
@@ -232,8 +228,9 @@ export default function GoalForm({
         </div>
       )}
 
-      <button type="submit" disabled={!template || isLoading} className="goal-form__submit-btn">
-        {isLoading ? "Создание..." : (submitLabel || 'Создать цель')}
+      {errors.root?.message && <p role="alert">{errors.root.message}</p>}
+      <button type="submit" disabled={!template || isLoading || isSubmitting} className="goal-form__submit-btn">
+        {isLoading || isSubmitting ? "Сохранение…" : (submitLabel || 'Создать цель')}
       </button>
     </form>
   );

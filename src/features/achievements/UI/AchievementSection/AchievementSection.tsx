@@ -103,7 +103,7 @@ export function AchievementsSection() {
                     ? dayjs(userAch.achievedAt).format('DD.MM.YY')
                     : undefined
                 }
-                status="Получено!"
+                status="unlocked"
               />
             </li>
           );

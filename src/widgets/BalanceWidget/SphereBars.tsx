@@ -1,3 +1,4 @@
+import { sphereColor } from '../../entities/spheres/types';
 import './SphereBars.css';
 
 interface SphereDistribution {
@@ -49,7 +50,7 @@ export function SphereBars({ spheres }: SphereBarsProps) {
           <div className="sphere-bar__track">
             <div
               className="sphere-bar__fill"
-              style={{ width: `${sphere.weight * 100}%` }}
+              style={{ background: sphereColor(sphere.sphere), width: `${sphere.weight * 100}%` }}
             />
           </div>
         </div>

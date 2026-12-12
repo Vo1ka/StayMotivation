@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 240">
+<defs>
+<pattern id="stars" width="147" height="103" patternUnits="userSpaceOnUse">
+ <path stroke="#bce6ff" d="M12 5h1m68 12h1m-6 55h2m63-8h1M5 80h1m45-60h1m-2 15h1M87 49h2m31-19h1m-70 66h1M28 66h2"/>
+ <path stroke="#5d82ac" d="M110 3h1M9 34h1m82 2h2m40 0h1m-8 43h1M40 43h1m62 51h1"/>
+</pattern>
+<radialGradient id="sky" cx=".59" cy=".56" r=".42" gradientTransform="translate(0 -1.4) scale(1 3.5)">
+ <stop stop-color="#efa652"/><stop offset=".18" stop-color="#e87843"/><stop offset=".29" stop-color="#9b444c"/><stop offset=".56" stop-color="#462944"/><stop offset="1" stop-color="#0b1629"/>
+</radialGradient>
+<linearGradient id="moon" x2=".12" y2="1">
+ <stop stop-color="#31223b"/><stop offset=".61" stop-color="#101326"/><stop offset="1" stop-color="#2b192f"/>
+</linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h840v240H0z"/>
+<path fill="url(#stars)" d="M0 0h840v240H0z"/>
+<g transform="translate(496 134) rotate(-13)" fill="none" stroke="#f8a772">
+ <circle r="102" opacity=".4" stroke-dasharray="2 6"/>
+ <circle r="91" opacity=".5"/>
+ <ellipse rx="273" ry="25" opacity=".58"/>
+ <ellipse rx="212" ry="17"/>
+ <circle r="72" stroke-width="4" fill="url(#moon)" stroke="#ffca81"/>
+ <path d="M-212 0A212 17 0 0 0 212 0" stroke-width="2"/>
+ <path d="M-273 0A273 25 0 0 0 273 0" opacity=".64"/>
+ <path d="M-154 0A154 12 0 0 0 154 0" opacity=".4"/>
+ <circle cx="-137" cy="-13" r="7" fill="#35213c"/>
+ <circle cx="87" cy="16" r="3" fill="#ffe5ae"/>
+</g></svg>

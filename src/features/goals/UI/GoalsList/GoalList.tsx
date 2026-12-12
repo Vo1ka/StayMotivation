@@ -3,7 +3,7 @@ import { GoalCard } from "../GoalCard";
 
 interface GoalListProps {
   goals: Goal[];
-  onAddStep: (goalId: number, value: number, note?: string) => void;
+  onAddStep: (goalId: number, value: number, note?: string) => Promise<void>;
   onEditGoal: (goal: Goal) => void;
   onDeleteGoal: (goalId: number) => void;
   onDeleteStep?: (stepId: number, goalId: number) => void; // << ДОБАВЛЕНО

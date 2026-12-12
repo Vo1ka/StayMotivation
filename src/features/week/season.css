@@ -1,0 +1,369 @@
+.weekly .city-decor,
+.weekly .season-city,
+.weekly .season-city:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.weekly .season-city {
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: inherit;
+}
+.weekly .season-city:before {
+  content: '';
+  background: url('./city.svg') center 53% / cover;
+  filter: hue-rotate(var(--tint)) saturate(0.9);
+}
+.weekly .city-decor {
+  opacity: 0.82;
+}
+.weekly .hero > .city-decor {
+  z-index: -2;
+}
+.weekly .season-sample {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.weekly .showcase-banner > .season-city {
+  z-index: -2;
+}
+.weekly .season-link {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) auto 16px;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 16px 8px 10px;
+  text-align: left;
+  border-radius: 6px;
+  border: 1px solid #3a526a;
+  box-shadow:
+    0 3px #0a111a,
+    inset 0 1px #ffffff0f;
+  background:
+    repeating-linear-gradient(124deg, #ffffff06 0 1px, transparent 1px 14px),
+    linear-gradient(110deg, color-mix(in srgb, var(--season) 14%, #131c2a), #18202b);
+}
+.weekly .season-link:hover,
+.weekly .season-prize:enabled:hover {
+  border-color: var(--season);
+}
+.weekly .season-link small,
+.weekly .season-prize small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+}
+.weekly .season-link strong {
+  font: 700 17px var(--font-heading);
+  color: var(--title);
+}
+.weekly .season-count {
+  font-size: 14px;
+  color: var(--season);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.weekly .season-medal {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 5px 5px #02071188);
+}
+.weekly .season-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.weekly .season-page .row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.weekly .season-controls select {
+  width: auto;
+  max-width: 100%;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.weekly .season-poster {
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #455d78;
+  border-radius: 7px;
+  min-height: 218px;
+  padding: 24px 36px;
+  box-shadow:
+    inset 0 1px #ffffff0f,
+    0 3px #0c111b;
+}
+.weekly .season-poster > .season-city {
+  z-index: -2;
+}
+.weekly .season-poster:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background:
+    linear-gradient(95deg, #071322f7, #0b1425dd 25%, #10193026 73%, #080d20aa),
+    linear-gradient(transparent 25%, #080d1a88);
+}
+.weekly .season-poster > .season-medal {
+  width: 145px;
+  margin-right: 5%;
+}
+.weekly .season-poster > div > span {
+  font-size: 15px;
+  color: var(--season);
+  font-weight: 500;
+}
+.weekly .season-poster h2 {
+  color: #eef2fa;
+  font-size: clamp(25px, 3vw, 39px);
+  line-height: 1.16;
+  margin: 9px 0;
+}
+.weekly .season-poster p {
+  font-size: 14px;
+  color: #c5cfdf;
+}
+.weekly .season-segments {
+  display: flex;
+  max-width: 315px;
+  align-items: center;
+  gap: 4px;
+  margin-top: 22px;
+}
+.weekly .season-segments b {
+  margin-left: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #e3edf8;
+}
+.weekly .season-segments i {
+  flex: 1;
+  height: 10px;
+  background: #37506a;
+  transform: skew(-15deg);
+}
+.weekly .season-segments i[data-on='true'] {
+  background: var(--season);
+  box-shadow: inset 0 1px #ffffff55;
+}
+.weekly .season-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.weekly .season-page .card {
+  --trim: var(--season);
+}
+.weekly .month-mission {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  margin-top: 17px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.weekly .mission-icon {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid #45586b;
+  border-radius: 4px;
+  background: linear-gradient(140deg, #1d3043, #131b28);
+  box-shadow: 0 2px #0f141f;
+  color: var(--season);
+}
+.weekly .month-mission strong,
+.weekly .season-prize strong {
+  font-weight: 600;
+  color: var(--title);
+}
+.weekly .month-mission b {
+  color: var(--value);
+  font-size: 14px;
+  font-weight: 500;
+}
+.weekly .month-mission small {
+  display: block;
+  margin: 4px 0 9px;
+  line-height: 1.4;
+}
+.weekly .mission-meter {
+  height: 6px;
+  overflow: hidden;
+  transform: skewX(-11deg);
+  background: #101820;
+}
+.weekly .mission-meter i {
+  display: block;
+  height: 100%;
+  background: var(--season);
+}
+.weekly .month-mission > div > span,
+.weekly .month-mission .txt {
+  display: inline-flex;
+  gap: 5px;
+  margin-top: 9px;
+  align-items: center;
+  font-size: 13px;
+}
+.weekly .month-mission > div > span,
+.weekly .season-prize:enabled small:last-child {
+  color: var(--green);
+}
+.weekly .month-mission[data-complete='true'] i {
+  background: var(--accent);
+}
+.weekly .season-prize {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  padding: 12px;
+  width: 100%;
+  margin-top: 12px;
+  background: linear-gradient(115deg, #182637, #101924);
+  border: 1px solid #374857;
+  border-radius: 5px;
+}
+.weekly .season-prize strong {
+  display: block;
+  margin: 4px 0;
+  font-size: 15px;
+}
+.weekly .season-prize > .season-sample {
+  width: 100%;
+  height: 56px;
+}
+.weekly .season-prize > svg:first-child {
+  justify-self: center;
+  max-width: 65px;
+  color: var(--season);
+}
+.weekly .season-prize:disabled {
+  opacity: 1;
+  background: #151c26;
+  border-color: var(--line);
+}
+.weekly .season-prize:disabled > :first-child {
+  filter: grayscale(0.85);
+  opacity: 0.6;
+}
+.weekly .season-prizes p {
+  margin: 15px 0;
+  color: var(--sub);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.weekly .season-graph {
+  margin: 10px 0;
+  background: linear-gradient(160deg, #111c2c, #0c131d);
+  padding: 10px;
+  border-radius: 5px;
+}
+.weekly .district-view canvas {
+  aspect-ratio: 1.86;
+}
+.weekly .season-graph > div:nth-child(2) {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 12px 0 8px;
+}
+.weekly .season-graph > div:nth-child(2) > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 14px;
+  color: var(--season);
+}
+@media (max-width: 850px) {
+  .weekly .season-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .weekly .season-poster {
+    padding: 18px;
+  }
+  .weekly .season-poster > .season-medal {
+    margin: 0;
+    width: 24%;
+    flex: none;
+  }
+}
+@media (max-width: 550px) {
+  .weekly .season-link {
+    grid-template-columns: 44px minmax(0, 1fr) auto 15px;
+    gap: 8px;
+    padding: 8px;
+  }
+  .weekly .season-link strong {
+    font-size: 15px;
+  }
+  .weekly .season-poster {
+    min-height: 180px;
+    padding: 15px;
+    gap: 6px;
+  }
+  .weekly .season-poster h2 {
+    font-size: 22px;
+  }
+  .weekly .season-poster > div > span,
+  .weekly .season-poster p {
+    font-size: 13px;
+  }
+  .weekly .season-controls select {
+    width: 100%;
+  }
+  .weekly .month-mission {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .weekly .season-prize {
+    grid-template-columns: 53px minmax(0, 1fr) 15px;
+    gap: 10px;
+  }
+  .weekly .season-graph > div:nth-child(2) > span {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .weekly .season-air {
+    animation: district-air 8s ease-in-out infinite alternate;
+  }
+}
+@keyframes district-air {
+  from {
+    transform: translate(-5px, -12px);
+  }
+  to {
+    transform: translate(6px, 18px);
+  }
+}
+.weekly .model-view[data-status='failed'] canvas {
+  display: none;
+}
+.weekly .model-view[data-status='failed'] > small {
+  display: block;
+  position: static;
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 8px;
+}
+.weekly .model-view[data-status='failed'] .levik {
+  max-width: 185px;
+  margin: auto;
+}

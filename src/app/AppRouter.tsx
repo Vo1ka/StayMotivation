@@ -23,7 +23,7 @@ export function AppRouter() {
   return (
     <Routes>
       {/* Главная — для всех */}
-      <Route path="/" element={<HomePage />} />
+      <Route path="/home" element={<HomePage />} />
       <Route path="/landing" element={<LandingPage />} />
       <Route path="/rules" element={<RulesPage />} />
       <Route path="/contacts" element={<ContactsPage />} />
@@ -51,7 +51,7 @@ export function AppRouter() {
 
       {/* Приватные маршруты */}
       <Route
-        path="/dashboard"
+        path="/classic"
         element={
           <ProtectedRoute>
             <DashboardPage />
@@ -80,9 +80,8 @@ export function AppRouter() {
         </ProtectedRoute>
         } />
 
-      <Route path="/sphere/:sphereId" element={<SpherePage />} />
+      <Route path="/sphere/:sphereId" element={<ProtectedRoute><SpherePage /></ProtectedRoute>} />
       <Route path="/profile/:userId" element={<ProfilePage />} />
-      <Route path="/profile" element={<ProfilePage />} />
       <Route
         path="/profile"
         element={

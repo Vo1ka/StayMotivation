@@ -1,0 +1,315 @@
+.weekly .achievement-page {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.weekly .xp-profile,
+.weekly .xp-shortcut,
+.weekly .xp-toast,
+.weekly .badge-state {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.weekly .xp-shortcut {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto 16px;
+  width: 100%;
+  margin-top: 14px;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  text-align: left;
+  background: linear-gradient(112deg, #142133, var(--track));
+  color: var(--text);
+  font-size: 14px;
+}
+.weekly .xp-shortcut:hover {
+  border-color: var(--accent);
+}
+.weekly .xp-shortcut .insignia {
+  width: 42px;
+}
+.weekly .xp-caption {
+  min-width: 0;
+  font-weight: 400;
+}
+.weekly .xp-caption strong {
+  color: var(--value);
+  font-weight: 600;
+}
+.weekly .xp-count {
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.weekly .xp-shortcut > svg:last-child {
+  color: var(--link);
+}
+.weekly .xp-line {
+  height: 7px;
+  display: block;
+  margin-top: 6px;
+  overflow: hidden;
+  background: #293746;
+  border-radius: 1px;
+  transform: skewX(-11deg);
+  mask-image: repeating-linear-gradient(90deg, black 0 calc(10% - 2px), transparent calc(10% - 2px) 10%);
+}
+.weekly .xp-line > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--button-start), var(--accent));
+  transition: width 0.25s ease;
+}
+.weekly .trophy .xp-shortcut + .badges {
+  margin-top: 12px;
+}
+.weekly .card.xp-profile {
+  --trim: var(--rank);
+  background:
+    radial-gradient(ellipse at 5% 0, color-mix(in srgb, var(--rank) 12%, transparent), transparent 47%),
+    linear-gradient(120deg, #1d2732, #161d26 85%);
+}
+.weekly .xp-main {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 32px;
+}
+.weekly .xp-identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.weekly .xp-identity > div {
+  min-width: 0;
+}
+.weekly .xp-identity h2 {
+  font-size: 24px;
+  overflow-wrap: anywhere;
+  line-height: 1.28;
+}
+.weekly .xp-title {
+  font-weight: 600;
+  margin: 4px 0;
+  color: var(--value);
+}
+.weekly .xp-title span {
+  font-weight: 400;
+  color: var(--text);
+}
+.weekly .xp-balance {
+  min-width: 0;
+}
+.weekly .xp-balance strong {
+  font-size: 24px;
+  color: var(--value);
+  font-weight: 600;
+}
+.weekly .xp-balance .row:first-child > span {
+  color: var(--green);
+  font-size: 14px;
+}
+.weekly .xp-balance .xp-line {
+  height: 13px;
+  margin: 9px 0;
+}
+.weekly .xp-profile .row {
+  flex-wrap: wrap;
+  gap: 3px 14px;
+}
+.weekly .xp-path {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.weekly .xp-path ol {
+  padding: 0;
+  margin: 13px 0 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.weekly .xp-path li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 9px;
+  align-items: center;
+  background: var(--track);
+  border-radius: 5px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.weekly .xp-path small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 400;
+  font-size: 13px;
+}
+.weekly .xp-path small svg {
+  color: var(--green);
+}
+.weekly .xp-path .insignia {
+  width: 47px;
+  grid-row: span 2;
+}
+.weekly .xp-path li[aria-current] {
+  border-color: var(--rank);
+  background: color-mix(in srgb, var(--rank) 11%, var(--track));
+  color: var(--title);
+}
+.weekly .xp-path li[data-earned='false'] .insignia {
+  filter: grayscale(0.95);
+  opacity: 0.49;
+}
+.weekly .xp-details {
+  margin-top: 15px;
+}
+.weekly .xp-details summary {
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--link);
+  font-weight: 500;
+  padding: 6px 0;
+}
+.weekly .xp-details summary:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+.weekly .xp-source {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(125px, auto) minmax(85px, auto);
+  align-items: center;
+  gap: 18px;
+  border-top: 1px solid var(--line);
+  padding: 11px 0;
+  font-size: 14px;
+}
+.weekly .xp-source > :not(:first-child) {
+  text-align: right;
+}
+.weekly .xp-source strong {
+  color: var(--value);
+}
+.weekly .xp-source small,
+.weekly .xp-details p {
+  margin-top: 3px;
+  font-size: 13px;
+}
+.weekly .badge-state {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  margin-top: auto;
+  font-size: 13px;
+  color: var(--green);
+}
+.weekly .locked .badge-state {
+  color: var(--sub);
+}
+.weekly .toast .xp-toast {
+  display: block;
+  color: var(--green);
+  font-weight: 600;
+  margin-top: 3px;
+}
+@media (max-width: 1000px) {
+  .weekly .xp-path li {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px 3px;
+  }
+  .weekly .xp-shortcut {
+    font-size: 13px;
+    gap: 7px;
+    padding: 8px;
+  }
+}
+@media (max-width: 700px) {
+  .weekly .xp-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+  .weekly .xp-identity h2 {
+    font-size: 21px;
+  }
+  .weekly .xp-path li {
+    font-size: 13px;
+  }
+  .weekly .xp-path small {
+    font-size: 12px;
+  }
+  .weekly .xp-source {
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+  }
+  .weekly .xp-source > :nth-child(2) {
+    grid-column: 1/-1;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--sub);
+  }
+  .weekly .xp-source small {
+    margin-top: 0;
+  }
+}
+@media (max-width: 520px) {
+  .weekly .xp-path ol {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .weekly .xp-path li {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    padding: 5px 12px;
+    gap: 9px;
+    font-size: 14px;
+  }
+  .weekly .xp-path .insignia {
+    width: 36px;
+    grid-row: auto;
+  }
+  .weekly .xp-path small {
+    font-size: 13px;
+  }
+  .weekly .xp-shortcut {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    gap: 8px;
+    font-size: 13px;
+  }
+  .weekly .xp-shortcut .insignia {
+    width: 34px;
+  }
+  .weekly .xp-shortcut > svg:last-child {
+    display: none;
+  }
+  .weekly .xp-count {
+    font-size: 12px;
+  }
+  .weekly .xp-balance strong {
+    font-size: 21px;
+  }
+  .weekly .badges.big {
+    gap: 8px;
+  }
+  .weekly .badges.big .badge {
+    padding: 14px 8px;
+  }
+  .weekly .badges.big .badge small {
+    font-size: 13px;
+  }
+}

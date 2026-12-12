@@ -34,6 +34,7 @@ export interface Goal {
   description?: string | null;
   privacy?: 'public' | 'private' | 'friends-only' | null;
   progressType: ProgressType;
+  unit?: string | null;
   targetValue?: number | null;
   createdAt: string;
   updatedAt: string;

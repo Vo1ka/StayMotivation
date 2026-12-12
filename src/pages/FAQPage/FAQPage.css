@@ -1,7 +1,7 @@
 .faqpage {
   background: linear-gradient(135deg, #0f1318 0%, #1a1f26 100%);
   color: #c9d1d9;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--font-body);
   max-width: 960px;
   margin: 3rem auto 6rem auto;
   padding: 0 1.8rem;

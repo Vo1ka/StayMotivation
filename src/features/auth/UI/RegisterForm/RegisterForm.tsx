@@ -19,6 +19,10 @@ export default function RegisterForm() {
     e.preventDefault();
     setFormError(null);
 
+    if (!name.trim()) {
+      setFormError("Введи имя");
+      return;
+    }
     if (password.length < 6) {
       setFormError("Пароль должен быть не короче 6 символов");
       return;
@@ -28,7 +32,7 @@ export default function RegisterForm() {
       return;
     }
 
-    dispatch(register({ email, password, name }));
+    dispatch(register({ email: email.trim(), password, name: name.trim() }));
   };
 
   const user = useSelector((state: RootState) => state.auth.user);
@@ -40,8 +44,8 @@ export default function RegisterForm() {
   }, [user, navigate]);
 
   return (
-     <form className="register-form" onSubmit={handleSubmit} noValidate>
-        <h2 className="register-form__title">Регистрация в LevelUp</h2>
+     <form className="register-form" onSubmit={handleSubmit}>
+        <h2 className="register-form__title">Регистрация в StayMotivation</h2>
 
         <input
         className="register-form__input"

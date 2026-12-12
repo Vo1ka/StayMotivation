@@ -41,7 +41,7 @@ export const goalsApi = api.injectEndpoints({
         method: 'POST',
         body,
       }),
-      invalidatesTags: [{ type: 'Goal' as const, id: 'LIST' }],
+      invalidatesTags: [{ type: 'Goal' as const, id: 'LIST' }, 'Insights', 'Achievements'],
     }),
 
     // Добавить шаг к цели
@@ -51,7 +51,19 @@ export const goalsApi = api.injectEndpoints({
         method: 'POST',
         body: { value, note },
       }),
-      invalidatesTags: (_result, _error, { goalId }) => [{ type: 'Goal' as const, id: goalId }],
+      invalidatesTags: (_result, _error, { goalId }) => [
+        { type: 'Goal' as const, id: goalId }, 'Insights', 'Achievements',
+      ],
+    }),
+
+    deleteStep: builder.mutation<{ message: string }, { goalId: number; stepId: number }>({
+      query: ({ goalId, stepId }) => ({
+        url: `/goals/${goalId}/steps/${stepId}`,
+        method: 'DELETE',
+      }),
+      invalidatesTags: (_result, _error, { goalId }) => [
+        { type: 'Goal' as const, id: goalId }, 'Insights', 'Achievements',
+      ],
     }),
 
     // Обновить цель
@@ -61,7 +73,7 @@ export const goalsApi = api.injectEndpoints({
         method: "PATCH",
         body: updates,
       }),
-      invalidatesTags: (_result, _error, { goalId }) => [{ type: "Goal" as const, id: goalId }],
+      invalidatesTags: [{ type: 'Goal', id: 'LIST' }, 'Insights', 'Achievements'],
     }),
 
     // Удалить цель
@@ -70,7 +82,7 @@ export const goalsApi = api.injectEndpoints({
         url: `/goals/${goalId}`,
         method: "DELETE",
       }),
-      invalidatesTags: [{ type: "Goal" as const, id: "LIST" }],
+      invalidatesTags: [{ type: 'Goal' as const, id: 'LIST' }, 'Insights'],
     }),
   }),
 
@@ -81,6 +93,7 @@ export const {
   useGetGoalsQuery,
   useCreateGoalMutation,
   useAddStepMutation,
+  useDeleteStepMutation,
   useUpdateGoalMutation,
   useDeleteGoalMutation
 } = goalsApi;

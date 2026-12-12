@@ -1,0 +1,383 @@
+.weekly .journey-nav {
+  max-width: 430px;
+}
+.weekly .journey-nav button {
+  min-height: 38px;
+}
+.weekly .journey-empty.card {
+  padding: 40px 32px;
+  background:
+    linear-gradient(100deg, #0b1524fa, #0b1524d9 35%, #0b15241a),
+    url('./mountains.svg') center 61% / cover;
+}
+.weekly .journey-empty p {
+  max-width: 430px;
+  margin: 12px 0 22px;
+  line-height: 1.55;
+  color: var(--text);
+}
+.weekly .journey-board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.weekly .journey-shortcut {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  text-align: left;
+  padding: 14px 18px;
+  gap: 14px;
+  font-size: 15px;
+  background: linear-gradient(110deg, #1d2b37, #131c26);
+  border: 1px solid #354658;
+  border-left: 3px solid var(--c);
+  box-shadow: 0 3px #0b1017;
+  border-radius: 5px;
+}
+.weekly .journey-shortcut > svg:first-child,
+.weekly .journey-meta > span:first-child svg {
+  color: var(--c);
+}
+.weekly .journey-shortcut small {
+  display: block;
+  font-weight: 400;
+  margin-bottom: 3px;
+}
+.weekly .journey-shortcut > span,
+.weekly .journey-link button,
+.weekly .stage-list strong,
+.weekly .stage-reward,
+.weekly .journey-action strong {
+  overflow-wrap: anywhere;
+}
+.weekly .journey-card .row,
+.weekly .journey-meta,
+.weekly .journey-link {
+  flex-wrap: wrap;
+}
+.weekly .journey-meta {
+  display: flex;
+  gap: 8px 18px;
+  font-size: 14px;
+  color: var(--sub);
+  margin: 12px 0 18px;
+}
+.weekly .journey-meta span,
+.weekly .stage-reward {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.weekly .journey-meta [data-state='late'],
+.weekly .erase-path.btn {
+  color: #e39a83;
+}
+.weekly .journey-meta [data-state='done'],
+.weekly .journey-meta .earned-stage,
+.weekly .stage-list [data-status='done'] b {
+  color: var(--green);
+}
+.weekly .journey-card,
+.weekly .journey-form {
+  font-variant-numeric: tabular-nums;
+}
+.weekly .journey-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 24px;
+}
+.weekly .route-map {
+  height: 175px;
+  position: relative;
+  border: 1px solid #445870;
+  border-radius: 5px;
+  isolation: isolate;
+  background:
+    linear-gradient(5deg, #101d31c9, #0b1c3738),
+    url('./mountains.svg') center 56% / cover;
+  box-shadow:
+    inset 0 0 25px #070d18aa,
+    0 2px 0 #0005;
+}
+.weekly .route-map:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #c1d9ff0b 1px, transparent 1px), linear-gradient(#c1d9ff0b 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.weekly .route-map > svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.weekly .route-map > span {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: linear-gradient(130deg, #283950, #132032);
+  border: 2px solid #7487a1;
+  box-shadow:
+    0 0 0 3px #09111ec2,
+    inset 0 0 0 2px #172438;
+  border-radius: 5px;
+  width: 26px;
+  height: 26px;
+  font-size: 13px;
+}
+.weekly .route-map > span > * {
+  transform: rotate(-45deg);
+}
+.weekly .route-map > span:last-of-type {
+  width: 33px;
+  height: 33px;
+  color: #edc76e;
+  border-color: #b89046;
+}
+.weekly .route-map > strong {
+  position: absolute;
+  top: 10px;
+  left: 15px;
+  font: 700 24px var(--font-heading);
+  color: #e1e9f2;
+  text-shadow: 0 2px 6px #000;
+}
+.weekly .route-map [data-status='done'],
+.weekly .stage-list [data-status='done'] > span {
+  background: linear-gradient(155deg, color-mix(in srgb, var(--c) 50%, #143044), #122233);
+  border-color: var(--c);
+  color: var(--title);
+}
+.weekly .route-map [data-status='next'] {
+  color: #fae3aa;
+  border-color: #e4c57e;
+  box-shadow:
+    0 0 0 3px #0d1624,
+    0 0 18px #e0a647a0;
+}
+.weekly .journey-link {
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+  font-size: 14px;
+  color: var(--value);
+  margin-top: 14px;
+}
+.weekly .journey-link button {
+  min-width: 0;
+  text-align: left;
+}
+.weekly .journey-action {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px 10px;
+  margin-top: 16px;
+  align-items: center;
+}
+.weekly .journey-action .btn {
+  grid-column: 2;
+  grid-row: 1/4;
+}
+.weekly .journey-action span {
+  font-size: 14px;
+}
+.weekly .journey-action strong {
+  font-size: 17px;
+  color: var(--title);
+  font-weight: 600;
+}
+.weekly .stage-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+.weekly .stage-list li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 14px;
+  min-height: 68px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #131b24;
+}
+.weekly .stage-list li[data-status='next'] {
+  border-color: color-mix(in srgb, var(--c) 65%, var(--line));
+  background: linear-gradient(110deg, color-mix(in srgb, var(--c) 12%, #152232), #17202b);
+}
+.weekly .stage-list li > span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: var(--track);
+  border-radius: 4px;
+  border: 1px solid #405060;
+  color: var(--sub);
+}
+.weekly .stage-list strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.weekly .stage-list small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+}
+.weekly .stage-list b {
+  font-weight: 500;
+  color: var(--sub);
+  font-size: 13px;
+}
+.weekly .stage-reward {
+  font-size: 14px;
+  margin-top: 5px;
+  color: #d4b575;
+}
+.weekly .stage-reward svg {
+  flex: none;
+}
+.weekly .path-foot {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.weekly .path-foot .delete-path {
+  color: var(--sub);
+}
+.weekly .link-path {
+  margin-top: 15px;
+}
+.weekly dialog.hud:has(.journey-form) {
+  width: min(580px, 95vw);
+}
+.weekly .journey-form .path-example {
+  justify-self: start;
+  margin-top: -7px;
+}
+.weekly .journey-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.weekly .journey-pair label {
+  min-width: 0;
+}
+.weekly .stage-intro span {
+  font-size: 13px;
+  color: var(--green);
+}
+.weekly .stage-intro small {
+  display: block;
+  margin-top: 5px;
+  line-height: 1.45;
+}
+.weekly .stage-fields,
+.weekly .stage-input > div {
+  display: grid;
+  gap: 7px;
+}
+.weekly .stage-input {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 30px;
+  gap: 7px;
+  align-items: start;
+  background: #111b26;
+  border-radius: 5px;
+  padding: 10px 6px;
+  border: 1px solid var(--line);
+}
+.weekly .stage-input > b,
+.weekly .stage-input button {
+  height: 38px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  color: var(--sub);
+}
+.weekly .stage-line {
+  display: flex;
+  gap: 6px;
+}
+.weekly .hud .stage-input input:not([type='radio']) {
+  min-height: 38px;
+  padding: 7px 10px;
+  font-size: 14px;
+  border: 1px solid #394d60;
+  border-radius: 4px;
+}
+.weekly .hud .stage-input input[type='number'] {
+  width: 30%;
+  flex: none;
+}
+.weekly .hud .stage-input input:focus {
+  border-color: var(--focus);
+}
+.weekly .journey-submit {
+  padding: 10px 0 2px;
+  border-top: 1px solid var(--line);
+}
+.weekly .journey-form [role='alert'] {
+  color: #e4af87;
+}
+@media (max-width: 900px) {
+  .weekly .journey-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+@media (max-width: 550px) {
+  .weekly dialog.hud:has(.journey-form) {
+    width: 100%;
+  }
+  .weekly .journey-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .weekly .journey-empty.card {
+    padding: 25px 18px;
+    background-position: 60% 50%;
+  }
+  .weekly .journey-action {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .weekly .journey-action .btn {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 7px;
+  }
+  .weekly .stage-list li {
+    gap: 7px;
+    padding: 11px 8px;
+  }
+  .weekly .route-map > span {
+    width: 20px;
+    height: 20px;
+    font-size: 11px;
+    border-radius: 3px;
+  }
+  .weekly .route-map > span:last-of-type {
+    width: 25px;
+    height: 25px;
+  }
+  .weekly .journey-meta {
+    gap: 6px 12px;
+    font-size: 13px;
+  }
+  .weekly .journey-submit .btn.primary {
+    font-size: 14px;
+  }
+  .weekly .stage-input {
+    grid-template-columns: 16px minmax(0, 1fr) 24px;
+    gap: 4px;
+  }
+  .weekly .hud .stage-input input:not([type='radio']) {
+    padding-inline: 6px;
+  }
+}

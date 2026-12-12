@@ -10,7 +10,7 @@
   gap: 1rem;
   user-select: none;
   color: #c9d1d9;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--font-body);
 }
 
 .group-chat h3 {
@@ -166,7 +166,7 @@
   font-size: 1rem;
   outline-offset: 2px;
   outline-color: transparent;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--font-body);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
   box-sizing: border-box;
 }

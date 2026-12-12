@@ -18,34 +18,33 @@ export function AIAssistant() {
   const [dismissMessage] = useDismissMessageMutation();
 
   const messages = data?.messages || [];
+  const visibleIndex = Math.max(0, Math.min(currentIndex, messages.length - 1));
 
   const handleDismiss = async () => {
-    const message = messages[currentIndex];
+    const message = messages[visibleIndex];
     if (!message) return;
 
     try {
       await dismissMessage(message.id).unwrap();
       
       // RTK Query автоматически обновит данные благодаря invalidatesTags
-      if (currentIndex >= messages.length - 1 && messages.length > 1) {
-        setCurrentIndex(messages.length - 2);
-      }
+      setCurrentIndex(Math.max(0, Math.min(visibleIndex, messages.length - 2)));
     } catch (error) {
       console.error('Failed to dismiss message:', error);
     }
   };
 
   const handleNext = () => {
-    if (currentIndex < messages.length - 1) {
-      setCurrentIndex(currentIndex + 1);
+    if (visibleIndex < messages.length - 1) {
+      setCurrentIndex(visibleIndex + 1);
     } else {
       setCurrentIndex(0);
     }
   };
 
   const handlePrev = () => {
-    if (currentIndex > 0) {
-      setCurrentIndex(currentIndex - 1);
+    if (visibleIndex > 0) {
+      setCurrentIndex(visibleIndex - 1);
     } else {
       setCurrentIndex(messages.length - 1);
     }
@@ -57,7 +56,7 @@ export function AIAssistant() {
       <div className="ai-assistant ai-assistant--loading">
         <div className="ai-assistant__loader">
           <IconSparkles size={24} className="spinning" />
-          <span>Анализирую...</span>
+          <span>Загружаем подсказки…</span>
         </div>
       </div>
     );
@@ -68,7 +67,7 @@ export function AIAssistant() {
     return (
       <div className="ai-assistant ai-assistant--error">
         <IconSparkles size={32} style={{ opacity: 0.3 }} />
-        <p>Не удалось загрузить инсайты</p>
+        <p>Не удалось загрузить подсказки</p>
         <button onClick={() => refetch()} className="ai-assistant__retry">
           Попробовать снова
         </button>
@@ -81,13 +80,13 @@ export function AIAssistant() {
     return (
       <div className="ai-assistant ai-assistant--empty">
         <IconSparkles size={32} style={{ opacity: 0.3 }} />
-        <p>Пока нет новых инсайтов</p>
+        <p>Пока нет новых подсказок</p>
         <small>Продолжай работать над целями!</small>
       </div>
     );
   }
 
-  const currentMessage = messages[currentIndex];
+  const currentMessage = messages[visibleIndex];
   
   const typeColors = {
     celebration: '#12ef93',
@@ -112,10 +111,10 @@ export function AIAssistant() {
         <div className="ai-assistant__icon">
           <IconSparkles size={20} />
         </div>
-        <span className="ai-assistant__title">AI Помощник</span>
+        <span className="ai-assistant__title">Подсказки</span>
         {messages.length > 1 && (
           <span className="ai-assistant__counter">
-            {currentIndex + 1}/{messages.length}
+            {visibleIndex + 1}/{messages.length}
           </span>
         )}
       </div>

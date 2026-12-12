@@ -212,3 +212,14 @@
     padding: 0.8rem 1.2rem;
   }
 }
+
+.goal-form.dark { background: linear-gradient(140deg, #1d2935, #151d26); border: 1px solid #405469; }
+.goal-form.dark .goal-form__main label { font-size: 1.15rem; color: #eef7ff; }
+.goal-form.dark input, .goal-form.dark select, .goal-form.dark textarea { background:#0e161f; border-color:#607486; min-height:46px; font-size:16px; }
+.goal-form.dark input::placeholder, .goal-form.dark textarea::placeholder { color:#97abba; }
+.goal-form.dark .goal-form__submit-btn { color:#041e17; background:linear-gradient(105deg,#12ef93,#0adbba); }
+.goal-form__examples { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.goal-form__examples button { color:#d5e6f4; border:1px solid #43617a; background:#203442; border-radius:7px; cursor:pointer; padding:8px 12px; min-height:42px; }
+.goal-form__examples button:hover { color:#12ef93; border-color:#12ef93; }
+.goal-form__optional { margin:12px 0; }
+.goal-form__optional summary { cursor:pointer; padding:10px 0; color:#bcd3e6; }

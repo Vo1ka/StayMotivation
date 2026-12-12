@@ -11,10 +11,9 @@ import {
 } from '@tabler/icons-react';
 import dayjs from 'dayjs';
 import type { Goal } from '../../../../entities/goal/types';
-import { CircularProgressbar, buildStyles } from 'react-circular-progressbar';
 import 'react-circular-progressbar/dist/styles.css';
 import './GoalDetailModal.css';
-import { TimelineChart } from './charts/TimeLineChart';
+import { TimelineChart } from './charts/TimelineChart';
 import { VelocityChart } from './charts/VelocityChart';
 import { EnhancedCircleProgress } from './charts/EnhancedCircleProgress';
 import { EnhancedLineProgress } from './charts/EnhancedLineProgress';
@@ -23,7 +22,7 @@ import { EnhancedStepsProgress } from './charts/EnhancedStepsProgress';
 interface GoalDetailsModalProps {
   goal: Goal;
   onClose: () => void;
-  onAddStep: (step: number, note?: string) => void;
+  onAddStep: (step: number, note?: string) => Promise<void>;
   onDeleteStep?: (stepId: number, goalId: number) => void;
   onEditGoal?: (goal: Goal) => void;
   onDeleteGoal?: (goalId: number) => void;
@@ -47,21 +46,33 @@ export function GoalDetailsModal({
     register,
     handleSubmit,
     reset,
+    setValue,
+    watch,
     formState: { errors },
   } = useForm<{ value: number; note?: string }>();
 
   const steps = goal.steps ?? [];
   const current = steps.reduce((sum, s) => sum + Number(s.value ?? 0), 0);
   const targetValue = Number(goal.targetValue ?? 0);
-  const percent = targetValue > 0 ? Math.min(100, Math.round((current / targetValue) * 100)) : 0;
   const maxLeft = targetValue > 0 ? Math.max(0, targetValue - current) : 0;
   const isCompleted = targetValue > 0 && current >= targetValue;
 
-  const onSubmit = ({ value, note }: { value: number; note?: string }) => {
+  const amount = watch('value');
+  const previous = steps[steps.length - 1]?.value;
+  const preview = Number.isInteger(amount) && amount > 0 && amount <= maxLeft ? amount : 0;
+  const choices = goal.progressType === 'duration' && goal.unit === 'минут' ? [5, 15, 30, 60] : [1, 2, 3];
+  const options = [...new Set([previous, ...choices])].filter(
+    (n): n is number => typeof n === 'number' && n > 0 && n <= maxLeft,
+  );
+  const onSubmit = async ({ value, note }: { value: number; note?: string }) => {
     const val = Number(value);
     if (val <= 0 || val > maxLeft) return;
-    onAddStep(val, note);
-    reset();
+    try {
+      await onAddStep(val, note);
+      reset();
+    } catch {
+      alert('Шаг не сохранён. Значение и комментарий остались в форме.');
+    }
   };
 
   return (
@@ -91,7 +102,8 @@ export function GoalDetailsModal({
           <div className="goal-details-modal__header-actions">
             <button
               className="goal-details-modal__action-btn"
-              onClick={() => onEditGoal?.(goal)}
+              hidden={!onEditGoal}
+              onClick={() => { onClose(); onEditGoal?.(goal); }}
               aria-label="Редактировать цель"
             >
               <IconEdit size={20} />
@@ -102,6 +114,7 @@ export function GoalDetailsModal({
                 onDeleteGoal?.(goal.id);
                 onClose();
               }}
+              hidden={!onDeleteGoal}
               aria-label="Удалить цель"
             >
               <IconTrash size={20} />
@@ -124,7 +137,7 @@ export function GoalDetailsModal({
           </div>
           <div className="goal-details-modal__meta-item">
             <IconTarget size={16} />
-            <span>{goal.progressType === 'quantity' ? 'Количество' : goal.progressType}</span>
+            <span>{goal.unit || (goal.progressType === 'quantity' ? 'Количество' : goal.progressType)}</span>
           </div>
           {goal.sphere && (
             <div className="goal-details-modal__meta-item">
@@ -187,39 +200,47 @@ export function GoalDetailsModal({
         {/* Add Step Form */}
         {!isCompleted && (
           <form className="goal-details-modal__form" onSubmit={handleSubmit(onSubmit)}>
-            <div className="goal-details-modal__form-inputs">
-              <input
-                {...register('value', {
-                  required: 'Введите значение',
-                  valueAsNumber: true,
-                  validate: {
-                    positive: (v) => v > 0 || 'Значение должно быть больше 0',
-                    notTooLarge: (v) => v <= maxLeft || `Осталось только ${maxLeft}`,
-                  },
-                })}
-                type="number"
-                min={1}
-                max={maxLeft}
-                placeholder="Добавить"
-                className={`goal-details-modal__input ${errors.value ? 'error' : ''}`}
-                disabled={isAddingStep}
-              />
-              <input
-                {...register('note')}
-                type="text"
-                placeholder="Комментарий (необязательно)"
-                maxLength={60}
-                className="goal-details-modal__input"
-                disabled={isAddingStep}
-              />
+            <div className="step-editor">
+              <output aria-live="polite">
+                {current} → <strong>{current + preview}</strong> из {targetValue} {goal.unit}
+                {preview === maxLeft ? ' · Цель будет достигнута' : ''}
+              </output>
+              <label htmlFor="step-amount">Сколько добавить сегодня?</label>
+              <div className="step-editor__amount">
+                <button type="button" aria-label="Уменьшить" disabled={isAddingStep || !(amount > 1)}
+                  onClick={() => setValue('value', amount - 1, { shouldValidate: true })}>−</button>
+                <input id="step-amount" type="number" inputMode="numeric" min={1} max={maxLeft}
+                  {...register('value', {
+                    required: 'Введи значение',
+                    valueAsNumber: true,
+                    validate: v => Number.isInteger(v) && v > 0 && v <= maxLeft || `Введи целое число от 1 до ${maxLeft}`,
+                  })}
+                  placeholder="0" className="goal-details-modal__input" disabled={isAddingStep} />
+                <button type="button" aria-label="Увеличить" disabled={isAddingStep || amount >= maxLeft}
+                  onClick={() => setValue('value', Math.max(1, (amount || 0) + 1), { shouldValidate: true })}>+</button>
+              </div>
+              <div className="step-editor__options">
+                {options.map(n => (
+                  <button type="button" key={n} disabled={isAddingStep} aria-pressed={amount === n}
+                    onClick={() => setValue('value', n, { shouldValidate: true })}>
+                    {n === previous ? 'Как в прошлый раз · ' : ''}{n} {goal.unit}
+                  </button>
+                ))}
+              </div>
+              <details>
+                <summary>Заметка</summary>
+                <input {...register('note')} type="text" aria-label="Заметка к шагу"
+                  placeholder="Что получилось сегодня?" maxLength={60}
+                  className="goal-details-modal__input" disabled={isAddingStep} />
+              </details>
             </div>
             <button
               type="submit"
-              disabled={maxLeft <= 0 || !!errors.value || isAddingStep}
+              disabled={!preview || isAddingStep}
               className="goal-details-modal__submit-btn"
             >
               <IconPlus size={18} />
-              Добавить шаг
+              {preview ? `Записать +${preview} ${goal.unit || ''}` : 'Записать шаг'}
             </button>
             {errors.value && (
               <span className="goal-details-modal__error">{errors.value.message}</span>

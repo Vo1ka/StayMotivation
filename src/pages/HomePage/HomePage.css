@@ -7,7 +7,7 @@ h1, h2, h3, .sidebar__title, .some-other-title {
 .homepage.dark {
   background: linear-gradient(135deg, #0f1318 0%, #1a1f26 100%);
   color: #c9d1d9;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--font-body);
   padding: 3rem 2rem;
   min-height: 100vh;
 }

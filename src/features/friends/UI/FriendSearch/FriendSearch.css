@@ -16,7 +16,7 @@
   outline-offset: 2px;
   outline-color: transparent;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--font-body);
   box-sizing: border-box;
   margin-bottom: 0.75rem;
 }

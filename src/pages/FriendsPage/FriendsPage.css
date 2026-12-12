@@ -4,7 +4,7 @@
   padding: 1rem 2rem;
   box-sizing: border-box;
   color: #c9d1d9;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--font-body);
   font-size: 1.3rem;
   user-select: none;
 }

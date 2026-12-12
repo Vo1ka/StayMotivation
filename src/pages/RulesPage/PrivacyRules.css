@@ -3,7 +3,7 @@
   margin: 0 auto;
   padding: 2rem 1rem;
   color: #c9d1d9;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--font-body);
 }
 
 .rulespage__hero {

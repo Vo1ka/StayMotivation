@@ -7,7 +7,7 @@ import { Modal } from '../../../shared/components/Modal/Modal';
 import type { Sphere } from '../../../entities/spheres/types';
 import type { Goal } from '../../../entities/goal/types';
 import './GoalsSection.css';
-import GoalForm from './GoalForm';
+import GoalForm, { type GoalFormValues } from './GoalForm';
 
 type GoalFilter = 'all' | 'active' | 'completed';
 
@@ -21,6 +21,7 @@ export default function GoalsSection({ activeSphere }: GoalsSectionProps) {
   
   // Actions
   const {
+    handleDeleteStep,
     handleCreateGoal,
     handleUpdateGoal,
     handleDeleteGoal,
@@ -71,7 +72,7 @@ export default function GoalsSection({ activeSphere }: GoalsSectionProps) {
     setEditingGoal(null);
   };
 
-  const handleConfirmEdit = async (values: any) => {
+  const handleConfirmEdit = async (values: GoalFormValues) => {
     if (!editingGoal) return;
     await handleUpdateGoal(editingGoal.id, values);
     setEditingGoal(null);
@@ -105,8 +106,10 @@ export default function GoalsSection({ activeSphere }: GoalsSectionProps) {
       {showCreateForm && (
         <div className="goals-section__create-form">
           <GoalForm
-            onCreate={(values) => {
-              handleCreateGoal(values);
+            initialValues={activeSphere ? { sphere: activeSphere } : undefined}
+            key={activeSphere ?? 'all'}
+            onCreate={async (values) => {
+              await handleCreateGoal(values);
               setShowCreateForm(false);
             }}
             isLoading={isCreating}
@@ -134,6 +137,7 @@ export default function GoalsSection({ activeSphere }: GoalsSectionProps) {
       {/* Goals List */}
       <GoalList
         goals={filteredGoals}
+        onDeleteStep={handleDeleteStep}
         onAddStep={handleAddStep}
         onEditGoal={handleEdit}
         onDeleteGoal={setDeleteConfirmId}
@@ -163,6 +167,7 @@ export default function GoalsSection({ activeSphere }: GoalsSectionProps) {
       {editingGoal && (
         <Modal onClose={handleCloseEdit} title="Редактировать цель">
           <GoalForm
+            key={editingGoal.id}
             onCreate={handleConfirmEdit}
             isLoading={isUpdating}
             initialValues={goalToFormValues(editingGoal)}

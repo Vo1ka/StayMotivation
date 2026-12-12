@@ -438,3 +438,18 @@
   background: rgba(18, 239, 147, 0.3);
   border-radius: 3px;
 }
+
+.step-editor {display:grid; gap:12px; color:#dce7f1; margin-bottom:12px}
+.step-editor output {padding:12px; background:#0e161f; font-size:18px; border-left:3px solid #12ef93}
+.step-editor strong {color:#12ef93}
+.step-editor__amount {display:grid; grid-template-columns:48px minmax(0,1fr) 48px; gap:8px}
+.step-editor__amount .goal-details-modal__input {text-align:center; font-size:23px; appearance:textfield}
+.step-editor .goal-details-modal__input {box-sizing:border-box; width:100%; min-width:0; background:#0c141c}
+.step-editor__options {display:flex; gap:8px; flex-wrap:wrap}
+.step-editor button {min-height:44px; cursor:pointer; background:#243748; border:1px solid #476078; color:#edf7ff; border-radius:8px; padding:8px}
+.step-editor__amount button {font-size:24px}
+.step-editor__options button {flex:auto}
+.step-editor button:disabled {opacity:.5}
+.step-editor button[aria-pressed=true], .step-editor button:hover:not(:disabled) {background:#12362c; color:#12ef93; border-color:#12ef93}
+.step-editor summary {cursor:pointer; color:#bed1e2; padding:10px 0}
+.goal-details-modal__form .goal-details-modal__submit-btn {background:linear-gradient(105deg,#12ef93,#0adbba);color:#041e17}

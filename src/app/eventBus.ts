@@ -4,7 +4,7 @@
 
 import { EventTracker, type EventPayload } from '../lib/eventTracker';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api';
+import { API_BASE_URL } from '../shared/api/config';
 
 // Создаём singleton трекера
 const eventTracker = new EventTracker({

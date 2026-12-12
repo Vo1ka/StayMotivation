@@ -1,4 +1,5 @@
-import { BrowserRouter } from 'react-router-dom'
+import { Weekly } from './features/week/Weekly'
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import './App.css'
 import { AppRouter } from './app/AppRouter'
 import Footer from './shared/components/Footer/Footer'
@@ -18,13 +19,18 @@ function App() {
 
   return ( 
   <BrowserRouter>
-    <div className="app-layout">
+    <Routes>
+      <Route path="/" element={<Weekly key={token || 'demo'} token={token} />} />
+      <Route path="/dashboard" element={<Weekly key={token || 'demo'} token={token} />} />
+      <Route path="/demo" element={<Weekly key="demo" token={null} />} />
+      <Route path="*" element={<div className="app-layout">
       <Header />
         <main className="main-content"> 
             <AppRouter />
         </main>
         <Footer />
-    </div>
+    </div>} />
+    </Routes>
     </BrowserRouter>
   )
 }
